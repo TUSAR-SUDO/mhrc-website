@@ -1,0 +1,31 @@
+{
+  "title": "Ayushman Bharat (PM-JAY) & Odisha Gopabandhu Jan Arogya Yojana (GJAY)",
+  "intro": "Moon Eye Hospital and Research Centre supports cashless eye care under the converged Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB-PMJAY) and Odisha Gopabandhu Jan Arogya Yojana (GJAY) scheme.",
+  "coverageHighlights": [
+    "Accepts the converged ABPMJAY–GJAY Card.",
+    "Cashless health coverage of ₹5 lakh per family per year.",
+    "An additional ₹5 lakh coverage for women members of the family.",
+    "₹5 lakh coverage for senior citizens aged 70 years and above.",
+    "As per government scheme norms."
+  ],
+  "coveredSurgeries": [
+    { "category": "Cataract", "details": "Phacoemulsification or SICS with standard IOL." },
+    { "category": "DCR (Dacryocystorhinostomy)", "details": "External, endoscopic, and laser procedures." },
+    { "category": "Retina", "details": "Vitrectomy and diabetic retinopathy laser." }
+  ],
+  "packageInclusions": [
+    { "label": "Zero Cost", "details": "100% cashless at empanelled hospitals." },
+    { "label": "Pre-Op Care", "details": "Eye exams and basic investigations." },
+    { "label": "Surgery Costs", "details": "OT charges, surgeon fees, and standard lens." },
+    { "label": "Post-Op Care", "details": "Medicines and 7-day follow-up visits." }
+  ],
+  "documentsRequired": [
+    { "id": "card", "label": "Ayushman / GJAY Card", "details": "Physical or digital PM-JAY / ABPMJAY–GJAY card." },
+    { "id": "aadhaar", "label": "Identity Proof", "details": "Original Aadhaar card for verification." },
+    { "id": "records", "label": "Medical Records", "details": "Eye specialist advice and test reports." }
+  ],
+  "exclusions": [
+    { "label": "Elective LASIK", "details": "Specs removal is not covered." },
+    { "label": "Premium Lenses", "details": "Multifocal or toric IOLs are self-paid." }
+  ]
+}

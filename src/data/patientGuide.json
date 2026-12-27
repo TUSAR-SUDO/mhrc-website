@@ -1,0 +1,40 @@
+{
+  "floorDirectory": [
+    {
+      "floor": "First Floor",
+      "areas": [
+        { "name": "Reception" },
+        { "name": "OPD" },
+        { "name": "Sample Collection Area" },
+        { "name": "Diagnostic Services Area" },
+        { "name": "OT Premises" },
+        { "name": "CSSD", "full": "Central Sterile Supply Department" },
+        { "name": "MRD", "full": "Medical Records Department" },
+        { "name": "Admin Office" }
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "areas": [{ "name": "Ward" }, { "name": "Laundry" }, { "name": "Dining Area" }]
+    }
+  ],
+  "patientRights": [
+    "Right to be treated in a safe facility",
+    "Right to obtain correct information about diagnosis, treatment plans, procedures, and alternate options",
+    "Right to give Informed Consent",
+    "Right to dignity and respectful treatment and care",
+    "Right to seek privacy and confidentiality",
+    "Right to data security",
+    "Right to refuse treatment",
+    "Right to access medical records",
+    "Right to grievance redressal"
+  ],
+  "patientResponsibilities": [
+    "Provide accurate clinical and demographic information",
+    "Follow the treatment plan",
+    "Cooperate with the treating team",
+    "Respect staff and maintain hospital property",
+    "Fulfill financial obligations",
+    "Ask questions"
+  ]
+}

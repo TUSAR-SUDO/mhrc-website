@@ -1,0 +1,54 @@
+{
+  "scheduleNotice": "Schedule Subject to Change",
+  "doctors": [
+    {
+      "slug": "dr-bijay-pattnaik",
+      "name": "Dr. Bijay Pattnaik",
+      "scheduleAlias": "Dr. B. K. Pattnaik",
+      "qualifications": "MS, FRCS",
+      "specialty": "Cataract & Refractive Surgeon",
+      "experience": "15+ Years",
+      "opdDays": ["Saturday", "Sunday"],
+      "photo": "src/assets/doctors/dr-bijay-pattnaik.jpg"
+    },
+    {
+      "slug": "dr-suchitra-singh",
+      "name": "Dr. Suchitra Singh",
+      "scheduleAlias": "Dr. Suchitra Singh",
+      "qualifications": "MD, Ophthalmology",
+      "specialty": "Retina Specialist",
+      "experience": "12+ Years",
+      "opdDays": ["Monday", "Wednesday"],
+      "photo": "src/assets/doctors/dr-suchitra-singh.jpg"
+    },
+    {
+      "slug": "dr-anuradha-pradhan",
+      "name": "Dr. Anuradha Pradhan",
+      "scheduleAlias": "Dr. Anuradha Pradhan",
+      "qualifications": "MS, Ophthalmology",
+      "specialty": "Oculoplasty Specialist",
+      "experience": "10+ Years",
+      "opdDays": ["Tuesday", "Thursday"],
+      "photo": "src/assets/doctors/dr-anuradha-pradhan.jpg"
+    },
+    {
+      "slug": "dr-pragnya-paramita-mohanty",
+      "name": "Dr. Pragnya Paramita Mohanty",
+      "scheduleAlias": "Dr. P. P. Mohanty",
+      "qualifications": "MD, DNB",
+      "specialty": "Glaucoma Expert",
+      "experience": "18+ Years",
+      "opdDays": ["Friday"],
+      "photo": "src/assets/doctors/dr-pragnya-paramita-mohanty.jpg"
+    }
+  ],
+  "weeklyRoster": [
+    { "day": "Monday", "short": "Mon", "doctorSlug": "dr-suchitra-singh" },
+    { "day": "Tuesday", "short": "Tue", "doctorSlug": "dr-anuradha-pradhan" },
+    { "day": "Wednesday", "short": "Wed", "doctorSlug": "dr-suchitra-singh" },
+    { "day": "Thursday", "short": "Thu", "doctorSlug": "dr-anuradha-pradhan" },
+    { "day": "Friday", "short": "Fri", "doctorSlug": "dr-pragnya-paramita-mohanty" },
+    { "day": "Saturday", "short": "Sat", "doctorSlug": "dr-bijay-pattnaik" },
+    { "day": "Sunday", "short": "Sun", "doctorSlug": "dr-bijay-pattnaik" }
+  ]
+}

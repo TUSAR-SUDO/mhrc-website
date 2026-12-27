@@ -1,0 +1,102 @@
+{
+  "noPricingNotice": "Package details are shared on request. Book a consultation or call us.",
+  "pillars": [
+    {
+      "id": "eye-checkup",
+      "title": "Advanced Eye Checkup Units",
+      "description": "Comprehensive screening using modern equipment."
+    },
+    {
+      "id": "cataract",
+      "title": "Cataract Surgery",
+      "description": "Micro-incision & sutureless surgeries (LA/TA — Phacoemulsification & SICS)."
+    },
+    {
+      "id": "retina",
+      "title": "Retina Services",
+      "description": "Expert care for diabetic retinopathy, vitrectomy, and retinal laser."
+    },
+    {
+      "id": "glaucoma",
+      "title": "Glaucoma Treatment",
+      "description": "Early detection and intraocular pressure management."
+    },
+    {
+      "id": "emergency",
+      "title": "Emergency Eye Care",
+      "description": "24/7 dedicated support for eye trauma."
+    },
+    {
+      "id": "ot",
+      "title": "Modern Operation Theatre",
+      "description": "Sterile, state-of-the-art surgical suites."
+    }
+  ],
+  "diagnostics": [
+    "Vision Examination",
+    "Refractometry",
+    "Auto Refractometry",
+    "Slit Lamp Examination",
+    "Fundus Examination",
+    "Keratometry",
+    "A-Scan"
+  ],
+  "surgeries": [
+    "Cataract Surgery – LA/TA (Phacoemulsification & SICS)",
+    "Dacryocystorhinostomy (DCR)",
+    "Dacryocystectomy (DCY)",
+    "Pterygium Extraction",
+    "Cyst Removal",
+    "Entropion Correction",
+    "Ectropion Correction",
+    "Chalazion Extraction",
+    "Iris Prolapse Repair"
+  ],
+  "labTests": ["CTBT", "CBC", "RBS", "Hepatitis", "HIV"],
+  "iolCategories": [
+    { "id": "indian", "label": "Indian", "lenses": ["Eye O Care", "EC Edge", "Spectraphob"] },
+    { "id": "foldable", "label": "Foldable", "lenses": ["Supraphob White Foldable", "Supraphob Yellow Foldable"] },
+    {
+      "id": "imported",
+      "label": "Imported",
+      "lenses": ["Alcon Multi Piece", "Alcon Single Piece", "Alcon IQ", "Ultrasert", "Clarion"]
+    }
+  ],
+  "iolCta": {
+    "primary": "Consult Our Doctor to Choose the Right Lens",
+    "secondary": "Call for Package Details"
+  },
+  "cataractEducation": {
+    "intro": "Early cataract screening helps protect your vision. Compare the three stages below.",
+    "stages": [
+      { "id": "normal", "title": "Normal Eye", "image": "src/assets/education/cataract-normal.jpg" },
+      { "id": "mature", "title": "Mature Cataract", "image": "src/assets/education/cataract-mature.jpg" },
+      { "id": "hyper-mature", "title": "Hyper Mature Cataract", "image": "src/assets/education/cataract-hyper-mature.jpg" }
+    ]
+  },
+  "technology": {
+    "intro": "Combining precision ophthalmic diagnostics with modern clinical workflows for accurate, early detection and personalized eye care.",
+    "items": [
+      {
+        "title": "Comprehensive Anterior Segment & Vision Screening",
+        "description": "High-resolution slit-lamp biomicroscope, auto-refractometry, and digital visual acuity testing for thorough routine and pre-surgical evaluations."
+      },
+      {
+        "title": "Glaucoma & Intraocular Pressure Monitoring",
+        "description": "Accurate tonometry and visual field assessment to detect early optic nerve changes and monitor treatment progress."
+      },
+      {
+        "title": "Retinal & Posterior Segment Imaging",
+        "description": "Non-invasive imaging and ultrasound diagnostics to evaluate macular health, diabetic retinopathy, and retinal disorders with high clarity."
+      },
+      {
+        "title": "Cataract & Surgical Planning",
+        "description": "Precision biometry and corneal evaluation to ensure accurate intraocular lens (IOL) power calculations and safer surgical outcomes."
+      },
+      {
+        "title": "Quality, Calibration & Safety",
+        "description": "Routine equipment calibration, scheduled preventive maintenance, and strict sterilization protocols aligned with NABH Entry-Level quality standards."
+      }
+    ]
+  }
+}

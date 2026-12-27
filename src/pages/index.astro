@@ -1,16 +1,541 @@
 ---
+import { Picture } from 'astro:assets';
+import { ArrowRight, CalendarDays, Phone, ScanEye, Eye, Aperture, Gauge, Siren, DoorOpen } from 'lucide-react';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StarMark from '@components/static/StarMark.astro';
+import TrustCounters from '@components/static/TrustCounters.astro';
+import FloorDirectory from '@components/static/FloorDirectory.astro';
+import CredentialStrip from '@components/static/CredentialStrip.astro';
+import SealNabh from '@components/static/SealNabh.astro';
+import hospital from '@data/hospital.json';
+import doctorsData from '@data/doctors.json';
+import services from '@data/services.json';
+import gallery from '@data/gallery.json';
+import patientCare from '@assets/facility/patient-care.png';
+import slitLamp from '@assets/facility/slit-lamp-exam.png';
+
+const emergency = hospital.phones.emergency;
+const doctors = doctorsData.doctors;
+
+const pillarIcons = {
+  'eye-checkup': ScanEye,
+  cataract: Eye,
+  retina: Aperture,
+  glaucoma: Gauge,
+  emergency: Siren,
+  ot: DoorOpen,
+} as const;
+
+type PillarId = keyof typeof pillarIcons;
+
+const iolChips = services.iolCategories.map((c) => `${c.label} IOL`);
+
+function initials(name: string): string {
+  return name
+    .replace(/^Dr\.\s*/, '')
+    .split(/\s+/)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+}
+
+const textLink = 'group inline-flex items-center gap-2 text-base font-semibold text-brand-black';
+const textLinkRule = 'border-b-2 border-brand-yellow pb-0.5 transition-colors';
+const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:translate-x-1';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- Hero: moonrise over Old Town -->
+  <section class="relative overflow-hidden bg-brand-peach">
+    <div
+      class="relative mx-auto grid max-w-[84rem] items-center gap-14 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-24"
+    >
+      <div class="relative lg:col-span-6">
+        <p class="flex items-center gap-3">
+          <SealNabh class="h-11 w-11" />
+          <span class="eyebrow text-brand-black/80">NABH Accredited Eye Hospital</span>
+        </p>
+
+        <h1
+          class="mt-7 font-display text-[2.7rem] leading-[1.02] font-medium tracking-[-0.025em] text-brand-black sm:text-[3.6rem] xl:text-[4.4rem]"
+        >
+          Better Vision,<br />
+          <span class="whitespace-nowrap">
+            <em class="font-light">Brighter</em> Lives<StarMark
+              class="ml-1.5 inline-block h-[0.4em] w-[0.4em] -translate-y-[0.06em] text-brand-yellow sm:ml-2"
+            />
+          </span>
+        </h1>
+
+        <p class="mt-8 font-display text-xl leading-snug text-brand-black/85 italic sm:text-2xl">
+          Compassionate eye care in Old Town, Bhubaneswar.
+        </p>
+        <p class="mt-4 max-w-[34rem] leading-[1.7] text-brand-black/70">{hospital.about.overview}</p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a
+            href="/contact"
+            class="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-black px-6 py-3 text-base font-semibold text-brand-white transition-colors hover:bg-brand-yellow hover:text-brand-black"
+          >
+            <CalendarDays className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
+            Book OPD Appointment
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </a>
+          <a
+            href={`tel:${emergency.tel}`}
+            class="group inline-flex items-center gap-2 text-base font-semibold text-brand-black underline decoration-brand-black/25 decoration-1 underline-offset-[7px] transition-colors hover:decoration-brand-yellow hover:decoration-2"
+          >
+            <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
+            Call {emergency.display}
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bento visual with the gold crescent behind it -->
+      <div class="relative lg:col-span-6">
+        <svg
+          class="pointer-events-none absolute -top-24 -right-24 hidden h-[36rem] w-[36rem] sm:block lg:-top-32 lg:-right-32 lg:h-[44rem] lg:w-[44rem]"
+          viewBox="0 0 600 600"
+          data-parallax
+          data-speed="0.1"
+          aria-hidden="true"
+        >
+          <path d="M430 70A285 285 0 1 0 430 530A250 250 0 1 1 430 70Z" fill="#F6BC01"></path>
+        </svg>
+        <span
+          class="pointer-events-none absolute -top-6 left-1/2 hidden sm:block"
+          data-parallax
+          data-speed="0.16"
+          aria-hidden="true"
+        >
+          <StarMark class="h-3.5 w-3.5 text-brand-yellow motion-safe:animate-[drift_6s_ease-in-out_infinite]" />
+        </span>
+        <span
+          class="pointer-events-none absolute right-1/4 -bottom-4 hidden sm:block"
+          data-parallax
+          data-speed="0.1"
+          aria-hidden="true"
+        >
+          <StarMark class="h-3 w-3 text-brand-blue motion-safe:animate-[drift_7s_ease-in-out_infinite]" />
+        </span>
+
+        <div class="relative grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <figure class="group flex flex-col sm:row-span-2">
+            <div
+              class="relative min-h-[20rem] flex-1 overflow-hidden rounded-t-[10rem] rounded-b-[1.75rem] bg-brand-peach-tint sm:min-h-[31rem]"
+            >
+              <div
+                class="absolute inset-x-0 -top-7 -bottom-7 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-[1200ms] [&_img]:ease-out group-hover:[&_img]:scale-[1.06]"
+                data-parallax
+                data-speed="0.06"
+              >
+                <Picture
+                  src={patientCare}
+                  alt="A doctor listens to an elderly patient with care"
+                  formats={['avif', 'webp']}
+                  fallbackFormat="webp"
+                  widths={[420, 600, 780, 960]}
+                  sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 100vw"
+                  quality={82}
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+            <figcaption class="eyebrow mt-3 flex items-center gap-2 text-brand-black/60">
+              <StarMark class="h-2 w-2 text-brand-yellow" />
+              Compassionate Care
+            </figcaption>
+          </figure>
+
+          <figure class="group flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-brand-peach-tint">
+              <div
+                class="absolute inset-x-0 -top-7 -bottom-7 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_img]:transition-transform [&_img]:duration-[1200ms] [&_img]:ease-out group-hover:[&_img]:scale-[1.06]"
+                data-parallax
+                data-speed="0.045"
+              >
+                <Picture
+                  src={slitLamp}
+                  alt="A patient has an eye examination with a slit-lamp biomicroscope"
+                  formats={['avif', 'webp']}
+                  fallbackFormat="webp"
+                  widths={[420, 600, 780, 960]}
+                  sizes="(min-width: 1024px) 300px, (min-width: 640px) 46vw, 100vw"
+                  quality={82}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <figcaption class="eyebrow mt-3 flex items-center gap-2 text-brand-black/60">
+              <StarMark class="h-2 w-2 text-brand-yellow" />
+              Advanced Diagnostics
+            </figcaption>
+          </figure>
+
+          <a
+            href="/schemes"
+            class="group relative flex min-h-[18rem] flex-col overflow-hidden rounded-[1.75rem] bg-brand-blue p-5 pb-16 text-brand-black shadow-[0_22px_45px_-30px_rgba(21,130,184,0.9)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_55px_-28px_rgba(21,130,184,0.95)] sm:p-6 sm:pb-16"
+          >
+            <span
+              class="pointer-events-none absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+              aria-hidden="true"
+            >
+              <svg class="h-full w-full" viewBox="0 0 320 300" preserveAspectRatio="xMidYMid slice" fill="none">
+                <path
+                  d="M236 0h9v300h-9zM255 0h9v300h-9zM274 0h9v300h-9zM293 0h9v300h-9zM312 0h9v300h-9z"
+                  fill="#FFFFFF"
+                  opacity="0.18"></path>
+                <circle cx="30" cy="18" r="52" stroke="#FFFFFF" stroke-opacity="0.4" stroke-dasharray="1.5 6"></circle>
+                <circle cx="30" cy="18" r="78" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="1.5 6"></circle>
+                <path d="M0 238 C 78 208 168 252 320 204 L 320 300 L 0 300 Z" fill="#F6BC01"></path>
+                <path d="M0 262 C 92 236 190 274 320 234 L 320 300 L 0 300 Z" fill="#1582B8"></path>
+                <path d="M0 282 C 100 262 200 290 320 260 L 320 300 L 0 300 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
+              </svg>
+            </span>
+            <svg
+              class="absolute top-5 right-5 z-10 h-9 w-9 text-brand-yellow motion-safe:animate-[drift_6s_ease-in-out_infinite]"
+              viewBox="0 0 56 56"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M38 4a26 26 0 1 0 0 52 22 22 0 1 1 0-52Z"></path>
+            </svg>
+            <span
+              class="relative z-10 max-w-[11.5rem] text-[0.68rem] leading-[1.7] font-bold tracking-[0.15em] uppercase"
+            >
+              Ayushman Bharat PM-JAY &amp; Odisha GJAY
+            </span>
+            <span
+              class="relative z-10 mt-3 block max-w-[13rem] font-display text-[1.65rem] leading-[1.08] font-medium tracking-tight"
+            >
+              100% Cashless Eye Care
+            </span>
+            <span class="relative z-10 mt-2 block text-[0.86rem] font-semibold text-brand-black/75">
+              ₹5 lakh cover per family, per year
+            </span>
+            <span class="relative z-10 mt-auto pt-4">
+              <span
+                class="inline-flex items-center gap-1.5 rounded-full bg-brand-black px-4 py-2 text-[0.9rem] font-semibold text-brand-white transition-colors duration-300 group-hover:bg-brand-yellow group-hover:text-brand-black"
+              >
+                Check eligibility
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Credential band: accreditation and highlights -->
+  <section aria-label="Accreditation and highlights" class="border-b border-brand-black/10 bg-brand-white">
+    <div class="mx-auto max-w-[84rem] px-4 py-8 sm:px-6 sm:py-9">
+      <CredentialStrip />
+    </div>
+  </section>
+
+  <!-- Chapter break: running specialties ribbon -->
+  <div
+    class="group relative overflow-hidden border-b border-brand-black/10 bg-brand-peach [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
+  >
+    <div class="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-[marquee_48s_linear_infinite]">
+      {
+        [0, 1].map((copy) => (
+          <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {services.pillars.map((pillar) => (
+              <li class="flex items-center gap-6 px-6 py-4 font-display text-lg whitespace-nowrap text-brand-black/75 italic">
+                <StarMark class="h-2.5 w-2.5 shrink-0 text-brand-yellow" />
+                {pillar.title}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Specialties: editorial index -->
+  <section class="bg-brand-white">
+    <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-28">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4" data-reveal>
+          <p class="eyebrow flex items-center gap-3 text-brand-black/60">
+            <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
+            Specialties
+          </p>
+          <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+            Specialties &amp; Advanced Cataract Care
+          </h2>
+          <p class="mt-5 max-w-sm leading-[1.7] text-brand-black/70">
+            From routine eye checkups to micro-incision cataract surgery, MHRC brings complete eye care under one
+            roof.
+          </p>
+          <a href="/services" class:list={['mt-8', textLink]}>
+            <span class={textLinkRule}>Explore all services &amp; IOL options</span>
+            <ArrowRight className={arrowMove} aria-hidden="true" />
+          </a>
+        </div>
+
+        <ul class="border-t border-brand-black/10 lg:col-span-8">
+          {
+            services.pillars.map((pillar, i) => {
+              const Icon = pillarIcons[pillar.id as PillarId] ?? Eye;
+              return (
+                <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
+                  <a
+                    href="/services"
+                    class="group grid gap-2 border-b border-brand-black/10 px-2 py-6 transition-colors duration-300 hover:bg-brand-peach sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-5 sm:py-7"
+                  >
+                    <span class="flex items-center gap-4 sm:col-span-5">
+                      <Icon
+                        className="h-6 w-6 shrink-0 text-brand-blue-deep transition-transform duration-300 group-hover:-translate-y-1"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      <h3 class="font-display text-[1.45rem] leading-tight font-medium tracking-tight text-brand-black">
+                        {pillar.title}
+                      </h3>
+                    </span>
+                    <span class="pl-10 text-[1.05rem] leading-relaxed text-brand-black/70 sm:col-span-6 sm:pl-0">
+                      {pillar.description}
+                      {pillar.id === 'cataract' && (
+                        <span class="mt-2 block text-[0.92rem] text-brand-black/55">
+                          Lenses available — {iolChips.join(' · ')}
+                        </span>
+                      )}
+                    </span>
+                    <ArrowRight
+                      className="hidden h-5 w-5 justify-self-end self-center text-brand-black opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100 sm:col-span-1 sm:block"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why MHRC: ink chapter -->
+  <section class="relative overflow-hidden bg-brand-black text-brand-peach">
+    <svg
+      class="pointer-events-none absolute -bottom-64 -left-48 h-[36rem] w-[36rem] text-brand-yellow/15"
+      viewBox="0 0 400 400"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      data-parallax
+      data-speed="0.05"
+      aria-hidden="true"
+    >
+      <circle cx="200" cy="200" r="190"></circle>
+      <circle cx="200" cy="200" r="152"></circle>
+      <circle cx="200" cy="200" r="118" stroke-dasharray="2 10" stroke-linecap="round"></circle>
+    </svg>
+
+    <div class="relative mx-auto grid max-w-[84rem] gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow flex items-center gap-3 text-brand-yellow">
+          <span class="h-px w-8 bg-brand-yellow/50" aria-hidden="true"></span>
+          Why MHRC
+        </p>
+        <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-peach sm:text-[2.9rem]">
+          Care, precision, trust for a <em class="font-light text-brand-white">clearer</em> tomorrow.
+        </h2>
+        <p class="mt-5 max-w-md leading-[1.7] text-brand-peach/70">
+          Six reasons families in Bhubaneswar choose Moon Eye Hospital and Research Centre for their eye care.
+        </p>
+        <a
+          href="/contact"
+          class="group mt-8 inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-peach px-6 py-3 text-base font-semibold text-brand-black transition-colors hover:bg-brand-yellow"
+        >
+          Book OPD Appointment
+          <ArrowRight className={arrowMove} aria-hidden="true" />
+        </a>
+      </div>
+
+      <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
+        {
+          hospital.whyChoose.map((item, i) => (
+            <li
+              class="flex items-start gap-4 border-t border-brand-peach/15 py-6"
+              data-reveal
+              style={`--reveal-delay:${(i % 2) * 80}ms`}
+            >
+              <StarMark class="mt-1 h-4 w-4 shrink-0 text-brand-yellow" />
+              <span class="text-lg leading-snug font-medium text-brand-peach">{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Doctors and today's OPD -->
+  <section class="bg-brand-peach">
+    <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div class="max-w-xl">
+          <p class="eyebrow flex items-center gap-3 text-brand-black/60">
+            <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
+            Doctors &amp; OPD
+          </p>
+          <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+            Our Doctors &amp; Weekly OPD Schedule
+          </h2>
+          <p class="mt-4 leading-[1.7] text-brand-black/70">Consult leading ophthalmologists and surgeons at MHRC.</p>
+        </div>
+        <a href="/doctors" class:list={['hidden sm:inline-flex', textLink]}>
+          <span class={textLinkRule}>Full weekly OPD schedule</span>
+          <ArrowRight className={arrowMove} aria-hidden="true" />
+        </a>
+      </div>
+
+      <!-- Schedule notice: OPD days can change -->
+      <div
+        class="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-brand-black px-5 py-4 text-brand-peach sm:px-7 sm:py-5"
+      >
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
+          <span
+            class="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-3 py-1 text-[0.7rem] font-bold tracking-[0.14em] text-brand-black uppercase"
+          >
+            <StarMark class="h-2.5 w-2.5" />
+            Schedule notice
+          </span>
+          <span class="text-brand-peach/80">
+            Doctor OPD days can change. Call to confirm your doctor's availability before you visit.
+          </span>
+        </p>
+        <a
+          href={`tel:${emergency.tel}`}
+          class="group inline-flex items-center gap-1.5 text-base font-semibold text-brand-yellow"
+        >
+          <Phone className="h-4 w-4" aria-hidden="true" />
+          <span class="border-b border-brand-yellow/60 pb-0.5 transition-colors group-hover:border-brand-yellow">
+            Call {emergency.display}
+          </span>
+        </a>
+      </div>
+
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          doctors.map((doc, i) => (
+            <li
+              data-doctor-card={doc.slug}
+              data-reveal
+              style={`--reveal-delay:${(i % 4) * 70}ms`}
+              class="flex flex-col rounded-[1.75rem] border border-brand-black/10 bg-brand-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-black/25 hover:shadow-[0_26px_50px_-32px_rgba(24,26,31,0.5)]"
+            >
+              <div class="flex items-center gap-4">
+                <span
+                  aria-hidden="true"
+                  class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-brand-blue bg-brand-peach font-display text-lg font-semibold text-brand-black"
+                >
+                  {initials(doc.name)}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl leading-tight font-semibold tracking-tight text-brand-black">{doc.name}</h3>
+                  {doc.scheduleAlias !== doc.name && (
+                    <p class="mt-1 text-[0.82rem] text-brand-black/55">Also listed as {doc.scheduleAlias}</p>
+                  )}
+                </div>
+              </div>
+
+              <div class="mt-5 border-t border-brand-black/10 pt-4">
+                <p class="text-base font-semibold text-brand-black">{doc.specialty}</p>
+                <p class="mt-0.5 text-[0.95rem] text-brand-black/65">
+                  {doc.qualifications} · {doc.experience}
+                </p>
+              </div>
+
+              <div class="mt-4">
+                <p class="text-[0.92rem] text-brand-black/55">
+                  OPD days <span class="text-brand-black/40">(may change)</span>
+                </p>
+                <p class="mt-0.5 font-display text-lg leading-snug font-semibold text-brand-black">
+                  {doc.opdDays.join(' & ')}
+                </p>
+              </div>
+
+              <div class="mt-auto pt-6">
+                <a
+                  href={`/contact?doctor=${doc.slug}`}
+                  aria-label={`Book an appointment with ${doc.name}`}
+                  class="group inline-flex items-center gap-1.5 text-base font-semibold text-brand-black"
+                >
+                  <span class="border-b-2 border-brand-blue pb-0.5 transition-colors group-hover:border-brand-yellow">Book with doctor</span>
+                  <ArrowRight className={arrowMove} aria-hidden="true" />
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a href="/doctors" class:list={['mt-10 sm:hidden', textLink]}>
+        <span class={textLinkRule}>Full weekly OPD schedule</span>
+        <ArrowRight className={arrowMove} aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Community outreach and floor directory -->
+  <section class="bg-brand-white">
+    <div class="mx-auto grid max-w-[84rem] gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow flex items-center gap-3 text-brand-black/60">
+          <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
+          Community Outreach &amp; CSR
+        </p>
+        <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+          Giving back to the community
+        </h2>
+        <p class="mt-5 max-w-xl leading-[1.7] text-brand-black/70">{gallery.csr.intro}</p>
+
+        <div class="mt-10">
+          <TrustCounters />
+        </div>
+
+        <p class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.95rem] font-medium text-brand-black/70">
+          <span>Rural eye camps</span>
+          <StarMark class="h-2.5 w-2.5 text-brand-yellow" />
+          <span>Rath Yatra First Aid camps</span>
+        </p>
+
+        <a href="/gallery" class:list={['mt-8', textLink]}>
+          <span class={textLinkRule}>Explore photo &amp; certificates gallery</span>
+          <ArrowRight className={arrowMove} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="lg:col-span-5" data-reveal style="--reveal-delay:100ms">
+        <div class="rounded-[2rem] bg-brand-peach p-7 sm:p-9">
+          <h2 class="font-display text-[2rem] leading-tight font-medium tracking-tight text-brand-black">
+            Hospital floor directory
+          </h2>
+          <p class="mt-2 text-[0.95rem] text-brand-black/65">Find where to go on your visit.</p>
+          <div class="mt-7">
+            <FloorDirectory layout="stacked" />
+          </div>
+          <a href="/patient-guide" class:list={['mt-8', textLink]}>
+            <span class={textLinkRule}>Plan your visit</span>
+            <ArrowRight className={arrowMove} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

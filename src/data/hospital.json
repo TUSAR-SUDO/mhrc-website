@@ -1,0 +1,65 @@
+{
+  "nameEn": "Moon Eye Hospital and Research Centre",
+  "shortName": "MHRC",
+  "nameOdia": "ମୁନ୍ ଆଇ ହସ୍ପିଟାଲ୍ ଆଣ୍ଡ୍ ରିସର୍ଚ୍ଚସେଣ୍ଟର",
+  "established": "2024–25",
+  "tagline": "Better Vision, Brighter Lives",
+  "secondaryTaglines": [
+    "Your Vision is Our Mission",
+    "Your Eyes, Our Priority",
+    "Healthier People, Brighter Tomorrow",
+    "Care, Precision, Trust for a Clearer Tomorrow"
+  ],
+  "about": {
+    "overview": "Established in 2024–25, Moon Eye Hospital and Research Centre is dedicated to providing world-class eye care treatments with a compassionate touch. Our core purpose is to eliminate avoidable blindness and provide affordable ophthalmic services to all sections of society."
+  },
+  "whyChoose": [
+    "Experienced & Gold Medalist Doctors",
+    "Advanced German Technology & Equipment",
+    "Transparent & Affordable Treatment Plans",
+    "Patient-Centered Care with Personal Attention",
+    "Specialized Wings for Pediatric & Elderly Care",
+    "Regular Follow-ups and Vision Support"
+  ],
+  "address": {
+    "line1": "Plot No. 754/460, Near Sarada Matha",
+    "line2": "Old Town, Bhubaneswar (Bhubaneswar-2)",
+    "state": "Odisha",
+    "full": "Plot No. 754/460, Near Sarada Matha, Old Town, Bhubaneswar (Bhubaneswar-2), Odisha"
+  },
+  "phones": {
+    "emergency": {
+      "label": "Primary Mobile / Emergency",
+      "display": "+91 7077959324",
+      "tel": "+917077959324"
+    },
+    "reception": {
+      "label": "Helpdesk / Reception Mobile",
+      "display": "+91 8144808757",
+      "tel": "+918144808757"
+    },
+    "landline": {
+      "label": "Landline",
+      "display": "0674-3142324",
+      "tel": "+916743142324"
+    }
+  },
+  "email": "mooneyehospitalresearchcentre@gmail.com",
+  "emergencyCare": "24/7 dedicated support for eye trauma",
+  "publicEmergencyNumbers": [
+    { "label": "Police", "number": "100" },
+    { "label": "Fire Brigade", "number": "101" },
+    { "label": "Ambulance", "number": "108" }
+  ],
+  "clientConfirm": {
+    "domain": "https://www.mooneyehospital.com",
+    "domainNote": "PPT listed www.mooneyehosital.com — likely a typo for www.mooneyehospital.com.",
+    "opdTimings": "",
+    "opdTimingsNote": "Daily OPD opening and closing hours are not confirmed. Leave empty until the client confirms.",
+    "whatsappNumber": "+917077959324",
+    "whatsappNote": "Confirm whether 7077959324 or 8144808757 is the WhatsApp booking number.",
+    "opticalCounter": null,
+    "opticalCounterNote": "Confirm if an in-house optical store should be listed.",
+    "csrStatsNote": "Confirm whether the CSR figures are cumulative outreach before the 2024–25 hospital establishment."
+  }
+}

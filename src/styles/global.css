@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
+
+/*
+ * MHRC brand tokens (from the hospital ID card & circular emblem).
+ * Use ONLY these colors. Do not add navy, indigo or purple.
+ */
+:root {
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Karla Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-display);
+
+  --brand-blue: #1ba4e3;
+  --brand-blue-deep: #1582b8;
+  --brand-yellow: #f6bc01;
+  --brand-peach: #fdf5e8;
+  --brand-peach-tint: #f9e6ce;
+  --brand-white: #ffffff;
+  --brand-black: #181a1f;
+
+  font-size: 100%;
+}
+
+/* Low-vision text size toggle (A- / A / A+). Body text stays at 16px or more. */
+html[data-text-size="small"] {
+  font-size: 88.9%;
+}
+html[data-text-size="normal"] {
+  font-size: 100%;
+}
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--brand-black);
+  background-color: var(--brand-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 20, "WONK" 0;
+}
+
+::selection {
+  background: var(--brand-yellow);
+  color: var(--brand-black);
+}
+
+/* Clear keyboard focus states for all interactive elements */
+:focus-visible {
+  outline: 3px solid var(--brand-blue-deep);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Small caps label (Karla, wide tracking) */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Marquee ribbon and gentle float for decorative marks */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scroll reveal. The page script adds .reveal, so content stays visible without JS. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

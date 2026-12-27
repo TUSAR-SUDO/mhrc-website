@@ -1,0 +1,142 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/karla';
+import '@styles/global.css';
+import hospital from '@data/hospital.json';
+import Header from '@components/static/Header.astro';
+import Footer from '@components/static/Footer.astro';
+import StickyMobileBar from '@components/static/StickyMobileBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${hospital.nameEn} | NABH Accredited Eye Hospital in Old Town, Bhubaneswar`,
+  description = `${hospital.nameEn} (${hospital.shortName}) in Old Town, Bhubaneswar offers cataract surgery, retina, glaucoma, oculoplasty and 24/7 emergency eye care. Cashless Ayushman Bharat PM-JAY and Odisha GJAY support.`,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL(hospital.clientConfirm.domain);
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: hospital.nameEn,
+  alternateName: [hospital.shortName, hospital.nameOdia],
+  url: siteUrl.href,
+  description,
+  telephone: hospital.phones.emergency.tel,
+  email: hospital.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: hospital.address.line1,
+    addressLocality: hospital.address.line2,
+    addressRegion: hospital.address.state,
+    addressCountry: 'IN',
+  },
+  areaServed: 'Bhubaneswar, Odisha',
+  medicalSpecialty: 'Ophthalmology',
+  availableService: [
+    { '@type': 'MedicalProcedure', name: 'Cataract Surgery (Phacoemulsification & SICS)' },
+    { '@type': 'MedicalProcedure', name: 'Retina Services' },
+    { '@type': 'MedicalProcedure', name: 'Glaucoma Treatment' },
+    { '@type': 'MedicalProcedure', name: 'Oculoplasty' },
+    { '@type': 'MedicalProcedure', name: 'Emergency Eye Care' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1BA4E3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={hospital.nameEn} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      try {
+        var s = localStorage.getItem('mhrc-text-size');
+        if (s === 'small' || s === 'normal' || s === 'large') {
+          document.documentElement.dataset.textSize = s;
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col pb-14 md:pb-0">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-blue focus:px-4 focus:py-2 focus:text-brand-white"
+    >
+      Skip to main content
+    </a>
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <StickyMobileBar />
+
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Scroll reveal: elements opt in with [data-reveal]. Without JS they stay visible. */
+      const revealEls = document.querySelectorAll('[data-reveal]');
+      if (revealEls.length && !reduce && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                io.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -6% 0px', threshold: 0.05 },
+        );
+        revealEls.forEach((el) => {
+          el.classList.add('reveal');
+          io.observe(el);
+        });
+      }
+
+      /* Light scroll parallax: elements opt in with [data-parallax] and [data-speed]. */
+      const parallaxEls = document.querySelectorAll<HTMLElement>('[data-parallax]');
+      if (parallaxEls.length && !reduce) {
+        let ticking = false;
+        const update = () => {
+          const vh = window.innerHeight;
+          parallaxEls.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            const center = rect.top + rect.height / 2 - vh / 2;
+            const speed = Number(el.dataset.speed ?? '0.06');
+            const y = Math.max(-24, Math.min(24, -center * speed));
+            el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+          });
+          ticking = false;
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "note": "Add photos to src/assets/ and add a matching entry to items. Astro Sharp optimizes every image to AVIF/WebP.",
+  "csr": {
+    "intro": "Giving back to the community is at the heart of MHRC. The hospital hosts regular rural eye camps to reach underserved populations and conducts First Aid Camps during Rath Yatra.",
+    "stats": [
+      { "value": "1,000+", "label": "Camps Conducted" },
+      { "value": "75,000+", "label": "Patients Served" },
+      { "value": "15,000+", "label": "Free Surgeries" }
+    ]
+  },
+  "categories": [
+    { "id": "all", "label": "All" },
+    { "id": "facility", "label": "Hospital Facility" },
+    { "id": "equipment", "label": "Diagnostic Equipment" },
+    { "id": "certificates", "label": "NABH & Certificates" },
+    { "id": "csr", "label": "Rural Eye Camps & Rath Yatra" }
+  ],
+  "items": []
+}

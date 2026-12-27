@@ -1,0 +1,33 @@
+---
+import patientGuide from '@data/patientGuide.json';
+
+interface Props {
+  layout?: 'two' | 'stacked';
+}
+
+const { layout = 'two' } = Astro.props;
+const floors = patientGuide.floorDirectory;
+---
+
+<div class:list={['grid gap-8', layout === 'two' && 'md:grid-cols-2']}>
+  {
+    floors.map((floor, index) => (
+      <section class:list={[index > 0 && layout === 'stacked' && 'border-t border-brand-black/10 pt-8']}>
+        <h3 class="font-display text-xl font-semibold tracking-tight text-brand-black">{floor.floor}</h3>
+        <ul class="mt-3 grid grid-cols-1 gap-x-5 gap-y-2 sm:grid-cols-2">
+          {floor.areas.map((area) => (
+            <li class="flex items-start gap-2.5 text-[0.98rem] leading-snug text-brand-black/85">
+              <span aria-hidden="true" class="mt-[0.5em] h-1.5 w-1.5 shrink-0 rotate-45 bg-brand-blue-deep" />
+              <span>
+                {area.name}
+                {'full' in area && area.full ? (
+                  <span class="block text-[0.82rem] text-brand-black/55">{area.full}</span>
+                ) : null}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
