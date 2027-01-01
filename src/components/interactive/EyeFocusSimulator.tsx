@@ -132,18 +132,18 @@ export default function EyeFocusSimulator() {
   return (
     <div className="w-full max-w-4xl mx-auto rounded-[28px] bg-white border border-[#D8E6F0] shadow-[0_10px_34px_rgba(14,110,158,0.08)] overflow-hidden">
       {/* Header & Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5 bg-gradient-to-r from-[#FDF5E8] via-[#FFFBF3] to-[#F3FAFE] border-b border-[#F2DEC0]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#FDF5E8] via-[#FFFBF3] to-[#F3FAFE] border-b border-[#F2DEC0]">
         <div>
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
+          <p className="text-[0.72rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
             Interactive Optical Simulator
           </p>
-          <h3 className="text-lg sm:text-xl font-bold text-[#181A1F] mt-0.5">
+          <h3 className="text-[1.08rem] sm:text-xl font-bold text-[#181A1F] mt-0.5 leading-snug">
             How Light Focuses Inside the Eye
           </h3>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
           <div
-            className="flex w-full flex-col gap-1 rounded-2xl bg-white p-1 border border-[#D8E6F0] sm:w-auto sm:flex-row sm:items-center sm:rounded-full"
+            className="grid w-full grid-cols-2 gap-1 rounded-full bg-white p-1 border border-[#D8E6F0] sm:flex sm:w-auto sm:items-center"
             role="tablist"
             aria-label="Lens state"
           >
@@ -152,7 +152,7 @@ export default function EyeFocusSimulator() {
               role="tab"
               aria-selected={!isClear}
               onClick={() => setMode('cataract')}
-              className={`w-full px-4 py-1.5 rounded-full text-xs sm:w-auto sm:text-sm font-semibold transition-all min-h-[40px] ${
+              className={`px-3 py-1.5 rounded-full text-[0.78rem] sm:px-4 sm:text-sm font-semibold whitespace-nowrap transition-all min-h-[42px] ${
                 !isClear ? 'bg-[#F6BC01] text-[#181A1F] shadow-sm' : 'text-[#181A1F]/75 hover:text-[#181A1F]'
               }`}
             >
@@ -163,7 +163,7 @@ export default function EyeFocusSimulator() {
               role="tab"
               aria-selected={isClear}
               onClick={() => setMode('clear')}
-              className={`w-full px-4 py-1.5 rounded-full text-xs sm:w-auto sm:text-sm font-semibold transition-all min-h-[40px] ${
+              className={`px-3 py-1.5 rounded-full text-[0.78rem] sm:px-4 sm:text-sm font-semibold whitespace-nowrap transition-all min-h-[42px] ${
                 isClear ? 'bg-[#0E6E9E] text-white shadow-sm' : 'text-[#181A1F]/75 hover:text-[#181A1F]'
               }`}
             >
@@ -174,24 +174,20 @@ export default function EyeFocusSimulator() {
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
             aria-pressed={!isPlaying}
-            className="w-full px-3.5 py-1.5 rounded-full text-xs sm:w-auto sm:text-sm font-semibold bg-white text-[#181A1F] border border-[#D8E6F0] hover:border-[#1BA4E3] min-h-[40px]"
+            className="w-full px-3.5 py-1.5 rounded-full text-[0.8rem] sm:w-auto sm:text-sm font-semibold bg-white text-[#181A1F] border border-[#D8E6F0] hover:border-[#1BA4E3] min-h-[40px]"
           >
-            {isPlaying ? 'Pause' : 'Play'}
+            {isPlaying ? 'Pause Simulation' : 'Play Simulation'}
           </button>
         </div>
       </div>
 
-      {/* Crisp Labeled Optical Stage */}
-      <div className="p-4 sm:p-6 bg-gradient-to-b from-white to-[#F9FCFF]">
-        <div
-          className="overflow-x-auto pb-1"
-          tabIndex={0}
-          role="group"
-          aria-label="Eye diagram. On small screens, scroll sideways to see all labels."
-        >
+      {/* Crisp Labeled Optical Stage — 100% visible with zero horizontal scroll on all screens */}
+      <div className="p-3 sm:p-6 bg-gradient-to-b from-white to-[#F9FCFF]">
+        <div className="w-full overflow-hidden">
         <svg
           viewBox="0 0 760 390"
-          className="w-full min-w-[680px] lg:min-w-0 h-auto block"
+          preserveAspectRatio="xMidYMid meet"
+          className="w-full h-auto block"
           role="img"
           aria-label={
             isClear
@@ -317,8 +313,8 @@ export default function EyeFocusSimulator() {
             ))}
           </g>
 
-          {/* ===== CRISP ANATOMICAL CALLOUT LABELS ===== */}
-          <g fontFamily="Karla, system-ui, sans-serif">
+          {/* ===== DESKTOP: CRISP ANATOMICAL CALLOUT LABELS ===== */}
+          <g fontFamily="Karla, system-ui, sans-serif" className="hidden lg:inline">
             {/* 1. Incoming Light */}
             <rect x="26" y="82" width="128" height="28" rx="14" fill="#FDF5E8" stroke="#F2DEC0" strokeWidth="1.4" />
             <text x="90" y="100" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#181A1F">Incoming Light</text>
@@ -365,15 +361,72 @@ export default function EyeFocusSimulator() {
             <rect x="386" y="342" width="136" height="28" rx="14" fill="#FDF5E8" stroke="#F2DEC0" strokeWidth="1.4" />
             <text x="454" y="360" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#181A1F">Retina Layer</text>
           </g>
+
+          {/* ===== MOBILE & TABLET: LARGE CRISP NUMBERED PINS (1-6, zero sideways scroll) ===== */}
+          <g fontFamily="Karla, system-ui, sans-serif" className="lg:hidden" aria-hidden="true">
+            {/* 1. Incoming Light */}
+            <circle cx="96" cy="100" r="22" fill="#FDF5E8" stroke="#F6BC01" strokeWidth="3.5" />
+            <text x="96" y="108" textAnchor="middle" fontSize="22" fontWeight="800" fill="#181A1F">1</text>
+
+            {/* 2. Cornea */}
+            <circle cx="222" cy="96" r="22" fill="#FFFFFF" stroke="#0E6E9E" strokeWidth="3.5" />
+            <text x="222" y="104" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0E6E9E">2</text>
+
+            {/* 3. Lens (Dynamic Color) */}
+            <circle cx="332" cy="68" r="24" fill={isClear ? '#0E6E9E' : '#F6BC01'} stroke="#FFFFFF" strokeWidth="3" />
+            <text x="332" y="76" textAnchor="middle" fontSize="22" fontWeight="800" fill={isClear ? '#FFFFFF' : '#181A1F'}>3</text>
+
+            {/* 4. Focus / Glare */}
+            <circle cx="576" cy="92" r="24" fill="#1BA4E3" stroke="#FFFFFF" strokeWidth="3" />
+            <text x="576" y="100" textAnchor="middle" fontSize="22" fontWeight="800" fill="#FFFFFF">4</text>
+
+            {/* 5. Retina Layer */}
+            <circle cx="454" cy="342" r="22" fill="#FDF5E8" stroke="#E59866" strokeWidth="3.5" />
+            <text x="454" y="350" textAnchor="middle" fontSize="22" fontWeight="800" fill="#181A1F">5</text>
+
+            {/* 6. Optic Nerve */}
+            <circle cx="648" cy="276" r="22" fill="#FFFFFF" stroke="#0E6E9E" strokeWidth="3.5" />
+            <text x="648" y="284" textAnchor="middle" fontSize="22" fontWeight="800" fill="#0E6E9E">6</text>
+          </g>
         </svg>
         </div>
-        <p className="mt-2 text-[0.75rem] text-[#181A1F]/70 lg:hidden" aria-hidden="true">
-          Swipe the diagram sideways to see all six labels.
-        </p>
+
+        {/* Mobile & Tablet Symmetrical 2x3 Legend Grid (replaces sideways scroll) */}
+        <ul className="mt-3 grid grid-cols-2 gap-2 lg:hidden" aria-label="Diagram labels">
+          {[
+            { num: '1', label: 'Incoming Light', tone: 'bg-[#FDF5E8] text-[#181A1F] border-[#F6BC01]' },
+            { num: '2', label: 'Cornea', tone: 'bg-white text-[#0E6E9E] border-[#0E6E9E]' },
+            {
+              num: '3',
+              label: isClear ? 'Clear IOL Lens' : 'Clouded Cataract',
+              tone: isClear ? 'bg-[#0E6E9E] text-white border-[#0E6E9E]' : 'bg-[#F6BC01] text-[#181A1F] border-[#F6BC01]',
+            },
+            {
+              num: '4',
+              label: isClear ? 'Sharp Focus' : 'Hazy Glare',
+              tone: 'bg-[#1BA4E3] text-white border-[#1BA4E3]',
+            },
+            { num: '5', label: 'Retina Layer', tone: 'bg-[#FDF5E8] text-[#181A1F] border-[#E59866]' },
+            { num: '6', label: 'Optic Nerve', tone: 'bg-white text-[#0E6E9E] border-[#0E6E9E]' },
+          ].map((item) => (
+            <li
+              key={item.num}
+              className="flex items-center gap-2 rounded-xl border border-[#E5EDF4] bg-white px-2.5 py-2 text-[0.78rem] leading-tight font-semibold text-[#181A1F]"
+            >
+              <span
+                aria-hidden="true"
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[0.72rem] font-extrabold ${item.tone}`}
+              >
+                {item.num}
+              </span>
+              <span className="truncate">{item.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Plain-English Status Footer */}
-      <div className="px-6 py-4 bg-[#F8FCFF] border-t border-[#D8E6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-[#F8FCFF] border-t border-[#D8E6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <p className="text-sm sm:text-base font-semibold text-[#181A1F]">
           {isClear
             ? 'Clear IOL Lens: Light particles converge cleanly to a sharp, glowing point on the retina.'

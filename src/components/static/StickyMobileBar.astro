@@ -7,11 +7,11 @@ const emergency = hospital.phones.emergency;
 
 <nav
   aria-label="Quick actions"
-  class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-brand-black/10 bg-brand-white md:hidden"
+  class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-[#D8E6F0] bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_rgba(14,110,158,0.1)] backdrop-blur-md md:hidden"
 >
   <a
     href={`tel:${emergency.tel}`}
-    class="flex min-h-14 flex-col items-center justify-center gap-1 px-2 py-2 text-[0.78rem] font-semibold tracking-wide text-brand-black"
+    class="flex min-h-14 flex-col items-center justify-center gap-1 px-2 py-2 text-[0.78rem] font-semibold tracking-wide text-brand-black transition-colors hover:text-[#0E6E9E]"
   >
     <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 text-brand-blue-deep" fill="none" stroke="currentColor" stroke-width="1.75">
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -22,7 +22,7 @@ const emergency = hospital.phones.emergency;
     href={DEFAULT_WHATSAPP_URL}
     target="_blank"
     rel="noopener noreferrer"
-    class="flex min-h-14 flex-col items-center justify-center gap-1 border-x border-brand-black/10 px-2 py-2 text-[0.78rem] font-semibold tracking-wide text-brand-black"
+    class="flex min-h-14 flex-col items-center justify-center gap-1 border-x border-[#E5EDF4] px-2 py-2 text-[0.78rem] font-semibold tracking-wide text-brand-black transition-colors hover:text-[#0E6E9E]"
   >
     <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 text-brand-blue-deep" fill="none" stroke="currentColor" stroke-width="1.75">
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
@@ -31,7 +31,7 @@ const emergency = hospital.phones.emergency;
   </a>
   <a
     href="/contact"
-    class="flex min-h-14 flex-col items-center justify-center gap-1 bg-brand-black px-2 py-2 text-[0.78rem] font-semibold tracking-wide text-brand-white"
+    class="flex min-h-14 flex-col items-center justify-center gap-1 bg-[#0E6E9E] px-2 py-2 text-[0.78rem] font-semibold tracking-wide text-white transition-colors hover:bg-[#0B5E8A]"
   >
     <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75">
       <rect x="3" y="4" width="18" height="18" rx="2" />

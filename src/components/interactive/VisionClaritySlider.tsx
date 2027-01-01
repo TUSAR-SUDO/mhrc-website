@@ -24,32 +24,33 @@ export default function VisionClaritySlider({
   return (
     <div className="w-full max-w-4xl mx-auto rounded-[28px] bg-white border border-[#D8E6F0] shadow-[0_10px_34px_rgba(14,110,158,0.08)] overflow-hidden">
       {/* Header & Quick Presets */}
-      <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-5 bg-gradient-to-r from-[#FDF5E8] via-[#FFFBF3] to-[#F3FAFE] border-b border-[#F2DEC0]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#FDF5E8] via-[#FFFBF3] to-[#F3FAFE] border-b border-[#F2DEC0]">
         <div>
-          <p className="text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
+          <p className="text-[0.72rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
             Interactive Patient Vision Preview
           </p>
-          <h3 className="text-lg sm:text-xl font-bold text-[#181A1F] mt-0.5">
+          <h3 className="text-[1.08rem] sm:text-xl font-bold text-[#181A1F] mt-0.5 leading-snug">
             See the Difference: Cataract Haze vs. Clear IOL Vision
           </h3>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-1.5 bg-white/90 p-1 rounded-2xl border border-[#D8E6F0] sm:w-auto sm:rounded-full" role="group" aria-label="Vision comparison presets">
+        <div className="grid w-full grid-cols-3 items-center gap-1 bg-white/90 p-1 rounded-full border border-[#D8E6F0] sm:flex sm:w-auto sm:gap-1.5" role="group" aria-label="Vision comparison presets">
           {[
-            { label: 'Cataract Haze', val: 84, active: split >= 70 },
-            { label: '50 / 50', val: 50, active: split > 30 && split < 70 },
-            { label: 'Clear IOL', val: 16, active: split <= 30 },
+            { label: 'Cataract Haze', short: 'Cataract', val: 84, active: split >= 70 },
+            { label: '50 / 50', short: '50 / 50', val: 50, active: split > 30 && split < 70 },
+            { label: 'Clear IOL', short: 'Clear IOL', val: 16, active: split <= 30 },
           ].map((btn) => (
             <button
               key={btn.label}
               type="button"
               onClick={() => setSplit(btn.val)}
-              className={`flex-1 px-3 py-1.5 text-xs sm:flex-none sm:px-3.5 sm:text-sm font-semibold whitespace-nowrap rounded-full transition-all min-h-[40px] ${
+              className={`px-2 py-1.5 text-[0.76rem] sm:px-3.5 sm:text-sm font-semibold whitespace-nowrap rounded-full transition-all min-h-[40px] ${
                 btn.active
                   ? 'bg-[#0E6E9E] text-white shadow-sm'
                   : 'text-[#181A1F]/75 hover:text-[#181A1F]'
               }`}
             >
-              {btn.label}
+              <span className="sm:hidden">{btn.short}</span>
+              <span className="hidden sm:inline">{btn.label}</span>
             </button>
           ))}
         </div>
@@ -120,17 +121,17 @@ export default function VisionClaritySlider({
       </div>
 
       {/* Mobile side labels (kept outside the image so they never cover the handle) */}
-      <div className="flex flex-wrap items-center gap-2 px-4 py-3 bg-white border-t border-[#D8E6F0] sm:hidden">
-        <span className="inline-flex items-center rounded-full bg-[#181A1F] px-3 py-1.5 text-[0.75rem] font-bold text-[#FDF5E8]">
-          Left: Clouded Cataract Vision
+      <div className="grid grid-cols-2 gap-2 px-4 py-3 bg-white border-t border-[#D8E6F0] sm:hidden">
+        <span className="inline-flex items-center justify-center rounded-full bg-[#181A1F] px-2.5 py-1.5 text-[0.72rem] font-bold text-[#FDF5E8]">
+          Left: Cataract Haze
         </span>
-        <span className="inline-flex items-center rounded-full bg-[#0E6E9E] px-3 py-1.5 text-[0.75rem] font-bold text-white">
-          Right: Clear IOL Vision
+        <span className="inline-flex items-center justify-center rounded-full bg-[#0E6E9E] px-2.5 py-1.5 text-[0.72rem] font-bold text-white">
+          Right: Clear IOL
         </span>
       </div>
 
       {/* Keyboard Accessible Range Slider */}
-      <div className="px-6 py-4 bg-white border-t border-[#D8E6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="px-4 py-3.5 sm:px-6 sm:py-4 bg-white border-t border-[#D8E6F0] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
         <label className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-2 text-sm font-medium text-[#181A1F]">
           <span className="whitespace-nowrap text-[#0E6E9E] font-bold">Drag or slide:</span>
           <input

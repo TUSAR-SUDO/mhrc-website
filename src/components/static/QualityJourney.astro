@@ -26,9 +26,9 @@ const nabh = about.nabh;
   </div>
 
   <div class="lg:col-span-7" data-reveal style="--reveal-delay:100ms">
-    <div class="relative overflow-hidden rounded-[2rem] bg-brand-black p-7 text-brand-peach sm:p-9">
+    <div class="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#0B5E8A] p-6 text-white shadow-[0_20px_44px_-24px_rgba(14,110,158,0.55)] sm:p-9">
       <svg
-        class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 text-brand-yellow/15"
+        class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 text-brand-yellow/20"
         viewBox="0 0 100 100"
         fill="currentColor"
         aria-hidden="true"
@@ -39,12 +39,12 @@ const nabh = about.nabh;
       <div class="relative flex flex-wrap items-center gap-5">
         <SealNabh class="h-16 w-16 shrink-0" />
         <div>
-          <p class="font-display text-2xl leading-tight font-medium text-brand-peach">NABH Accredited</p>
-          <p class="mt-1 text-[0.95rem] text-brand-peach/65">Entry-Level quality standards</p>
+          <p class="font-display text-2xl leading-tight font-medium text-white">NABH Accredited</p>
+          <p class="mt-1 text-[0.95rem] text-[#FDF5E8]/85">Entry-Level quality standards</p>
         </div>
       </div>
 
-      <p class="relative mt-6 max-w-xl leading-[1.7] text-brand-peach/75">{nabh.statement}</p>
+      <p class="relative mt-6 max-w-xl leading-[1.7] text-white/90">{nabh.statement}</p>
     </div>
   </div>
 </div>
@@ -72,7 +72,7 @@ const nabh = about.nabh;
             )}
             <span
               aria-hidden="true"
-              class="journey-dot relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand-yellow bg-brand-black font-display text-[1rem] font-semibold text-brand-yellow"
+              class="journey-dot relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand-yellow bg-[#0E6E9E] font-display text-[1rem] font-semibold text-white shadow-[0_6px_14px_-4px_rgba(14,110,158,0.45)]"
               style={`--step:${i}`}
             >
               {step.step}

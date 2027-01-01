@@ -95,26 +95,27 @@ const btnSheen =
 ---
 
 <BaseLayout>
-  <!-- Hero: editorial left + curved slit-lamp showcase + floating cards + stats bar + quick services -->
-  <section class="relative overflow-hidden border-b border-[#D8E6F0] bg-gradient-to-b from-[#FDF5E8]/85 via-[#FDF5E8]/35 to-white pt-8 pb-12 sm:pt-12 sm:pb-14">
+  <!-- Hero: visual-first symmetrical on mobile, editorial left + curved slit-lamp right on desktop -->
+  <section class="relative overflow-hidden border-b border-[#D8E6F0] bg-gradient-to-b from-[#FDF5E8]/85 via-[#FDF5E8]/35 to-white pt-6 pb-10 sm:pt-12 sm:pb-14">
     <div class="relative mx-auto max-w-[84rem] px-4 sm:px-6">
-      <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
-        <!-- Left narrative -->
-        <div class="relative lg:col-span-6">
-          <p class="hero-rise flex items-center gap-3" style="--hero-delay:40ms">
-            <span class="eyebrow text-[#181A1F]/75">NABH Accredited Eye Hospital</span>
-            <span class="h-[2px] w-14 rounded-full bg-[#F6BC01]" aria-hidden="true"></span>
+      <div class="grid items-center gap-6 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-6">
+        <!-- Block A: Eyebrow + Headline + Subtitle (Order 1 on mobile, Top-Left on desktop) -->
+        <div class="relative text-center lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
+          <p class="hero-rise flex items-center justify-center gap-2.5 lg:justify-start lg:gap-3" style="--hero-delay:40ms">
+            <span class="h-[2px] w-7 rounded-full bg-[#F6BC01] lg:hidden" aria-hidden="true"></span>
+            <span class="eyebrow text-[0.7rem] text-[#181A1F]/75 sm:text-[0.75rem]">NABH Accredited Eye Hospital</span>
+            <span class="h-[2px] w-7 rounded-full bg-[#F6BC01] lg:w-14" aria-hidden="true"></span>
           </p>
 
           <h1
-            class="hero-rise mt-5 font-display text-[2.6rem] leading-[1.04] font-medium tracking-[-0.025em] text-brand-black sm:text-[3.4rem] xl:text-[4rem]"
+            class="hero-rise mt-3.5 font-display text-[2.1rem] leading-[1.06] font-medium tracking-[-0.025em] text-brand-black sm:mt-5 sm:text-[3.4rem] xl:text-[4rem]"
             style="--hero-delay:110ms"
           >
             Expert Eye Care for a<br />
             <span class="relative inline-block">
               <em class="font-light text-[#0E6E9E]">Brighter Tomorrow</em>
               <svg
-                class="pointer-events-none -mt-1 block h-3 w-full text-[#F6BC01]"
+                class="pointer-events-none -mt-0.5 block h-2.5 w-full text-[#F6BC01] sm:-mt-1 sm:h-3"
                 viewBox="0 0 280 12"
                 fill="none"
                 preserveAspectRatio="none"
@@ -130,57 +131,15 @@ const btnSheen =
             </span>
           </h1>
 
-          <p class="hero-rise mt-5 max-w-[33rem] text-[1.1rem] leading-[1.65] text-brand-black/75" style="--hero-delay:180ms">
+          <p class="hero-rise mx-auto mt-3.5 max-w-[33rem] text-[0.98rem] leading-[1.6] text-brand-black/75 sm:mt-5 sm:text-[1.1rem] lg:mx-0" style="--hero-delay:180ms">
             Advanced treatment, trusted specialists, and compassionate care — now in Old Town, Bhubaneswar.
           </p>
-
-          <div class="hero-rise mt-7 flex flex-wrap items-center gap-3.5" style="--hero-delay:240ms">
-            <a href="/contact" class={primaryBtn}>
-              <span aria-hidden="true" class={btnSheen} />
-              <CalendarDays className="relative z-10 h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
-              <span class="relative z-10">Book OPD Appointment</span>
-              <ArrowRight
-                className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </a>
-            <a
-              href="#doctors"
-              class="inline-flex min-h-12 items-center gap-2 rounded-full border border-[#D8E6F0] bg-white/95 px-5 py-3 text-base font-semibold text-brand-black shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1BA4E3] hover:text-[#0E6E9E]"
-            >
-              <Stethoscope className="h-4 w-4 text-[#0E6E9E]" aria-hidden="true" />
-              Find a Doctor
-            </a>
-          </div>
-
-          <!-- 4-item micro-trust strip -->
-          <ul
-            class="hero-rise mt-8 grid max-w-[34rem] grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4"
-            style="--hero-delay:300ms"
-          >
-            <li class="flex items-center gap-2 text-[0.82rem] leading-tight font-semibold text-brand-black/80">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
-              <span>NABH Accredited</span>
-            </li>
-            <li class="flex items-center gap-2 text-[0.82rem] leading-tight font-semibold text-brand-black/80">
-              <Users className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
-              <span>Expert Eye Specialists</span>
-            </li>
-            <li class="flex items-center gap-2 text-[0.82rem] leading-tight font-semibold text-brand-black/80">
-              <Clock className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
-              <span>Advanced Diagnostics</span>
-            </li>
-            <li class="flex items-center gap-2 text-[0.82rem] leading-tight font-semibold text-brand-black/80">
-              <HeartHandshake className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
-              <span>Compassionate Care</span>
-            </li>
-          </ul>
         </div>
 
-        <!-- Right curved slit-lamp hero + 2 overlapping cards -->
-        <div class="hero-rise relative lg:col-span-6" style="--hero-delay:160ms">
-          <div class="relative overflow-hidden rounded-tl-[9rem] rounded-tr-[2rem] rounded-br-[2rem] rounded-bl-[4rem] border-l-[6px] border-[#1BA4E3]/25 bg-brand-peach-tint shadow-[0_24px_55px_-30px_rgba(14,110,158,0.35)]">
-            <div class="aspect-[16/11] sm:aspect-[16/10]">
+        <!-- Block B: Hero visual showcase (Order 2 on mobile = ABOVE THE FOLD!, Right column on desktop) -->
+        <div class="hero-rise relative lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1" style="--hero-delay:160ms">
+          <div class="relative overflow-hidden rounded-[1.5rem] border border-[#F2DEC0]/80 bg-brand-peach-tint shadow-[0_20px_48px_-26px_rgba(14,110,158,0.32)] lg:rounded-tl-[9rem] lg:rounded-tr-[2rem] lg:rounded-br-[2rem] lg:rounded-bl-[4rem] lg:border-0 lg:border-l-[6px] lg:border-[#1BA4E3]/25">
+            <div class="aspect-[16/10]">
               <Picture
                 src={eyeExamination}
                 alt="A doctor examines a patient's eye at a slit-lamp biomicroscope at Moon Eye Hospital"
@@ -196,130 +155,185 @@ const btnSheen =
             </div>
           </div>
 
-          <!-- 2 overlapping cards -->
-          <div class="relative z-10 -mt-14 grid grid-cols-1 gap-3.5 px-2 sm:-mt-16 sm:grid-cols-2 sm:px-5">
+          <!-- 2 Symmetrical overlapping cards (side-by-side even on phone!) -->
+          <div class="relative z-10 -mt-10 grid grid-cols-2 items-stretch gap-2.5 px-1 sm:-mt-16 sm:gap-3.5 sm:px-5">
             <button
               type="button"
               data-hero-video-open
               aria-haspopup="dialog"
               aria-controls="hero-tour-modal"
               aria-label="Play Moon Eye Hospital and IOL optics tour video"
-              class="group relative cursor-pointer overflow-hidden rounded-2xl border-4 border-white bg-white text-left shadow-[0_18px_40px_-20px_rgba(24,26,31,0.32)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1BA4E3]"
+              class="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border-[3px] border-white bg-white text-left shadow-[0_14px_34px_-18px_rgba(24,26,31,0.32)] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1BA4E3] sm:border-4"
             >
-              <div class="aspect-[16/10] overflow-hidden rounded-xl">
+              <div class="relative h-full min-h-[7.5rem] w-full flex-1 overflow-hidden rounded-xl sm:aspect-[16/10]">
                 <Picture
                   src={hospitalBuilding}
                   alt="Moon Eye Hospital and Research Centre building in Old Town, Bhubaneswar"
                   formats={['avif', 'webp']}
                   fallbackFormat="webp"
                   widths={[360, 560]}
-                  sizes="(min-width: 640px) 280px, 100vw"
+                  sizes="(min-width: 640px) 280px, 48vw"
                   quality={82}
                   loading="eager"
                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-              </div>
-              <span
-                class="absolute inset-0 flex items-center justify-center bg-[#181A1F]/15 transition-colors group-hover:bg-[#0E6E9E]/25"
-                aria-hidden="true"
-              >
-                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#0E6E9E] shadow-md transition-transform duration-300 group-hover:scale-110">
-                  <Play className="ml-0.5 h-4 w-4 fill-current" />
+                <span
+                  class="absolute inset-0 flex items-center justify-center bg-[#181A1F]/18 transition-colors group-hover:bg-[#0E6E9E]/25"
+                  aria-hidden="true"
+                >
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#0E6E9E] shadow-md transition-transform duration-300 group-hover:scale-110 sm:h-11 sm:w-11">
+                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current sm:h-4 sm:w-4" />
+                  </span>
                 </span>
-              </span>
+                <span class="absolute right-2 bottom-2 left-2 rounded-lg bg-[#181A1F]/70 px-2 py-0.5 text-center text-[0.65rem] font-semibold text-white backdrop-blur-sm sm:hidden">
+                  Hospital Tour
+                </span>
+              </div>
             </button>
 
             <a
               href="/schemes"
-              class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-4 border-white bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#1BA4E3] p-4 text-white shadow-[0_18px_40px_-20px_rgba(14,110,158,0.55)] transition-transform duration-300 hover:-translate-y-1"
+              class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-[3px] border-white bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#1BA4E3] p-3 text-white shadow-[0_14px_34px_-18px_rgba(14,110,158,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:border-4 sm:p-4"
             >
               <span
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 z-10 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
               />
               <ShieldCheck
-                className="pointer-events-none absolute -right-3 -bottom-3 h-24 w-24 text-white/10"
+                className="pointer-events-none absolute -right-3 -bottom-3 h-16 w-16 text-white/10 sm:h-24 sm:w-24"
                 aria-hidden="true"
               />
               <div class="relative z-10">
-                <p class="text-[0.68rem] leading-snug font-bold tracking-[0.14em] text-[#FDF5E8] uppercase">
-                  Ayushman Bharat PM-JAY &amp; Odisha GJAY
+                <p class="text-[0.58rem] leading-tight font-bold tracking-[0.12em] text-[#FDF5E8] uppercase sm:text-[0.68rem] sm:tracking-[0.14em]">
+                  PM-JAY &amp; GJAY
                 </p>
-                <p class="mt-1.5 font-display text-[1.35rem] leading-tight font-semibold text-white">
+                <p class="mt-1 font-display text-[1rem] leading-tight font-semibold text-white sm:mt-1.5 sm:text-[1.35rem]">
                   100% Cashless Eye Care
                 </p>
-                <p class="mt-1 text-[0.78rem] font-medium text-white/85">₹5 lakh cover per family, per year</p>
+                <p class="mt-0.5 text-[0.68rem] leading-snug font-medium text-white/85 sm:mt-1 sm:text-[0.78rem]">
+                  ₹5 lakh cover / family
+                </p>
               </div>
-              <span class="relative z-10 mt-3 inline-flex w-fit items-center gap-1.5 rounded-full bg-[#F6BC01] px-3.5 py-1.5 text-[0.8rem] font-bold text-[#181A1F] transition-colors group-hover:bg-white">
-                Check Eligibility
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+              <span class="relative z-10 mt-2 inline-flex w-fit items-center gap-1 rounded-full bg-[#F6BC01] px-2.5 py-1 text-[0.68rem] font-bold text-[#181A1F] transition-colors group-hover:bg-white sm:mt-3 sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-[0.8rem]">
+                Check
+                <span class="hidden sm:inline">Eligibility</span>
+                <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               </span>
             </a>
           </div>
+        </div>
+
+        <!-- Block C: Equal thumb-zone CTAs + 2x2 micro-trust strip (Order 3 on mobile, Bottom-Left on desktop) -->
+        <div class="relative lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <div class="hero-rise grid grid-cols-2 items-stretch gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5" style="--hero-delay:240ms">
+            <a
+              href="/contact"
+              class="group relative inline-flex min-h-12 items-center justify-center gap-1.5 overflow-hidden rounded-full bg-[#0E6E9E] px-3.5 py-3 text-[0.88rem] font-semibold whitespace-nowrap text-white shadow-[0_10px_26px_-6px_rgba(14,110,158,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0B5E8A] hover:shadow-[0_14px_30px_-6px_rgba(27,164,227,0.48)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1BA4E3] focus-visible:ring-offset-2 sm:gap-2.5 sm:px-6 sm:text-base"
+            >
+              <span aria-hidden="true" class={btnSheen} />
+              <CalendarDays className="relative z-10 h-4 w-4 shrink-0 sm:h-[1.15rem] sm:w-[1.15rem]" aria-hidden="true" />
+              <span class="relative z-10 sm:hidden">Book OPD</span>
+              <span class="relative z-10 hidden sm:inline">Book OPD Appointment</span>
+              <ArrowRight
+                className="relative z-10 h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:h-4 sm:w-4"
+                aria-hidden="true"
+              />
+            </a>
+            <a
+              href="#doctors"
+              class="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-full border border-[#D8E6F0] bg-white/95 px-3.5 py-3 text-[0.88rem] font-semibold whitespace-nowrap text-brand-black shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1BA4E3] hover:text-[#0E6E9E] sm:gap-2 sm:px-5 sm:text-base"
+            >
+              <Stethoscope className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
+              Find a Doctor
+            </a>
+          </div>
+
+          <!-- 4-item micro-trust strip (symmetrical 2x2 on phone, 4-across on sm+) -->
+          <ul
+            class="hero-rise mx-auto mt-6 grid max-w-[34rem] grid-cols-2 gap-x-4 gap-y-2.5 sm:mt-7 sm:grid-cols-4 sm:gap-y-3 lg:mx-0"
+            style="--hero-delay:300ms"
+          >
+            <li class="flex items-center justify-center gap-1.5 text-[0.78rem] leading-tight font-semibold text-brand-black/80 sm:justify-start sm:gap-2 sm:text-[0.82rem]">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
+              <span>NABH Accredited</span>
+            </li>
+            <li class="flex items-center justify-center gap-1.5 text-[0.78rem] leading-tight font-semibold text-brand-black/80 sm:justify-start sm:gap-2 sm:text-[0.82rem]">
+              <Users className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
+              <span>Eye Specialists</span>
+            </li>
+            <li class="flex items-center justify-center gap-1.5 text-[0.78rem] leading-tight font-semibold text-brand-black/80 sm:justify-start sm:gap-2 sm:text-[0.82rem]">
+              <Clock className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
+              <span>Modern Diagnostics</span>
+            </li>
+            <li class="flex items-center justify-center gap-1.5 text-[0.78rem] leading-tight font-semibold text-brand-black/80 sm:justify-start sm:gap-2 sm:text-[0.82rem]">
+              <HeartHandshake className="h-4 w-4 shrink-0 text-[#0E6E9E]" aria-hidden="true" />
+              <span>Trusted Care</span>
+            </li>
+          </ul>
         </div>
       </div>
 
       <!-- Floating 4-stat trust bar with right optical iris accent -->
       <div
-        class="hero-rise relative mt-10 flex flex-col items-stretch justify-between overflow-hidden rounded-2xl border border-[#D8E6F0] bg-white shadow-[0_18px_40px_-24px_rgba(14,110,158,0.2)] lg:flex-row"
+        class="hero-rise relative mt-7 flex flex-col items-stretch justify-between overflow-hidden rounded-2xl border border-[#D8E6F0] bg-white shadow-[0_18px_40px_-24px_rgba(14,110,158,0.2)] sm:mt-10 lg:flex-row"
         style="--hero-delay:340ms"
       >
         <dl class="grid flex-1 grid-cols-2 divide-y divide-[#E5EDF4] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div class="flex items-center gap-3.5 px-5 py-4 sm:py-5">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDF7FC] text-[#0E6E9E]">
-              <Eye className="h-5 w-5" aria-hidden="true" />
+          <div class="flex items-center gap-2.5 border-r border-[#E5EDF4] px-3.5 py-3.5 sm:gap-3.5 sm:border-r-0 sm:px-5 sm:py-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF7FC] text-[#0E6E9E] sm:h-10 sm:w-10">
+              <Eye className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </span>
-            <div>
+            <div class="min-w-0">
               <dd
-                class="font-display text-xl leading-none font-semibold text-brand-black sm:text-2xl"
+                class="font-display text-lg leading-none font-semibold text-brand-black tabular-nums sm:text-2xl"
                 data-count="15000"
                 data-suffix="+"
               >
                 15,000+
               </dd>
-              <dt class="mt-1 text-[0.78rem] font-medium text-brand-black/65">Free Surgeries</dt>
+              <dt class="mt-1 text-[0.72rem] font-medium text-brand-black/65 sm:text-[0.78rem]">Free Surgeries</dt>
             </div>
           </div>
 
-          <div class="flex items-center gap-3.5 px-5 py-4 sm:py-5">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDF7FC] text-[#0E6E9E]">
-              <Users className="h-5 w-5" aria-hidden="true" />
+          <div class="flex items-center gap-2.5 px-3.5 py-3.5 sm:gap-3.5 sm:px-5 sm:py-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF7FC] text-[#0E6E9E] sm:h-10 sm:w-10">
+              <Users className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </span>
-            <div>
+            <div class="min-w-0">
               <dd
-                class="font-display text-xl leading-none font-semibold text-brand-black sm:text-2xl"
+                class="font-display text-lg leading-none font-semibold text-brand-black tabular-nums sm:text-2xl"
                 data-count="75000"
                 data-suffix="+"
               >
                 75,000+
               </dd>
-              <dt class="mt-1 text-[0.78rem] font-medium text-brand-black/65">Patients Served</dt>
+              <dt class="mt-1 text-[0.72rem] font-medium text-brand-black/65 sm:text-[0.78rem]">Patients Served</dt>
             </div>
           </div>
 
-          <div class="flex items-center gap-3.5 px-5 py-4 sm:py-5">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FDF5E8] text-[#0E6E9E]">
-              <Award className="h-5 w-5" aria-hidden="true" />
+          <div class="flex items-center gap-2.5 border-r border-[#E5EDF4] px-3.5 py-3.5 sm:gap-3.5 sm:border-r-0 sm:px-5 sm:py-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FDF5E8] text-[#0E6E9E] sm:h-10 sm:w-10">
+              <Award className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </span>
-            <div>
+            <div class="min-w-0">
               <dd
-                class="font-display text-xl leading-none font-semibold text-[#0E6E9E] sm:text-2xl"
+                class="font-display text-lg leading-none font-semibold text-[#0E6E9E] tabular-nums sm:text-2xl"
                 data-count="100"
                 data-suffix="%"
               >
                 100%
               </dd>
-              <dt class="mt-1 text-[0.78rem] font-medium text-brand-black/65">Patient-Centric Care</dt>
+              <dt class="mt-1 text-[0.72rem] font-medium text-brand-black/65 sm:text-[0.78rem]">Patient Care</dt>
             </div>
           </div>
 
-          <div class="flex items-center gap-3.5 px-5 py-4 sm:py-5">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDF7FC] text-[#0E6E9E]">
-              <MapPin className="h-5 w-5" aria-hidden="true" />
+          <div class="flex items-center gap-2.5 px-3.5 py-3.5 sm:gap-3.5 sm:px-5 sm:py-5">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF7FC] text-[#0E6E9E] sm:h-10 sm:w-10">
+              <MapPin className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
             </span>
-            <div>
-              <dd class="font-display text-lg leading-tight font-semibold text-brand-black">Old Town,</dd>
-              <dt class="text-[0.8rem] font-medium text-brand-black/65">Bhubaneswar</dt>
+            <div class="min-w-0">
+              <dd class="font-display text-[1rem] leading-tight font-semibold text-brand-black sm:text-lg">Old Town,</dd>
+              <dt class="text-[0.72rem] font-medium text-brand-black/65 sm:text-[0.8rem]">Bhubaneswar</dt>
             </div>
           </div>
         </dl>
@@ -338,14 +352,14 @@ const btnSheen =
         </div>
       </div>
 
-      <!-- Quick-access specialty tile strip -->
-      <ul class="hero-rise mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7" style="--hero-delay:380ms">
+      <!-- Quick-access specialty tile strip (symmetrical 2x3 + full-width View All CTA on phone!) -->
+      <ul class="hero-rise mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-7" style="--hero-delay:380ms">
         {
           quickServices.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="group flex h-full flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#E5EDF4] bg-white px-3 py-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1BA4E3] hover:shadow-[0_12px_24px_-16px_rgba(14,110,158,0.28)]"
+                class="group flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-[#E5EDF4] bg-white px-3 py-3.5 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1BA4E3] hover:shadow-[0_12px_24px_-16px_rgba(14,110,158,0.28)] sm:gap-2.5 sm:py-4"
               >
                 <img
                   src={item.icon}
@@ -355,17 +369,17 @@ const btnSheen =
                   aria-hidden="true"
                   class="h-9 w-9 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-105"
                 />
-                <span class="text-[0.82rem] leading-tight font-semibold text-brand-black transition-colors group-hover:text-[#0E6E9E]">
+                <span class="text-[0.8rem] leading-tight font-semibold text-brand-black transition-colors group-hover:text-[#0E6E9E] sm:text-[0.82rem]">
                   {item.label}
                 </span>
               </a>
             </li>
           ))
         }
-        <li>
+        <li class="col-span-2 sm:col-span-3 lg:col-span-1">
           <a
             href="#services"
-            class="group flex h-full items-center justify-center gap-2 rounded-2xl border border-[#D8E6F0] bg-[#F5FAFD] px-4 py-4 text-center text-[0.88rem] font-semibold text-[#0E6E9E] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1BA4E3] hover:bg-[#EDF7FC]"
+            class="group flex min-h-12 h-full items-center justify-center gap-2 rounded-2xl border border-[#D8E6F0] bg-[#F5FAFD] px-4 py-3 text-center text-[0.88rem] font-semibold text-[#0E6E9E] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1BA4E3] hover:bg-[#EDF7FC] sm:py-4"
           >
             <span>View All Services</span>
             <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
@@ -382,9 +396,9 @@ const btnSheen =
     </div>
   </section>
 
-  <!-- Doctors and today's OPD (placed high for immediate patient trust) -->
-  <section id="doctors" class="border-b border-[#D8E6F0] bg-[#F5FAFD]">
-    <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-24">
+  <!-- Doctors and today's OPD (snap-peek carousel on mobile, balanced grid on sm+) -->
+  <section id="doctors" class="overflow-x-clip border-b border-[#D8E6F0] bg-[#F5FAFD]">
+    <div class="mx-auto max-w-[84rem] px-4 py-14 sm:px-6 sm:py-24">
       <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
         <div class="max-w-xl">
           <p class="eyebrow flex items-center gap-3 text-[#0E6E9E]">
@@ -428,7 +442,12 @@ const btnSheen =
         </a>
       </div>
 
-      <ul class="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <p class="mt-6 flex items-center justify-between text-[0.78rem] font-semibold text-[#0E6E9E] sm:hidden" aria-hidden="true">
+        <span>Swipe to meet all 4 specialists</span>
+        <ArrowRight className="h-3.5 w-3.5" />
+      </p>
+
+      <ul class="mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 -mx-4 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
         {
           doctors.map((doc, i) => (
             <li
@@ -436,7 +455,7 @@ const btnSheen =
               data-opd-days={doc.opdDays.join(',')}
               data-reveal
               style={`--reveal-delay:${(i % 4) * 70}ms`}
-              class="group flex flex-col rounded-[1.75rem] border border-[#D8E6F0] bg-brand-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#1BA4E3]/60 hover:shadow-[0_24px_48px_-28px_rgba(14,110,158,0.25)]"
+              class="group flex w-[84%] shrink-0 snap-center flex-col rounded-[1.75rem] border border-[#D8E6F0] bg-brand-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#1BA4E3]/60 hover:shadow-[0_24px_48px_-28px_rgba(14,110,158,0.25)] sm:w-auto sm:p-6"
             >
               <div class="flex items-center gap-4">
                 <span
@@ -519,7 +538,7 @@ const btnSheen =
 
   <!-- Specialties: sticky narrative + 2-column Bento grid -->
   <section id="services" class="bg-brand-white">
-    <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-28">
+    <div class="mx-auto max-w-[84rem] px-4 py-14 sm:px-6 sm:py-24">
       <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
         <div class="lg:sticky lg:top-24 lg:col-span-4" data-reveal>
           <p class="eyebrow flex items-center gap-3 text-brand-black/70">
@@ -607,7 +626,7 @@ const btnSheen =
                 <circle cx="274" cy="100" r="4" fill="#F6BC01" stroke="#0E6E9E" stroke-width="1.2" />
               </g>
             </svg>
-            <div class="mt-4 grid grid-cols-2 gap-4">
+            <div class="mt-4 grid grid-cols-1 gap-3.5 min-[420px]:grid-cols-2 sm:gap-4">
               <div>
                 <p class="flex items-start gap-2 text-[0.85rem] leading-snug font-bold text-brand-black">
                   <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-yellow" aria-hidden="true"></span>
@@ -803,7 +822,7 @@ const btnSheen =
       <circle cx="200" cy="200" r="118" stroke-dasharray="2 10" stroke-linecap="round"></circle>
     </svg>
 
-    <div class="relative mx-auto grid max-w-[84rem] gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12 lg:gap-16">
+    <div class="relative mx-auto grid max-w-[84rem] gap-10 px-4 py-14 sm:gap-14 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-5" data-reveal>
         <p class="eyebrow flex items-center gap-3 text-brand-yellow">
           <span class="h-px w-8 bg-brand-yellow/60" aria-hidden="true"></span>
@@ -843,7 +862,7 @@ const btnSheen =
 
   <!-- NABH accreditation & quality journey -->
   <section id="nabh-journey" aria-label="NABH Accreditation and Quality Journey" class="border-b border-brand-black/10 bg-brand-peach/50">
-    <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-24">
+    <div class="mx-auto max-w-[84rem] px-4 py-14 sm:px-6 sm:py-24">
       <QualityJourney />
     </div>
   </section>
@@ -906,7 +925,7 @@ const btnSheen =
 
   <!-- Community outreach and floor directory -->
   <section class="bg-brand-white">
-    <div class="mx-auto grid max-w-[84rem] gap-12 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12 lg:items-stretch lg:gap-14">
+    <div class="mx-auto grid max-w-[84rem] gap-10 px-4 py-14 sm:gap-12 sm:px-6 sm:py-24 lg:grid-cols-12 lg:items-stretch lg:gap-14">
       <div class="flex flex-col justify-between lg:col-span-7" data-reveal>
         <div>
           <p class="eyebrow flex items-center gap-3 text-brand-black/70">

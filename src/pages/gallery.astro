@@ -1,0 +1,122 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ArrowRight, CalendarDays, Images, Info } from 'lucide-react';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import FilterableGallery from '@components/interactive/SharedElementGallery';
+import type { GalleryItemData } from '@components/interactive/SharedElementGallery';
+import StarMark from '@components/static/StarMark.astro';
+import TrustCounters from '@components/static/TrustCounters.astro';
+import gallery from '@data/gallery.json';
+import hospital from '@data/hospital.json';
+
+// Auto-import every local image inside src/assets/ so replacing a file in gallery.json works automatically
+const assetModules = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/**/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+
+const resolvedItems: GalleryItemData[] = await Promise.all(
+  gallery.items.map(async (entry) => {
+    const key = `/src/assets/${entry.file}`;
+    const mod = assetModules[key];
+    if (!mod) {
+      throw new Error(`Gallery asset not found at ${key} (item "${entry.id}")`);
+    }
+    const optimized = await getImage({
+      src: mod.default,
+      format: 'webp',
+      width: 1200,
+      quality: 82,
+    });
+    return {
+      id: entry.id,
+      src: optimized.src,
+      alt: entry.alt,
+      title: entry.title,
+      category: entry.category,
+      width: optimized.attributes.width ? Number(optimized.attributes.width) : mod.default.width,
+      height: optimized.attributes.height ? Number(optimized.attributes.height) : mod.default.height,
+      isPlaceholder: entry.isPlaceholder,
+    };
+  }),
+);
+
+const hasPlaceholders = resolvedItems.some((item) => item.isPlaceholder);
+---
+
+<BaseLayout
+  title={`Photo & Certificates Gallery | ${hospital.nameEn}`}
+  description="Explore Moon Eye Hospital and Research Centre's facility, diagnostic equipment, NABH quality milestones, and rural eye outreach camps across Odisha."
+>
+  <!-- Editorial Hero Band -->
+  <section class="relative overflow-hidden border-b border-[#D8E6F0] bg-gradient-to-b from-[#FDF5E8]/85 via-[#FDF5E8]/35 to-white pt-8 pb-10 sm:pt-16 sm:pb-16">
+    <div class="mx-auto max-w-[84rem] px-4 sm:px-6">
+      <div class="grid items-end gap-7 lg:grid-cols-12 lg:gap-10">
+        <div class="text-center lg:col-span-7 lg:text-left">
+          <p class="eyebrow flex items-center justify-center gap-2.5 text-[0.7rem] text-[#0E6E9E] sm:gap-3 sm:text-[0.75rem] lg:justify-start">
+            <Images className="h-4 w-4 text-[#F6BC01]" aria-hidden="true" />
+            Photo &amp; Certificates Gallery
+            <span class="hidden h-[2px] w-12 rounded-full bg-[#F6BC01] sm:block" aria-hidden="true"></span>
+          </p>
+          <h1 class="mt-4 font-display text-[2.05rem] leading-[1.06] font-medium tracking-[-0.025em] text-brand-black sm:mt-5 sm:text-[3.4rem]">
+            Inside <em class="font-light text-[#0E6E9E]">Moon Eye Hospital</em> &amp; Community Care
+          </h1>
+          <p class="mx-auto mt-3.5 max-w-2xl text-[0.98rem] leading-[1.65] text-brand-black/75 sm:mt-5 sm:text-[1.08rem] sm:leading-[1.7] lg:mx-0">
+            {gallery.csr.intro} Browse our clinical spaces, diagnostic technology, accreditation highlights, and
+            outreach camps.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-[1.5rem] border border-[#D8E6F0] bg-white/90 p-4 shadow-[0_18px_40px_-28px_rgba(14,110,158,0.22)] sm:rounded-[1.75rem] sm:p-6">
+            <TrustCounters />
+          </div>
+        </div>
+      </div>
+
+      {hasPlaceholders && (
+        <p class="mt-6 flex items-start gap-2.5 rounded-2xl border border-[#F2DEC0] bg-[#FDF5E8] px-4 py-3 text-[0.84rem] leading-relaxed text-[#181A1F]/80 sm:mt-8 sm:items-center sm:text-[0.9rem]">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#0E6E9E] sm:mt-0" aria-hidden="true" />
+          <span>
+            Items marked <strong class="font-semibold text-[#0E6E9E]">Preview</strong> are temporary visuals and will
+            be replaced with official Moon Eye Hospital photographs and scanned certificates shortly.
+          </span>
+        </p>
+      )}
+    </div>
+  </section>
+
+  <!-- Interactive Shared-Element Masonry Gallery -->
+  <section aria-label="MHRC Photo Gallery" class="overflow-x-clip bg-white py-10 sm:py-20">
+    <div class="mx-auto max-w-[84rem] px-4 sm:px-6">
+      <FilterableGallery client:load categories={gallery.categories} items={resolvedItems} />
+    </div>
+  </section>
+
+  <!-- Bottom Appointment CTA -->
+  <section aria-label="Book an OPD appointment" class="border-t border-[#D8E6F0] bg-[#F5FAFD] py-12 sm:py-16">
+    <div class="mx-auto flex max-w-[84rem] flex-col items-start justify-between gap-5 px-4 sm:flex-row sm:items-center sm:gap-6 sm:px-6">
+      <div>
+        <p class="eyebrow flex items-center gap-2 text-[#0E6E9E]">
+          <StarMark class="h-2.5 w-2.5 text-[#F6BC01]" />
+          Visit Old Town, Bhubaneswar
+        </p>
+        <h2 class="mt-2 font-display text-[1.8rem] leading-tight font-medium tracking-tight text-brand-black sm:text-[2.2rem]">
+          Ready for a comprehensive eye checkup?
+        </h2>
+      </div>
+      <a
+        href="/contact"
+        class="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#0E6E9E] px-6 py-3 text-base font-semibold text-white shadow-[0_10px_26px_-6px_rgba(14,110,158,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0B5E8A] sm:w-auto"
+      >
+        <CalendarDays className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
+        Book OPD Appointment
+        <ArrowRight
+          className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

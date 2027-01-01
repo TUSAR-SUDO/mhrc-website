@@ -155,8 +155,32 @@ export default function OpticalParallaxShowcase({
           {/* Layer 3: Center focal card + hover-revealed features */}
           <div
             data-card-layer="3"
-            className="relative z-10 mx-auto max-w-xl rounded-[1.75rem] border border-[#D8E6F0] bg-white/92 px-6 py-8 text-center shadow-[0_22px_50px_-28px_rgba(14,110,158,0.28)] backdrop-blur-md will-change-transform sm:px-9 sm:py-10"
+            className="relative z-10 mx-auto max-w-xl rounded-[1.75rem] border border-[#D8E6F0] bg-white/92 px-5 py-7 text-center shadow-[0_22px_50px_-28px_rgba(14,110,158,0.28)] backdrop-blur-md will-change-transform sm:px-9 sm:py-10"
           >
+            {/* Mobile & small tablet visual pair (desktop uses floating Layers 2) */}
+            <div className="mb-5 grid grid-cols-2 gap-2.5 md:hidden">
+              <div className="overflow-hidden rounded-xl border border-[#D8E6F0] bg-white shadow-sm">
+                <img
+                  src={modernOtUrl}
+                  alt="Sterile ophthalmic operation theatre"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <p className="px-2 py-1.5 text-[0.7rem] font-semibold text-[#0E6E9E]">Sterile OT</p>
+              </div>
+              <div className="overflow-hidden rounded-xl border border-[#D8E6F0] bg-white shadow-sm">
+                <img
+                  src={hospitalBuildingUrl}
+                  alt="Moon Eye Hospital building in Old Town"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
+                />
+                <p className="px-2 py-1.5 text-[0.7rem] font-semibold text-[#0E6E9E]">Old Town Campus</p>
+              </div>
+            </div>
+
             <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-[#F2DEC0] bg-[#FDF5E8] px-3.5 py-1 text-[#0E6E9E]">
               <ShieldCheck className="h-3.5 w-3.5 text-[#F6BC01]" aria-hidden="true" />
               Hover to Explore · NABH Standards
