@@ -2,6 +2,7 @@
 import { ArrowRight } from 'lucide-react';
 import SealNabh from '@components/static/SealNabh.astro';
 import StarMark from '@components/static/StarMark.astro';
+import InteractiveQualityStepper from '@components/interactive/InteractiveQualityStepper';
 import about from '@data/about.json';
 
 const nabh = about.nabh;
@@ -49,45 +50,8 @@ const nabh = about.nabh;
   </div>
 </div>
 
-<div class="mt-16" data-reveal>
-  <h3 class="font-display text-[1.9rem] leading-tight font-medium tracking-tight text-brand-black sm:text-[2.2rem]">
-    {nabh.journeyTitle}
-  </h3>
-
-  <div class="relative mt-9">
-    <span
-      aria-hidden="true"
-      class="journey-line-x absolute top-[1.3125rem] right-[1.375rem] left-[1.375rem] hidden h-0.5 bg-brand-yellow/70 sm:block"
-    ></span>
-    <ol class="relative grid gap-8 sm:grid-cols-5 sm:gap-5">
-      {
-        nabh.journey.map((step, i) => (
-          <li class="relative flex items-start gap-4 sm:block">
-            {i < nabh.journey.length - 1 && (
-              <span
-                aria-hidden="true"
-                class="journey-link absolute top-11 -bottom-8 left-[1.3125rem] w-0.5 bg-brand-yellow/70 sm:hidden"
-                style={`--step:${i}`}
-              />
-            )}
-            <span
-              aria-hidden="true"
-              class="journey-dot relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand-yellow bg-[#0E6E9E] font-display text-[1rem] font-semibold text-white shadow-[0_6px_14px_-4px_rgba(14,110,158,0.45)]"
-              style={`--step:${i}`}
-            >
-              {step.step}
-            </span>
-            <div class="sm:mt-4">
-              <h4 class="font-display text-[1.2rem] leading-tight font-semibold tracking-tight text-brand-black">
-                {step.title}
-              </h4>
-              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-brand-black/65">{step.description}</p>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
-  </div>
+<div class="mt-14" data-reveal>
+  <InteractiveQualityStepper client:visible title={nabh.journeyTitle} steps={nabh.journey} />
 </div>
 
 <div class="mt-16" data-reveal>

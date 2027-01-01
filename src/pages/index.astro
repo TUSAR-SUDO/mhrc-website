@@ -21,17 +21,23 @@ import EyeFocusSimulator from '@components/interactive/EyeFocusSimulator';
 import VisionClaritySlider from '@components/interactive/VisionClaritySlider';
 import StarMark from '@components/static/StarMark.astro';
 import TrustCounters from '@components/static/TrustCounters.astro';
-import FloorDirectory from '@components/static/FloorDirectory.astro';
+import FloorDirectorySwitcher from '@components/interactive/FloorDirectorySwitcher';
+import SchemeCoverageExplorer from '@components/interactive/SchemeCoverageExplorer';
+import OpticalTiltCard from '@components/ui/OpticalTiltCard';
 import CredentialStrip from '@components/static/CredentialStrip.astro';
 import SealNabh from '@components/static/SealNabh.astro';
 import LensLoopVideo from '@components/static/LensLoopVideo.astro';
 import QualityJourney from '@components/static/QualityJourney.astro';
 import OpticalParallaxShowcase from '@components/interactive/OpticalParallaxShowcase';
+import DoctorFlipGrid from '@components/interactive/DoctorFlipGrid';
+import SpecialtyFlipGrid from '@components/interactive/SpecialtyFlipGrid';
+import type { SpecialtyCardItem } from '@components/interactive/SpecialtyFlipGrid';
 import hospital from '@data/hospital.json';
 import doctorsData from '@data/doctors.json';
 import services from '@data/services.json';
 import gallery from '@data/gallery.json';
 import schemes from '@data/schemes.json';
+import patientGuide from '@data/patientGuide.json';
 import hospitalBuilding from '@assets/facility/hospital-building.webp';
 import eyeExamination from '@assets/facility/eye-examination.webp';
 import modernOt from '@assets/facility/modern-ot.jpg';
@@ -65,6 +71,69 @@ const pillarArt: Record<string, string> = {
 };
 
 const iolChips = services.iolCategories.map((c) => `${c.label} IOL`);
+
+const specialtyMeta: Record<
+  string,
+  Omit<SpecialtyCardItem, 'id' | 'title' | 'description' | 'icon'>
+> = {
+  'eye-checkup': {
+    highlights: services.diagnostics.slice(0, 6),
+    note: 'Complete routine & pre-surgical screening with A-Scan and Keratometry.',
+    ctaLabel: 'Book Eye Checkup',
+    ctaHref: '/contact',
+  },
+  cataract: {
+    highlights: services.iolCategories.map((c) => `${c.label}: ${c.lenses.slice(0, 3).join(', ')}`),
+    note: `${services.noPricingNotice} PM-JAY & GJAY cashless available.`,
+    ctaLabel: 'Consult for IOL',
+    ctaHref: '/contact',
+    chips: iolChips,
+  },
+  retina: {
+    highlights: ['Diabetic Retinopathy', 'Vitrectomy', 'Retinal Laser'],
+    note: 'Retina procedures covered under PM-JAY & Odisha GJAY scheme norms.',
+    ctaLabel: 'Explore Retina Care',
+    ctaHref: '/services',
+  },
+  glaucoma: {
+    highlights: ['Early Detection', 'Tonometry', 'IOP Monitoring'],
+    note: 'Regular optic nerve & intraocular pressure checks for long-term vision safety.',
+    ctaLabel: 'Book Screening',
+    ctaHref: '/contact',
+  },
+  oculoplasty: {
+    highlights: ['DCR & DCY', 'Pterygium', 'Cyst Removal', 'Entropion / Ectropion', 'Chalazion'],
+    note: 'DCR & anterior eye surgeries performed in our sterile OT suites.',
+    ctaLabel: 'View Procedures',
+    ctaHref: '/services',
+  },
+  emergency: {
+    highlights: ['24/7 Eye Trauma', 'Iris Prolapse Repair', 'Urgent Triage'],
+    note: 'Immediate dedicated support for eye injuries and sudden vision changes.',
+    ctaLabel: `Call ${emergency.display}`,
+    ctaHref: `tel:${emergency.tel}`,
+    isEmergency: true,
+  },
+  ot: {
+    highlights: ['Sterile Suites', 'Preventive Maintenance', 'NABH Standards'],
+    note: 'Routine equipment calibration and strict sterilization protocols.',
+    ctaLabel: 'See Quality Journey',
+    ctaHref: '#nabh-journey',
+  },
+};
+
+const specialtyCards: SpecialtyCardItem[] = services.pillars.map((pillar) => ({
+  id: pillar.id,
+  title: pillar.title,
+  description: pillar.description,
+  icon: pillarArt[pillar.id],
+  ...(specialtyMeta[pillar.id] ?? {
+    highlights: ['NABH Quality Standards'],
+    note: services.noPricingNotice,
+    ctaLabel: 'Explore Services',
+    ctaHref: '/services',
+  }),
+}));
 
 const quickServices = [
   { label: 'Eye Checkup', icon: iconCheckup, href: '#services' },
@@ -191,9 +260,10 @@ const btnSheen =
               </div>
             </button>
 
+            <OpticalTiltCard client:visible className="rounded-2xl">
             <a
               href="/schemes"
-              class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border-[3px] border-white bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#1BA4E3] p-3 text-white shadow-[0_14px_34px_-18px_rgba(14,110,158,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:border-4 sm:p-4"
+              class="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border-[3px] border-white bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#1BA4E3] p-3 text-white shadow-[0_14px_34px_-18px_rgba(14,110,158,0.55)] transition-transform duration-300 hover:-translate-y-1 sm:border-4 sm:p-4"
             >
               <span
                 aria-hidden="true"
@@ -220,6 +290,7 @@ const btnSheen =
                 <ArrowRight className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               </span>
             </a>
+            </OpticalTiltCard>
           </div>
         </div>
 
@@ -442,73 +513,20 @@ const btnSheen =
         </a>
       </div>
 
-      <p class="mt-6 flex items-center justify-between text-[0.78rem] font-semibold text-[#0E6E9E] sm:hidden" aria-hidden="true">
-        <span>Swipe to meet all 4 specialists</span>
-        <ArrowRight className="h-3.5 w-3.5" />
-      </p>
-
-      <ul class="mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 -mx-4 sm:mx-0 sm:mt-10 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-4">
-        {
-          doctors.map((doc, i) => (
-            <li
-              data-doctor-card={doc.slug}
-              data-opd-days={doc.opdDays.join(',')}
-              data-reveal
-              style={`--reveal-delay:${(i % 4) * 70}ms`}
-              class="group flex w-[84%] shrink-0 snap-center flex-col rounded-[1.75rem] border border-[#D8E6F0] bg-brand-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#1BA4E3]/60 hover:shadow-[0_24px_48px_-28px_rgba(14,110,158,0.25)] sm:w-auto sm:p-6"
-            >
-              <div class="flex items-center gap-4">
-                <span
-                  aria-hidden="true"
-                  class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-[#1BA4E3] bg-[#EDF7FC] font-display text-lg font-semibold text-[#0E6E9E] transition-all duration-300 group-hover:scale-105 group-hover:border-[#F6BC01] group-hover:bg-[#FDF5E8] group-hover:text-brand-black"
-                >
-                  {initials(doc.name)}
-                </span>
-                <div class="min-w-0">
-                  <span
-                    data-opd-today
-                    class="mb-1.5 hidden items-center gap-1.5 rounded-full border border-[#F2DEC0] bg-[#FDF5E8] px-2.5 py-0.5 text-[11px] font-bold tracking-[0.08em] text-[#0E6E9E] uppercase"
-                  >
-                    <span class="h-1.5 w-1.5 rounded-full bg-[#F6BC01]" aria-hidden="true" />
-                    OPD Today
-                  </span>
-                  <h3 class="font-display text-xl leading-tight font-semibold tracking-tight text-brand-black">{doc.name}</h3>
-                  {doc.scheduleAlias !== doc.name && (
-                    <p class="mt-1 text-[0.82rem] text-brand-black/70">Also listed as {doc.scheduleAlias}</p>
-                  )}
-                </div>
-              </div>
-
-              <div class="mt-5 border-t border-[#E5EDF4] pt-4">
-                <p class="text-base font-semibold text-brand-black">{doc.specialty}</p>
-                <p class="mt-0.5 text-[0.95rem] text-brand-black/65">
-                  {doc.qualifications} · {doc.experience}
-                </p>
-              </div>
-
-              <div class="mt-4">
-                <p class="text-[0.92rem] text-brand-black/70">
-                  OPD days <span class="text-brand-black/70">(may change)</span>
-                </p>
-                <p class="mt-0.5 font-display text-lg leading-snug font-semibold text-[#0E6E9E]">
-                  {doc.opdDays.join(' & ')}
-                </p>
-              </div>
-
-              <div class="mt-auto pt-6">
-                <a
-                  href={`/contact?doctor=${doc.slug}`}
-                  aria-label={`Book an appointment with ${doc.name}`}
-                  class="group inline-flex items-center gap-1.5 text-base font-semibold text-[#0E6E9E] transition-colors hover:text-brand-black"
-                >
-                  <span class="border-b-2 border-[#1BA4E3] pb-0.5 transition-colors group-hover:border-brand-yellow">Book with doctor</span>
-                  <ArrowRight className={arrowMove} aria-hidden="true" />
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+      <DoctorFlipGrid
+        client:visible
+        doctors={doctors.map(({ slug, name, scheduleAlias, qualifications, specialty, experience, opdDays }) => ({
+          slug,
+          name,
+          scheduleAlias,
+          qualifications,
+          specialty,
+          experience,
+          opdDays,
+        }))}
+        receptionDisplay={reception.display}
+        receptionTel={reception.tel}
+      />
 
       <a href="/doctors" class:list={['mt-10 sm:hidden', textLink]}>
         <span class={textLinkRule}>Full weekly OPD schedule</span>
@@ -650,66 +668,7 @@ const btnSheen =
         </div>
 
         <div class="lg:col-span-8">
-          <ul class="grid gap-4 sm:grid-cols-2">
-            {
-              services.pillars.map((pillar, i) => {
-                const art = pillarArt[pillar.id];
-                const featured = pillar.id === 'cataract';
-                return (
-                  <li data-reveal style={`--reveal-delay:${i * 55}ms`} class={featured ? 'sm:col-span-2' : ''}>
-                    <a
-                      href="/services"
-                      class={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[1.5rem] border p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-26px_rgba(14,110,158,0.22)] ${
-                        featured
-                          ? 'border-[#F2DEC0] bg-gradient-to-br from-[#FDF5E8]/80 via-white to-white hover:border-[#F6BC01]'
-                          : 'border-[#E5EDF4] bg-white hover:border-[#1BA4E3]/55'
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        class="pointer-events-none absolute inset-x-6 top-0 h-[3px] origin-left scale-x-0 rounded-full bg-gradient-to-r from-[#1BA4E3] to-[#F6BC01] transition-transform duration-300 group-hover:scale-x-100"
-                      />
-                      <div>
-                        <div class="flex items-start justify-between gap-4">
-                          {art && (
-                            <img
-                              src={art}
-                              width="48"
-                              height="48"
-                              alt=""
-                              aria-hidden="true"
-                              loading="lazy"
-                              decoding="async"
-                              class="h-12 w-12 shrink-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:drop-shadow-[0_8px_14px_rgba(14,110,158,0.18)]"
-                            />
-                          )}
-                          <ArrowRight
-                            className="h-5 w-5 shrink-0 text-[#0E6E9E] opacity-40 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <h3 class="mt-4 font-display text-[1.4rem] leading-tight font-medium tracking-tight text-brand-black transition-colors duration-200 group-hover:text-[#0E6E9E]">
-                          {pillar.title}
-                        </h3>
-                        <p class="mt-2 text-[0.98rem] leading-relaxed text-brand-black/70">
-                          {pillar.description}
-                        </p>
-                      </div>
-                      {featured && (
-                        <div class="mt-4 flex flex-wrap gap-2 border-t border-[#F2DEC0] pt-4">
-                          {iolChips.map((chip) => (
-                            <span class="rounded-full border border-[#F2DEC0] bg-white px-3 py-1 text-[0.82rem] font-semibold text-[#181A1F]">
-                              {chip}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </a>
-                  </li>
-                );
-              })
-            }
-          </ul>
+          <SpecialtyFlipGrid client:visible items={specialtyCards} />
 
           <!-- Clinical facility & optical lens spotlight -->
           <div id="facility-spotlight" class="mt-6 grid gap-4 sm:grid-cols-2" data-reveal style="--reveal-delay:120ms">
@@ -843,16 +802,19 @@ const btnSheen =
         </a>
       </div>
 
-      <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">
+      <ul class="grid gap-3.5 sm:grid-cols-2 lg:col-span-7">
         {
           hospital.whyChoose.map((item, i) => (
-            <li
-              class="group -mx-3 flex items-start gap-4 rounded-xl border-t border-white/20 px-3 py-6 transition-colors duration-200 hover:bg-white/[0.08]"
-              data-reveal
-              style={`--reveal-delay:${(i % 2) * 80}ms`}
-            >
-              <StarMark class="mt-1 h-4 w-4 shrink-0 text-brand-yellow transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" />
-              <span class="text-lg leading-snug font-medium text-white">{item}</span>
+            <li data-reveal style={`--reveal-delay:${(i % 2) * 70}ms`}>
+              <OpticalTiltCard
+                client:visible
+                maxTilt={4}
+                glareColor="rgba(246, 188, 1, 0.22)"
+                className="group flex h-full items-start gap-4 rounded-2xl border border-white/20 bg-white/[0.08] p-5 backdrop-blur-sm transition-colors duration-200 hover:border-[#F6BC01]/60 hover:bg-white/[0.13]"
+              >
+                <StarMark class="mt-1 h-4 w-4 shrink-0 text-brand-yellow transition-transform duration-300 group-hover:rotate-45 group-hover:scale-110" />
+                <span class="text-[1.02rem] leading-snug font-medium text-white">{item}</span>
+              </OpticalTiltCard>
             </li>
           ))
         }
@@ -867,42 +829,34 @@ const btnSheen =
     </div>
   </section>
 
-  <!-- Cashless schemes banner -->
+  <!-- Cashless schemes banner (Interactive PM-JAY & GJAY Coverage Explorer) -->
   <section aria-label="Cashless eye care schemes" class="bg-brand-white">
-    <div class="mx-auto max-w-[84rem] px-4 py-16 sm:px-6 sm:py-20">
+    <div class="mx-auto max-w-[84rem] px-4 py-14 sm:px-6 sm:py-20">
       <BackdropBand>
-        <div class="grid items-center gap-8 lg:grid-cols-12">
-          <div class="max-w-xl lg:col-span-8" data-reveal>
+        <div class="grid items-start gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-8" data-reveal>
             <p class="eyebrow text-brand-black/70">Ayushman Bharat PM-JAY &amp; Odisha GJAY</p>
-            <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
-              100% <em class="font-light">Cashless</em> Eye Care
+            <h2 class="mt-4 font-display text-[2.1rem] leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+              100% <em class="font-light text-[#0E6E9E]">Cashless</em> Eye Care
             </h2>
-            <p class="mt-5 leading-[1.7] text-brand-black/80">
-              ₹5 lakh cover per family, per year, with an additional ₹5 lakh for women members and ₹5 lakh for senior
-              citizens aged 70 years and above, as per government scheme norms.
+            <p class="mt-3 max-w-2xl leading-[1.65] text-brand-black/80">
+              Select a coverage tier below to see scheme benefits, covered surgeries, package inclusions, and documents to bring.
             </p>
-            <p class="mt-3 text-[0.95rem] leading-relaxed text-brand-black/70">
-              Covered: Cataract (Phaco or SICS with standard IOL) · DCR · Retina (vitrectomy and diabetic retinopathy
-              laser).
-            </p>
-            <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <a href="/schemes" class={primaryBtn}>
-                <span aria-hidden="true" class={btnSheen} />
-                <span class="relative z-10">Check eligibility</span>
-                <ArrowRight className={`relative z-10 ${arrowMove}`} aria-hidden="true" />
-              </a>
-              <a
-                href={`tel:${emergency.tel}`}
-                class="group inline-flex items-center gap-2 text-base font-semibold text-brand-black underline decoration-brand-black/25 decoration-1 underline-offset-[7px] transition-colors hover:decoration-brand-yellow hover:decoration-2"
-              >
-                <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
-                Call {emergency.display}
-              </a>
-            </div>
+            <SchemeCoverageExplorer
+              client:visible
+              coveredSurgeries={schemes.coveredSurgeries}
+              packageInclusions={schemes.packageInclusions}
+              documentsRequired={schemes.documentsRequired}
+              emergencyDisplay={emergency.display}
+              emergencyTel={emergency.tel}
+            />
           </div>
-          <div class="lg:col-span-4 lg:justify-self-end" data-reveal style="--reveal-delay:100ms">
-            <div
-              class="inline-flex rounded-[1.75rem] bg-brand-white p-3 shadow-[0_24px_48px_-32px_rgba(24,26,31,0.5)]"
+          <div class="hidden lg:col-span-4 lg:flex lg:justify-end lg:pt-8" data-reveal style="--reveal-delay:100ms">
+            <OpticalTiltCard
+              client:visible
+              maxTilt={6}
+              glareColor="rgba(27, 164, 227, 0.2)"
+              className="inline-flex rounded-[1.75rem] border border-[#D8E6F0] bg-brand-white p-4 shadow-[0_24px_48px_-32px_rgba(14,110,158,0.45)]"
             >
               <Image
                 src={cashlessCard}
@@ -910,13 +864,13 @@ const btnSheen =
                 aria-hidden="true"
                 format="webp"
                 widths={[112, 168, 256]}
-                sizes="(min-width: 640px) 112px, 88px"
+                sizes="128px"
                 quality={80}
                 loading="lazy"
                 decoding="async"
-                class="mhrc-float h-[88px] w-[88px] object-contain mix-blend-multiply brightness-[1.04] contrast-[1.03] [mask-image:radial-gradient(closest-side,black_76%,transparent_100%)] sm:h-28 sm:w-28"
+                class="mhrc-float h-32 w-32 object-contain mix-blend-multiply brightness-[1.04] contrast-[1.03] [mask-image:radial-gradient(closest-side,black_76%,transparent_100%)]"
               />
-            </div>
+            </OpticalTiltCard>
           </div>
         </div>
       </BackdropBand>
@@ -979,8 +933,8 @@ const btnSheen =
               Hospital floor directory
             </h2>
             <p class="mt-2 text-[0.95rem] text-brand-black/65">Find where to go on your visit.</p>
-            <div class="mt-7">
-              <FloorDirectory layout="stacked" />
+            <div class="mt-6">
+              <FloorDirectorySwitcher client:visible floors={patientGuide.floorDirectory} />
             </div>
           </div>
           <a href="/patient-guide" class:list={['mt-8 self-start', textLink]}>
@@ -1139,16 +1093,6 @@ const btnSheen =
   </div>
 
   <script>
-    const today = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][new Date().getDay()];
-    document.querySelectorAll<HTMLElement>('[data-doctor-card]').forEach((card) => {
-      const days = (card.dataset.opdDays || '').split(',');
-      if (days.includes(today)) {
-        card.classList.add('ring-2', 'ring-[#F6BC01]/70');
-        card.querySelector('[data-opd-today]')?.classList.remove('hidden');
-        card.querySelector('[data-opd-today]')?.classList.add('inline-flex');
-      }
-    });
-
     const openBtn = document.querySelector<HTMLButtonElement>('[data-hero-video-open]');
     const modal = document.getElementById('hero-tour-modal');
     const closeBtn = modal?.querySelector<HTMLButtonElement>('[data-hero-video-close]');
