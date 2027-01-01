@@ -1,0 +1,122 @@
+{
+  "hero": {
+    "eyebrow": "About MHRC",
+    "subline": "Compassionate eye care in Old Town, Bhubaneswar.",
+    "chips": ["Established 2024–25", "Old Town, Bhubaneswar", "NABH Accredited", "24/7 Eye Trauma"]
+  },
+  "overview": {
+    "eyebrow": "Who we are",
+    "paragraphs": [
+      "Established in 2024–25, Moon Eye Hospital and Research Centre is dedicated to providing world-class eye care treatments with a compassionate touch. Our core purpose is to eliminate avoidable blindness and provide affordable ophthalmic services to all sections of society."
+    ]
+  },
+  "glance": {
+    "title": "MHRC at a glance",
+    "items": [
+      { "label": "Established", "value": "2024–25" },
+      { "label": "Accreditation", "value": "NABH Accredited — Entry-Level quality standards" },
+      { "label": "Emergency Eye Care", "value": "24/7 dedicated support for eye trauma" },
+      { "label": "Cashless Schemes", "value": "Ayushman Bharat PM-JAY & Odisha GJAY" },
+      { "label": "Location", "value": "Old Town, Bhubaneswar, Odisha" },
+      { "label": "Core Purpose", "value": "Eliminate avoidable blindness with affordable ophthalmic care for all" }
+    ]
+  },
+  "vision": [
+    "Good health for all, with excellent health services available and accessible for all.",
+    "To build a community free from avoidable blindness by promoting preventive eye care, early screening, and lifelong visual wellness across every age group."
+  ],
+  "mission": [
+    "To ensure accessible, affordable, and timely quality healthcare services are provided to all.",
+    "To ensure healthcare services are provided by appropriate healthcare professionals.",
+    "To promote trust, ethics, and equality."
+  ],
+  "qualityPolicy": [
+    "High-quality healthcare services are made accessible and affordable for society through teamwork.",
+    "Patient safety and satisfaction are prioritized.",
+    "Honesty, professionalism, and transparency are assured."
+  ],
+  "coreValues": [
+    {
+      "id": "compassion",
+      "title": "Compassion",
+      "description": "Treating every patient with empathy, dignity, and personal attention from screening to recovery."
+    },
+    {
+      "id": "excellence",
+      "title": "Clinical Excellence",
+      "description": "Delivering high-precision eye care led by experienced specialists and modern ophthalmic technology."
+    },
+    {
+      "id": "transparency",
+      "title": "Transparency & Ethics",
+      "description": "Ensuring honest communication, clear treatment plans, and fair, affordable care."
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility & Safety",
+      "description": "Bringing quality eye care to all sections of society while maintaining strict patient-safety, hygiene, and confidentiality standards."
+    }
+  ],
+  "leadership": {
+    "name": "Satyaranjan Tripathy",
+    "role": "Managing Director (MD)",
+    "initials": "ST",
+    "bio": "Leading Moon Eye Hospital & Research Centre with a focus on ethical healthcare, operational excellence, and patient-first service. Committed to making advanced eye care accessible and affordable for every family in Bhubaneswar and surrounding communities.",
+    "focus": ["Ethical healthcare", "Operational excellence", "Patient-first service"]
+  },
+  "nabh": {
+    "status": "Official NABH Accreditation, aligned with NABH Entry-Level quality standards.",
+    "statement": "Patient safety, hygiene and confidentiality are part of daily practice across the hospital.",
+    "journeyTitle": "The 5-step certification journey",
+    "journey": [
+      {
+        "step": "01",
+        "title": "Self Assessment",
+        "description": "Internal review of hospital systems against NABH standards."
+      },
+      {
+        "step": "02",
+        "title": "Online Assessment",
+        "description": "Digital documentation and compliance check."
+      },
+      {
+        "step": "03",
+        "title": "Onsite Assessment",
+        "description": "Physical audit by official NABH assessors."
+      },
+      {
+        "step": "04",
+        "title": "NC Closure",
+        "description": "Every gap (non-conformity) found by the assessor is fixed and closed."
+      },
+      {
+        "step": "05",
+        "title": "Certification",
+        "description": "Official NABH accreditation awarded."
+      }
+    ],
+    "staffTitle": "NABH-trained & certified staff",
+    "staffPillars": [
+      {
+        "title": "Structured Induction & Role Training",
+        "description": "Every clinical, nursing, technical and support team member completes role-specific training aligned with NABH standards."
+      },
+      {
+        "title": "Infection Control & Safety Ready",
+        "description": "Staff are regularly trained in hand hygiene, biomedical waste management, and strict eye-care sterilization protocols."
+      },
+      {
+        "title": "Emergency & Fire Readiness",
+        "description": "Routine hands-on mock drills for fire safety, evacuation, and Basic Life Support (BLS) for a rapid, calm response."
+      },
+      {
+        "title": "Patient Rights & Clear Communication",
+        "description": "Front-desk and clinical staff follow standard protocols for informed consent, empathy, and patient confidentiality."
+      },
+      {
+        "title": "Ongoing Competency Checks",
+        "description": "Regular refresher sessions and skill evaluations keep the team up to date."
+      }
+    ]
+  }
+}

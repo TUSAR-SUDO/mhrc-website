@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-trm" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <linearGradient id="shield-trm" x1="30" y1="20" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#E8F6FD"/>
+      <stop offset="100%" stop-color="#BEE5F8"/>
+    </linearGradient>
+    <linearGradient id="cross-trm" x1="44" y1="42" x2="84" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4CC6F7"/>
+      <stop offset="55%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0C6A99"/>
+    </linearGradient>
+    <radialGradient id="badge-trm" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFF199"/>
+      <stop offset="55%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C88D00"/>
+    </radialGradient>
+    <filter id="sh-trm" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-trm)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-trm)">
+    <!-- 3D Beveled Shield -->
+    <path d="M64 20L98 33V62C98 84 83.5 100.5 64 108C44.5 100.5 30 84 30 62V33L64 20Z" fill="url(#shield-trm)" stroke="#181A1F" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Inner glass bevel -->
+    <path d="M64 26L92 36.8V61.5C92 80.5 79.8 94.8 64 101.2C48.2 94.8 36 80.5 36 61.5V36.8L64 26Z" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+    <!-- Subtle left-half sheen -->
+    <path d="M64 26L36 36.8V61.5C36 80.5 48.2 94.8 64 101.2V26Z" fill="#FFFFFF" fill-opacity="0.28"/>
+    <!-- Glossy 3D Medical Cross -->
+    <path d="M57 43C57 40.8 58.8 39 61 39H67C69.2 39 71 40.8 71 43V55H83C85.2 55 87 56.8 87 59V65C87 67.2 85.2 69 83 69H71V81C71 83.2 69.2 85 67 85H61C58.8 85 57 83.2 57 81V69H45C42.8 69 41 67.2 41 65V59C41 56.8 42.8 55 45 55H57V43Z" fill="url(#cross-trm)"/>
+    <path d="M60 42H68V54H60V42Z" fill="#FFFFFF" fill-opacity="0.26"/>
+    <!-- 24/7 Golden Beacon Badge -->
+    <circle cx="94" cy="34" r="14" fill="url(#badge-trm)" stroke="#181A1F" stroke-width="2"/>
+    <circle cx="94" cy="34" r="10.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.2"/>
+    <path d="M94 27.5V34L98.5 36.5" stroke="#181A1F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-ocu" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <radialGradient id="sclera-ocu" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E4F4FC"/>
+    </radialGradient>
+    <radialGradient id="iris-ocu" cx="44%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#84E3FF"/>
+      <stop offset="50%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0A547A"/>
+    </radialGradient>
+    <linearGradient id="arc-ocu" x1="22" y1="48" x2="106" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#56CCF2"/>
+      <stop offset="50%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0E6E9E"/>
+    </linearGradient>
+    <linearGradient id="star-ocu" x1="86" y1="24" x2="108" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF099"/>
+      <stop offset="55%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#CF9200"/>
+    </linearGradient>
+    <filter id="sh-ocu" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-ocu)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-ocu)">
+    <!-- Graceful sculpted eyelid lift arc -->
+    <path d="M22 55C34 38 48 31 64 31C80 31 94 38 106 55" stroke="url(#arc-ocu)" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M28 53C38 41 50 36 64 36C78 36 90 41 100 53" stroke="#9EE4FF" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+    <!-- Eye contour -->
+    <path d="M22 68C32 51 46 43 64 43C82 43 96 51 106 68C96 84 82 92 64 92C46 92 32 84 22 68Z" fill="url(#sclera-ocu)" stroke="#181A1F" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Glossy Iris & Pupil -->
+    <circle cx="64" cy="67.5" r="16.5" fill="url(#iris-ocu)" stroke="#0B547A" stroke-width="1.4"/>
+    <circle cx="64" cy="67.5" r="7" fill="#101820"/>
+    <ellipse cx="59" cy="62" rx="3.8" ry="2.6" transform="rotate(-25 59 62)" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="69" cy="72" r="1.6" fill="#FFFFFF" fill-opacity="0.7"/>
+    <!-- Subtle lower contour highlight -->
+    <path d="M36 86C45 92 54 95 64 95C74 95 83 92 92 86" stroke="#F6BC01" stroke-width="2" stroke-linecap="round" stroke-opacity="0.65"/>
+    <!-- Luminous Golden Aesthetic Sparkle -->
+    <circle cx="96" cy="34" r="12" fill="#F6BC01" fill-opacity="0.18"/>
+    <path d="M96 22L99 31L108 34L99 37L96 46L93 37L84 34L93 31L96 22Z" fill="url(#star-ocu)" stroke="#FFFFFF" stroke-width="1"/>
+  </g>
+</svg>

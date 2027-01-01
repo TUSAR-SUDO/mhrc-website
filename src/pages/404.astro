@@ -1,0 +1,87 @@
+---
+import { ArrowRight, CalendarDays, Phone } from 'lucide-react';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StarMark from '@components/static/StarMark.astro';
+import hospital from '@data/hospital.json';
+
+const emergency = hospital.phones.emergency;
+
+const links = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Services & Technology', href: '/services' },
+  { label: 'Doctors & OPD Schedule', href: '/doctors' },
+  { label: 'Cashless Schemes', href: '/schemes' },
+  { label: 'Patient Guide & Floor Directory', href: '/patient-guide' },
+  { label: 'Contact & Book Appointment', href: '/contact' },
+];
+---
+
+<BaseLayout
+  title="Page Not Found | Moon Eye Hospital and Research Centre"
+  description="The page you were looking for could not be found. Return to the Moon Eye Hospital and Research Centre home page or call us for help."
+>
+  <section class="relative overflow-hidden bg-brand-peach">
+    <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-28">
+      <p class="flex items-center gap-3">
+        <span class="h-px w-8 bg-brand-black/30" aria-hidden="true"></span>
+        <span class="eyebrow text-brand-black/70">Error 404</span>
+      </p>
+      <h1
+        class="mt-5 max-w-2xl font-display text-[2.5rem] leading-[1.04] font-medium tracking-[-0.02em] text-brand-black sm:text-[3.4rem]"
+      >
+        This page could not be <em class="font-light">found</em><StarMark
+          class="ml-1.5 inline-block h-[0.34em] w-[0.34em] -translate-y-[0.05em] text-brand-yellow"
+        />
+      </h1>
+      <p class="mt-5 max-w-xl leading-[1.7] text-brand-black/70">
+        The link may be old or misspelled. Use the buttons below, or call us and we will guide you to the right page
+        or the right doctor.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+        <a
+          href="/"
+          class="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-black px-6 py-3 text-base font-semibold text-brand-white transition-colors hover:bg-brand-yellow hover:text-brand-black"
+        >
+          Go to Home
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+        </a>
+        <a
+          href="/contact"
+          class="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-brand-black/20 bg-brand-white px-6 py-3 text-base font-semibold text-brand-black transition-colors hover:border-brand-black"
+        >
+          <CalendarDays className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
+          Book OPD Appointment
+        </a>
+        <a
+          href={`tel:${emergency.tel}`}
+          class="group inline-flex items-center gap-2 text-base font-semibold text-brand-black underline decoration-brand-black/25 decoration-1 underline-offset-[7px] transition-colors hover:decoration-brand-yellow hover:decoration-2"
+        >
+          <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
+          Call {emergency.display}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-brand-white">
+    <div class="mx-auto max-w-[84rem] px-4 pt-12 pb-20 sm:px-6 sm:pt-14 sm:pb-24">
+      <h2 class="eyebrow text-brand-black/70">Popular pages</h2>
+      <ul class="mt-4 grid gap-x-10 border-t border-brand-black/10 sm:grid-cols-2">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="group flex items-center justify-between gap-4 border-b border-brand-black/10 py-4 text-base font-semibold text-brand-black underline-offset-4 transition-colors hover:underline"
+              >
+                {link.label}
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

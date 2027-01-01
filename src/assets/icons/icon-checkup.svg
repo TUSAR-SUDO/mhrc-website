@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-chk" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <radialGradient id="lens-chk" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#8CE5FF"/>
+      <stop offset="50%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0B547A"/>
+    </radialGradient>
+    <radialGradient id="glass-chk" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#EBF7FD"/>
+      <stop offset="100%" stop-color="#C5E8FA"/>
+    </radialGradient>
+    <linearGradient id="gold-chk" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE47A"/>
+      <stop offset="50%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C88D00"/>
+    </linearGradient>
+    <filter id="sh-chk" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-chk)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-chk)">
+    <g stroke="url(#gold-chk)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 40V28C24 25.8 25.8 24 28 24H40"/>
+      <path d="M88 24H100C102.2 24 104 25.8 104 28V40"/>
+      <path d="M104 88V100C104 102.2 102.2 104 100 104H88"/>
+      <path d="M40 104H28C25.8 104 24 102.2 24 100V88"/>
+    </g>
+    <path d="M25 64C34 46 47 38 64 38C81 38 94 46 103 64C94 82 81 90 64 90C47 90 34 82 25 64Z" fill="url(#glass-chk)" stroke="#181A1F" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="20" fill="url(#lens-chk)" stroke="#0B547A" stroke-width="1.5"/>
+    <circle cx="64" cy="64" r="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <circle cx="64" cy="64" r="7" fill="#101820"/>
+    <line x1="64" y1="45" x2="64" y2="53" stroke="#FFE47A" stroke-width="2" stroke-linecap="round"/>
+    <line x1="64" y1="75" x2="64" y2="83" stroke="#FFE47A" stroke-width="2" stroke-linecap="round"/>
+    <line x1="45" y1="64" x2="53" y2="64" stroke="#FFE47A" stroke-width="2" stroke-linecap="round"/>
+    <line x1="75" y1="64" x2="83" y2="64" stroke="#FFE47A" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="58" cy="58" rx="4" ry="2.8" transform="rotate(-25 58 58)" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="69" cy="69" r="1.8" fill="#FFF3C4" fill-opacity="0.85"/>
+  </g>
+</svg>

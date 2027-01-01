@@ -6,7 +6,7 @@ export default {
       colors: {
         brand: {
           blue: '#1BA4E3',
-          'blue-deep': '#1582B8',
+          'blue-deep': '#0E6E9E',
           yellow: '#F6BC01',
           peach: '#FDF5E8',
           'peach-tint': '#F9E6CE',

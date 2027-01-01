@@ -1,115 +1,103 @@
 ---
-import { Image } from 'astro:assets';
-import { ArrowRight, Phone } from 'lucide-react';
 import hospital from '@data/hospital.json';
+import doctorsData from '@data/doctors.json';
 import logo from '@assets/brand/logo.png';
-import TextSizeToggle from '@components/interactive/TextSizeToggle';
-import MobileNav from '@components/interactive/MobileNav';
-
-const navItems = [
-  { label: 'About', href: '/about' },
-  { label: 'Services', href: '/services' },
-  { label: 'Doctors & OPD', href: '/doctors' },
-  { label: 'Cashless Schemes', href: '/schemes' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Patient Guide', href: '/patient-guide' },
-];
+import SiteHeader from '@components/interactive/SiteHeader';
+import iconCheckup from '@assets/icons/icon-checkup.svg?url';
+import iconCataract from '@assets/icons/icon-cataract.svg?url';
+import iconRetina from '@assets/icons/icon-retina.svg?url';
+import iconGlaucoma from '@assets/icons/icon-glaucoma.svg?url';
+import iconOculoplasty from '@assets/icons/icon-oculoplasty.svg?url';
+import iconTrauma from '@assets/icons/icon-trauma.svg?url';
+import iconOt from '@assets/icons/icon-ot.svg?url';
+import iconCashless from '@assets/icons/icon-cashless.svg?url';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const emergency = hospital.phones.emergency;
-const phones = [hospital.phones.emergency, hospital.phones.reception, hospital.phones.landline].map((p) => ({
-  label: p.label,
-  display: p.display,
-  tel: p.tel,
+const onHome = path === '/';
+const anchor = (id: string) => (onHome ? `#${id}` : `/#${id}`);
+
+const services = [
+  {
+    id: 'checkup',
+    title: 'Advanced Eye Checkup Units',
+    subtitle: 'Comprehensive eye screening',
+    icon: iconCheckup,
+    href: '/services',
+  },
+  {
+    id: 'cataract',
+    title: 'Cataract Surgery',
+    subtitle: 'Phaco & SICS, sutureless',
+    icon: iconCataract,
+    href: '/services',
+  },
+  {
+    id: 'retina',
+    title: 'Retina Services',
+    subtitle: 'Retinopathy, vitrectomy, laser',
+    icon: iconRetina,
+    href: '/services',
+  },
+  {
+    id: 'glaucoma',
+    title: 'Glaucoma Treatment',
+    subtitle: 'Early detection & monitoring',
+    icon: iconGlaucoma,
+    href: '/services',
+  },
+  {
+    id: 'oculoplasty',
+    title: 'Oculoplasty & Anterior Surgeries',
+    subtitle: 'DCR, pterygium & lid corrections',
+    icon: iconOculoplasty,
+    href: '/services',
+  },
+  {
+    id: 'emergency',
+    title: 'Emergency Eye Care',
+    subtitle: '24/7 eye trauma support',
+    icon: iconTrauma,
+    href: '/services',
+  },
+  {
+    id: 'ot',
+    title: 'Modern Operation Theatre',
+    subtitle: 'Sterile surgical suites',
+    icon: iconOt,
+    href: '/services',
+  },
+  {
+    id: 'cashless',
+    title: 'Cashless Care',
+    subtitle: 'PM-JAY & GJAY cashless cover',
+    icon: iconCashless,
+    href: '/schemes',
+  },
+];
+
+const doctors = doctorsData.doctors.map((doc) => ({
+  name: doc.name,
+  days: doctorsData.weeklyRoster
+    .filter((row) => row.doctorSlug === doc.slug)
+    .map((row) => row.short)
+    .join(', '),
 }));
 ---
 
-<!-- Utility bar: scrolls away, the main header stays sticky -->
-<div class="bg-brand-black text-brand-peach">
-  <div class="mx-auto flex max-w-[84rem] items-center justify-between gap-4 px-4 py-2 sm:px-6">
-    <a href={`tel:${emergency.tel}`} class="group inline-flex items-center gap-2.5 whitespace-nowrap">
-      <span class="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-        <span class="absolute inline-flex h-full w-full rounded-full bg-brand-yellow opacity-60 motion-safe:animate-ping"></span>
-        <span class="relative inline-flex h-2 w-2 rounded-full bg-brand-yellow"></span>
-      </span>
-      <span class="text-[0.68rem] font-bold tracking-[0.12em] text-brand-peach/70 uppercase sm:text-[0.7rem]">
-        24/7 Eye Trauma<span class="hidden md:inline"> Emergency</span>
-      </span>
-      <span class="text-[0.82rem] font-semibold text-brand-yellow group-hover:underline">{emergency.display}</span>
-    </a>
-    <p class="hidden items-center gap-2 text-[0.8rem] text-brand-peach/60 md:flex">
-      <span class="h-1 w-1 rounded-full bg-brand-yellow/70" aria-hidden="true"></span>
-      Old Town, Bhubaneswar
-    </p>
-  </div>
-</div>
-
-<header class="sticky top-0 z-40 border-b border-brand-peach-tint bg-brand-white">
-  <div class="mx-auto flex h-[4.5rem] max-w-[84rem] items-center gap-3 px-4 sm:px-6">
-    <a href="/" class="flex shrink-0 items-center gap-3" aria-label={`${hospital.nameEn} — Home`}>
-      <Image
-        src={logo}
-        alt={`${hospital.shortName} circular emblem`}
-        height={44}
-        width={44}
-        loading="eager"
-        class="h-11 w-11 rounded-full"
-      />
-      <span class="leading-none">
-        <span class="block font-display text-[1.05rem] font-semibold tracking-tight text-brand-black sm:text-[1.4rem]">
-          Moon Eye Hospital
-        </span>
-        <span class="eyebrow mt-1.5 block text-[0.58rem] whitespace-nowrap text-brand-black/55 sm:text-[0.63rem]">
-          &amp; Research Centre
-        </span>
-      </span>
-    </a>
-
-    <nav aria-label="Main" class="mx-auto hidden items-center gap-0.5 rounded-full bg-brand-peach p-1.5 min-[1380px]:flex">
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            aria-current={path === item.href ? 'page' : undefined}
-            class:list={[
-              'rounded-full px-2.5 py-2 text-[0.88rem] font-semibold whitespace-nowrap transition-colors duration-200',
-              path === item.href
-                ? 'bg-brand-white text-brand-black shadow-[0_6px_16px_-8px_rgba(24,26,31,0.35)]'
-                : 'text-brand-black/65 hover:bg-brand-white/70 hover:text-brand-black',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3 min-[1380px]:ml-0">
-      <div class="hidden lg:block">
-        <TextSizeToggle client:idle />
-      </div>
-      <a
-        href={`tel:${emergency.tel}`}
-        aria-label={`Call ${emergency.display}`}
-        title={`Call ${emergency.display}`}
-        class="hidden h-10 w-10 items-center justify-center rounded-full border border-brand-black/15 text-brand-black transition-colors hover:border-brand-black/35 hover:bg-brand-peach lg:inline-flex"
-      >
-        <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
-      </a>
-      <a
-        href="/contact"
-        class="group hidden min-h-10 items-center gap-1.5 rounded-full bg-brand-black px-4 py-2 text-[0.92rem] font-semibold text-brand-white transition-colors hover:bg-brand-yellow hover:text-brand-black sm:inline-flex"
-      >
-        Book OPD
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-      </a>
-      <MobileNav
-        client:idle
-        items={[{ label: 'Home', href: '/' }, ...navItems]}
-        currentPath={path}
-        phones={phones}
-        address={hospital.address.full}
-      />
-    </div>
-  </div>
-</header>
+<SiteHeader
+  client:load
+  currentPath={path}
+  logoUrl={logo.src}
+  logoWidth={logo.width}
+  logoHeight={logo.height}
+  hospitalName={hospital.nameEn}
+  shortName={hospital.shortName}
+  emergency={hospital.phones.emergency}
+  reception={hospital.phones.reception}
+  services={services}
+  doctors={doctors}
+  servicesHref={anchor('services')}
+  doctorsHref={anchor('doctors')}
+  locationHref="#location"
+  address={hospital.address.full}
+/>

@@ -1,0 +1,165 @@
+---
+import { Mail, MapPin, Phone } from 'lucide-react';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StarMark from '@components/static/StarMark.astro';
+import hospital from '@data/hospital.json';
+
+const lastUpdated = 'January 2027';
+
+const sections = [
+  {
+    title: 'About this policy',
+    body: [
+      `${hospital.nameEn} (${hospital.shortName}) runs this website. This policy explains how we handle the details you share with us through it. We keep it short and in plain language.`,
+    ],
+  },
+  {
+    title: 'What we collect',
+    body: [
+      'We only receive the details you choose to give us when you ask for an appointment or send a question by phone, WhatsApp, email or the appointment form:',
+    ],
+    list: ['Your name', 'Your mobile number', 'Preferred doctor, service or day (if you choose one)', 'Your message'],
+  },
+  {
+    title: 'What we do not ask for on this website',
+    body: [
+      'This website does not ask for prescriptions, test reports, medical files or payment details. Please do not send medical records through the website form. Bring them with you when you visit, or share them directly with hospital staff.',
+    ],
+  },
+  {
+    title: 'How we use your details',
+    body: [
+      'We use them only to contact you about your request, to guide you to the right doctor or service, and to answer your questions. We do not sell or rent your details. We do not use them for advertising.',
+      'We may share information only when the law requires it, or when you give us your clear permission.',
+    ],
+  },
+  {
+    title: 'Your medical records',
+    body: [
+      'This website does not store patient records. Medical records, test results and treatment notes stay with the hospital and are handled by hospital staff in line with hospital rules on confidentiality and patient privacy.',
+    ],
+  },
+  {
+    title: 'Text size setting',
+    body: [
+      'When you use the A− / A / A+ text size buttons, your choice is saved in your own browser (local storage) so the site remembers it on your next visit. It never leaves your device. You can remove it by clearing your browser data.',
+    ],
+  },
+  {
+    title: 'Cookies and technical logs',
+    body: [
+      'This website does not use advertising or tracking cookies. Our web hosting provider may keep basic technical logs, such as IP address, browser type and time of visit, for security and to keep the site running.',
+    ],
+  },
+  {
+    title: 'Links and third-party services',
+    body: [
+      'When you contact us by phone, WhatsApp or email, those services handle your data under their own privacy rules. Our site may also link to pages we do not control, such as map links. Read the privacy policy of any outside site you open.',
+    ],
+  },
+  {
+    title: 'Your choices',
+    body: [
+      'You can ask us to correct or remove the contact details you sent us. Call or email us using the details below. You can also choose not to share any details online and simply call or visit the hospital.',
+    ],
+  },
+];
+
+const phones = [hospital.phones.emergency, hospital.phones.reception, hospital.phones.landline];
+
+---
+
+<BaseLayout
+  title="Privacy Policy | Moon Eye Hospital and Research Centre, Old Town Bhubaneswar"
+  description="How Moon Eye Hospital and Research Centre (MHRC), Old Town, Bhubaneswar handles the personal details you share through this website."
+>
+  <section class="relative overflow-hidden bg-brand-peach">
+    <div class="mx-auto max-w-[84rem] px-4 pt-12 pb-12 sm:px-6 sm:pt-16 sm:pb-14">
+      <p class="flex items-center gap-3">
+        <span class="h-px w-8 bg-brand-black/30" aria-hidden="true"></span>
+        <span class="eyebrow text-brand-black/70">Privacy Policy</span>
+      </p>
+      <h1
+        class="mt-5 max-w-3xl font-display text-[2.3rem] leading-[1.05] font-medium tracking-[-0.02em] text-brand-black sm:text-[3.1rem]"
+      >
+        Your privacy matters <em class="font-light">to us</em><StarMark
+          class="ml-1.5 inline-block h-[0.34em] w-[0.34em] -translate-y-[0.05em] text-brand-yellow"
+        />
+      </h1>
+      <p class="mt-5 max-w-xl leading-[1.7] text-brand-black/70">
+        How we handle the details you share with Moon Eye Hospital and Research Centre through this website.
+      </p>
+      <p class="mt-4 text-[0.95rem] font-semibold text-brand-black/70">Last updated: {lastUpdated}</p>
+    </div>
+  </section>
+
+  <section class="bg-brand-white">
+    <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+      <ol class="space-y-9">
+        {
+          sections.map((section, i) => (
+            <li class="border-t border-brand-black/10 pt-7" data-reveal style={`--reveal-delay:${(i % 3) * 50}ms`}>
+              <h2 class="font-display text-[1.6rem] leading-tight font-medium tracking-tight text-brand-black">
+                {section.title}
+              </h2>
+              {section.body.map((text) => (
+                <p class="mt-3 leading-[1.7] text-brand-black/70">{text}</p>
+              ))}
+              {section.list && (
+                <ul class="mt-4 space-y-2">
+                  {section.list.map((item) => (
+                    <li class="flex items-start gap-3 leading-relaxed text-brand-black/80">
+                      <StarMark class="mt-2 h-2.5 w-2.5 shrink-0 text-brand-yellow" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section aria-label="Contact for privacy questions" class="border-t border-brand-black/10 bg-brand-peach">
+    <div class="mx-auto max-w-[84rem] px-4 py-14 sm:px-6 sm:py-16">
+      <h2 class="font-display text-[2rem] leading-tight font-medium tracking-tight text-brand-black sm:text-[2.4rem]">
+        Questions about your data?
+      </h2>
+      <p class="mt-3 max-w-xl leading-[1.7] text-brand-black/70">
+        Call or email us and we will help you correct or remove the details you shared.
+      </p>
+      <div class="mt-7 grid gap-5 sm:grid-cols-3">
+        <div class="rounded-[1.5rem] bg-brand-white p-6">
+          <Phone className="h-5 w-5 text-brand-blue-deep" aria-hidden="true" />
+          <ul class="mt-3 space-y-1.5">
+            {phones.map((p) => (
+              <li>
+                <a href={`tel:${p.tel}`} class="font-semibold text-brand-black underline-offset-4 hover:underline">
+                  {p.display}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rounded-[1.5rem] bg-brand-white p-6">
+          <Mail className="h-5 w-5 text-brand-blue-deep" aria-hidden="true" />
+          <a
+            href={`mailto:${hospital.email}`}
+            class="mt-3 block text-[0.95rem] font-semibold break-all text-brand-black underline-offset-4 hover:underline"
+          >
+            {hospital.email}
+          </a>
+        </div>
+        <div class="rounded-[1.5rem] bg-brand-white p-6">
+          <MapPin className="h-5 w-5 text-brand-blue-deep" aria-hidden="true" />
+          <p class="mt-3 leading-relaxed text-brand-black/80">{hospital.address.full}</p>
+        </div>
+      </div>
+      <a href="/" class="group mt-8 inline-flex items-center gap-2 text-base font-semibold text-brand-black">
+        <span class="border-b-2 border-brand-yellow pb-0.5 transition-colors group-hover:border-brand-black">Back to Home</span>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

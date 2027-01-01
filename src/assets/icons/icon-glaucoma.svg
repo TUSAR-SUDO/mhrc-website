@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-gla" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <radialGradient id="sphere-gla" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#EBF7FD"/>
+      <stop offset="100%" stop-color="#B5E2F8"/>
+    </radialGradient>
+    <radialGradient id="core-gla" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#6DD5FA"/>
+      <stop offset="60%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0B5E8A"/>
+    </radialGradient>
+    <linearGradient id="gold-gla" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="50%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C68B00"/>
+    </linearGradient>
+    <filter id="sh-gla" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-gla)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-gla)">
+    <!-- Translucent Ocular Globe -->
+    <circle cx="64" cy="64" r="30" fill="url(#sphere-gla)" stroke="#181A1F" stroke-width="2.2"/>
+    <!-- Calibrated Pressure Ring -->
+    <circle cx="64" cy="64" r="21" fill="none" stroke="#1BA4E3" stroke-width="2.4" stroke-dasharray="6 4.5" stroke-linecap="round"/>
+    <!-- Inner Optic Cup / Core -->
+    <circle cx="64" cy="64" r="12" fill="url(#core-gla)"/>
+    <ellipse cx="60" cy="60" rx="3.8" ry="2.5" transform="rotate(-30 60 60)" fill="#FFFFFF" fill-opacity="0.88"/>
+    <!-- Glass highlight -->
+    <path d="M41 51C46 41 56 37 68 38C58 40 49 46 44 55Z" fill="#FFFFFF" fill-opacity="0.72"/>
+    <!-- 4 Metallic Gold Pressure Balance Indicators -->
+    <g stroke="url(#gold-gla)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Top -->
+      <line x1="64" y1="18" x2="64" y2="28"/>
+      <polyline points="58.5,24.5 64,29.5 69.5,24.5"/>
+      <!-- Bottom -->
+      <line x1="64" y1="110" x2="64" y2="100"/>
+      <polyline points="58.5,103.5 64,98.5 69.5,103.5"/>
+      <!-- Left -->
+      <line x1="18" y1="64" x2="28" y2="64"/>
+      <polyline points="24.5,58.5 29.5,64 24.5,69.5"/>
+      <!-- Right -->
+      <line x1="110" y1="64" x2="100" y2="64"/>
+      <polyline points="103.5,58.5 98.5,64 103.5,69.5"/>
+    </g>
+  </g>
+</svg>

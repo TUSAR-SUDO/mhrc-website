@@ -1,0 +1,117 @@
+---
+import { ArrowRight } from 'lucide-react';
+import SealNabh from '@components/static/SealNabh.astro';
+import StarMark from '@components/static/StarMark.astro';
+import about from '@data/about.json';
+
+const nabh = about.nabh;
+---
+
+<div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+  <div class="lg:col-span-5" data-reveal>
+    <p class="eyebrow flex items-center gap-3 text-brand-black/70">
+      <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
+      NABH Accreditation
+    </p>
+    <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+      NABH Accreditation &amp; Quality <em class="font-light">Journey</em>
+    </h2>
+    <p class="mt-5 max-w-md leading-[1.7] text-brand-black/70">{nabh.status}</p>
+    <a href="/gallery?category=certificates" class="group mt-8 inline-flex items-center gap-2 text-base font-semibold text-brand-black">
+      <span class="border-b-2 border-brand-yellow pb-0.5 transition-colors group-hover:border-brand-black">
+        View NABH &amp; hospital certificates
+      </span>
+      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+    </a>
+  </div>
+
+  <div class="lg:col-span-7" data-reveal style="--reveal-delay:100ms">
+    <div class="relative overflow-hidden rounded-[2rem] bg-brand-black p-7 text-brand-peach sm:p-9">
+      <svg
+        class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 text-brand-yellow/15"
+        viewBox="0 0 100 100"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M62 4a46 46 0 1 0 0 92 38 38 0 1 1 0-92Z"></path>
+      </svg>
+
+      <div class="relative flex flex-wrap items-center gap-5">
+        <SealNabh class="h-16 w-16 shrink-0" />
+        <div>
+          <p class="font-display text-2xl leading-tight font-medium text-brand-peach">NABH Accredited</p>
+          <p class="mt-1 text-[0.95rem] text-brand-peach/65">Entry-Level quality standards</p>
+        </div>
+      </div>
+
+      <p class="relative mt-6 max-w-xl leading-[1.7] text-brand-peach/75">{nabh.statement}</p>
+    </div>
+  </div>
+</div>
+
+<div class="mt-16" data-reveal>
+  <h3 class="font-display text-[1.9rem] leading-tight font-medium tracking-tight text-brand-black sm:text-[2.2rem]">
+    {nabh.journeyTitle}
+  </h3>
+
+  <div class="relative mt-9">
+    <span
+      aria-hidden="true"
+      class="journey-line-x absolute top-[1.3125rem] right-[1.375rem] left-[1.375rem] hidden h-0.5 bg-brand-yellow/70 sm:block"
+    ></span>
+    <ol class="relative grid gap-8 sm:grid-cols-5 sm:gap-5">
+      {
+        nabh.journey.map((step, i) => (
+          <li class="relative flex items-start gap-4 sm:block">
+            {i < nabh.journey.length - 1 && (
+              <span
+                aria-hidden="true"
+                class="journey-link absolute top-11 -bottom-8 left-[1.3125rem] w-0.5 bg-brand-yellow/70 sm:hidden"
+                style={`--step:${i}`}
+              />
+            )}
+            <span
+              aria-hidden="true"
+              class="journey-dot relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-brand-yellow bg-brand-black font-display text-[1rem] font-semibold text-brand-yellow"
+              style={`--step:${i}`}
+            >
+              {step.step}
+            </span>
+            <div class="sm:mt-4">
+              <h4 class="font-display text-[1.2rem] leading-tight font-semibold tracking-tight text-brand-black">
+                {step.title}
+              </h4>
+              <p class="mt-1.5 text-[0.95rem] leading-relaxed text-brand-black/65">{step.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<div class="mt-16" data-reveal>
+  <h3 class="font-display text-[1.9rem] leading-tight font-medium tracking-tight text-brand-black sm:text-[2.2rem]">
+    {nabh.staffTitle}
+  </h3>
+
+  <ul class="mt-8 grid gap-x-10 sm:grid-cols-2">
+    {
+      nabh.staffPillars.map((pillar, i) => (
+        <li
+          class="flex items-start gap-4 border-t border-brand-black/10 py-5"
+          data-reveal
+          style={`--reveal-delay:${(i % 2) * 80}ms`}
+        >
+          <StarMark class="mt-1.5 h-3.5 w-3.5 shrink-0 text-brand-yellow" />
+          <div>
+            <h4 class="font-display text-[1.2rem] leading-snug font-semibold tracking-tight text-brand-black">
+              {pillar.title}
+            </h4>
+            <p class="mt-1.5 text-[0.98rem] leading-relaxed text-brand-black/65">{pillar.description}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>

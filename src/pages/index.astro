@@ -1,7 +1,10 @@
 ---
-import { Picture } from 'astro:assets';
-import { ArrowRight, CalendarDays, Phone, ScanEye, Eye, Aperture, Gauge, Siren, DoorOpen } from 'lucide-react';
+import { Image, Picture } from 'astro:assets';
+import { ArrowRight, CalendarDays, Phone } from 'lucide-react';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import BackdropBand from '@components/static/BackdropBand.astro';
+import EyeFocusSimulator from '@components/interactive/EyeFocusSimulator';
+import VisionClaritySlider from '@components/interactive/VisionClaritySlider';
 import StarMark from '@components/static/StarMark.astro';
 import TrustCounters from '@components/static/TrustCounters.astro';
 import FloorDirectory from '@components/static/FloorDirectory.astro';
@@ -11,22 +14,36 @@ import hospital from '@data/hospital.json';
 import doctorsData from '@data/doctors.json';
 import services from '@data/services.json';
 import gallery from '@data/gallery.json';
-import patientCare from '@assets/facility/patient-care.png';
-import slitLamp from '@assets/facility/slit-lamp-exam.png';
+import schemes from '@data/schemes.json';
+import hospitalBuilding from '@assets/facility/hospital-building.webp';
+import eyeExamination from '@assets/facility/eye-examination.webp';
+import cataractExplainer from '@assets/images/cataract-explainer.jpg';
+import iconCheckup from '@assets/icons/icon-checkup.svg?url';
+import iconCataract from '@assets/icons/icon-cataract.svg?url';
+import iconRetina from '@assets/icons/icon-retina.svg?url';
+import iconGlaucoma from '@assets/icons/icon-glaucoma.svg?url';
+import iconOculoplasty from '@assets/icons/icon-oculoplasty.svg?url';
+import iconTrauma from '@assets/icons/icon-trauma.svg?url';
+import iconOt from '@assets/icons/icon-ot.svg?url';
+import opticalPrismSphere from '@assets/3d-assets/3d-optical-prism-sphere.png';
+import appointmentTile from '@assets/3d-assets/3d-appointment-tile.png';
+import cashlessCard from '@assets/3d-assets/3d-cashless-card.png';
+import opticalDewdrop from '@assets/3d-assets/3d-optical-dewdrop.png';
 
 const emergency = hospital.phones.emergency;
+const reception = hospital.phones.reception;
+const postOpCare = schemes.packageInclusions.find((item) => item.label === 'Post-Op Care');
 const doctors = doctorsData.doctors;
 
-const pillarIcons = {
-  'eye-checkup': ScanEye,
-  cataract: Eye,
-  retina: Aperture,
-  glaucoma: Gauge,
-  emergency: Siren,
-  ot: DoorOpen,
-} as const;
-
-type PillarId = keyof typeof pillarIcons;
+const pillarArt: Record<string, string> = {
+  'eye-checkup': iconCheckup,
+  cataract: iconCataract,
+  retina: iconRetina,
+  glaucoma: iconGlaucoma,
+  oculoplasty: iconOculoplasty,
+  emergency: iconTrauma,
+  ot: iconOt,
+};
 
 const iolChips = services.iolCategories.map((c) => `${c.label} IOL`);
 
@@ -115,14 +132,6 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
         >
           <StarMark class="h-3.5 w-3.5 text-brand-yellow motion-safe:animate-[drift_6s_ease-in-out_infinite]" />
         </span>
-        <span
-          class="pointer-events-none absolute right-1/4 -bottom-4 hidden sm:block"
-          data-parallax
-          data-speed="0.1"
-          aria-hidden="true"
-        >
-          <StarMark class="h-3 w-3 text-brand-blue motion-safe:animate-[drift_7s_ease-in-out_infinite]" />
-        </span>
 
         <div class="relative grid grid-cols-1 gap-4 sm:grid-cols-2">
           <figure class="group flex flex-col sm:row-span-2">
@@ -135,8 +144,8 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
                 data-speed="0.06"
               >
                 <Picture
-                  src={patientCare}
-                  alt="A doctor listens to an elderly patient with care"
+                  src={hospitalBuilding}
+                  alt="Moon Eye Hospital and Research Centre building on the main road in Old Town, Bhubaneswar"
                   formats={['avif', 'webp']}
                   fallbackFormat="webp"
                   widths={[420, 600, 780, 960]}
@@ -147,9 +156,9 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
                 />
               </div>
             </div>
-            <figcaption class="eyebrow mt-3 flex items-center gap-2 text-brand-black/60">
+            <figcaption class="eyebrow mt-3 flex items-center gap-2 text-brand-black/70">
               <StarMark class="h-2 w-2 text-brand-yellow" />
-              Compassionate Care
+              Our Hospital, Old Town
             </figcaption>
           </figure>
 
@@ -161,8 +170,8 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
                 data-speed="0.045"
               >
                 <Picture
-                  src={slitLamp}
-                  alt="A patient has an eye examination with a slit-lamp biomicroscope"
+                  src={eyeExamination}
+                  alt="A doctor examines a patient's eye at a slit-lamp biomicroscope"
                   formats={['avif', 'webp']}
                   fallbackFormat="webp"
                   widths={[420, 600, 780, 960]}
@@ -173,7 +182,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
                 />
               </div>
             </div>
-            <figcaption class="eyebrow mt-3 flex items-center gap-2 text-brand-black/60">
+            <figcaption class="eyebrow mt-3 flex items-center gap-2 text-brand-black/70">
               <StarMark class="h-2 w-2 text-brand-yellow" />
               Advanced Diagnostics
             </figcaption>
@@ -181,7 +190,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
 
           <a
             href="/schemes"
-            class="group relative flex min-h-[18rem] flex-col overflow-hidden rounded-[1.75rem] bg-brand-blue p-5 pb-16 text-brand-black shadow-[0_22px_45px_-30px_rgba(21,130,184,0.9)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_55px_-28px_rgba(21,130,184,0.95)] sm:p-6 sm:pb-16"
+            class="group relative flex min-h-[18rem] flex-col overflow-hidden rounded-[1.75rem] bg-brand-blue p-5 pb-16 text-brand-black shadow-[0_22px_45px_-30px_rgba(14,110,158,0.9)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_55px_-28px_rgba(14,110,158,0.95)] sm:p-6 sm:pb-16"
           >
             <span
               class="pointer-events-none absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.05]"
@@ -195,7 +204,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
                 <circle cx="30" cy="18" r="52" stroke="#FFFFFF" stroke-opacity="0.4" stroke-dasharray="1.5 6"></circle>
                 <circle cx="30" cy="18" r="78" stroke="#FFFFFF" stroke-opacity="0.22" stroke-dasharray="1.5 6"></circle>
                 <path d="M0 238 C 78 208 168 252 320 204 L 320 300 L 0 300 Z" fill="#F6BC01"></path>
-                <path d="M0 262 C 92 236 190 274 320 234 L 320 300 L 0 300 Z" fill="#1582B8"></path>
+                <path d="M0 262 C 92 236 190 274 320 234 L 320 300 L 0 300 Z" fill="#0E6E9E"></path>
                 <path d="M0 282 C 100 262 200 290 320 260 L 320 300 L 0 300 Z" fill="#FFFFFF" fill-opacity="0.92"></path>
               </svg>
             </span>
@@ -208,7 +217,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
               <path d="M38 4a26 26 0 1 0 0 52 22 22 0 1 1 0-52Z"></path>
             </svg>
             <span
-              class="relative z-10 max-w-[11.5rem] text-[0.68rem] leading-[1.7] font-bold tracking-[0.15em] uppercase"
+              class="relative z-10 max-w-[11.5rem] text-[0.75rem] leading-[1.7] font-bold tracking-[0.15em] uppercase"
             >
               Ayushman Bharat PM-JAY &amp; Odisha GJAY
             </span>
@@ -244,32 +253,26 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
     </div>
   </section>
 
-  <!-- Chapter break: running specialties ribbon -->
-  <div
-    class="group relative overflow-hidden border-b border-brand-black/10 bg-brand-peach [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]"
-  >
-    <div class="flex w-max group-hover:[animation-play-state:paused] motion-safe:animate-[marquee_48s_linear_infinite]">
+  <!-- Chapter break: static specialties ribbon (desktop and tablet only) -->
+  <div class="hidden border-b border-brand-black/10 bg-brand-peach sm:block">
+    <ul class="mx-auto flex max-w-[84rem] flex-wrap items-center justify-center gap-x-5 gap-y-2 px-4 py-4 sm:px-6 lg:gap-x-6">
       {
-        [0, 1].map((copy) => (
-          <ul class="flex shrink-0 items-center" aria-hidden={copy === 1 ? 'true' : undefined}>
-            {services.pillars.map((pillar) => (
-              <li class="flex items-center gap-6 px-6 py-4 font-display text-lg whitespace-nowrap text-brand-black/75 italic">
-                <StarMark class="h-2.5 w-2.5 shrink-0 text-brand-yellow" />
-                {pillar.title}
-              </li>
-            ))}
-          </ul>
+        services.pillars.map((pillar) => (
+          <li class="flex items-center gap-2.5 font-display text-[0.95rem] leading-snug whitespace-nowrap text-brand-black/80 italic">
+            <StarMark class="h-2.5 w-2.5 shrink-0 text-brand-yellow" />
+            {pillar.title}
+          </li>
         ))
       }
-    </div>
+    </ul>
   </div>
 
   <!-- Specialties: editorial index -->
-  <section class="bg-brand-white">
+  <section id="services" class="bg-brand-white">
     <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-28">
       <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div class="lg:col-span-4" data-reveal>
-          <p class="eyebrow flex items-center gap-3 text-brand-black/60">
+          <p class="eyebrow flex items-center gap-3 text-brand-black/70">
             <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
             Specialties
           </p>
@@ -284,32 +287,74 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
             <span class={textLinkRule}>Explore all services &amp; IOL options</span>
             <ArrowRight className={arrowMove} aria-hidden="true" />
           </a>
+
+          <!-- Cataract vs. clear IOL explainer -->
+          <div class="mt-9 rounded-2xl border border-[#D8E6F0] bg-brand-white p-4 sm:p-6">
+            <Image
+              src={cataractExplainer}
+              alt="Eye diagrams comparing a clouded natural lens (cataract) that scatters light with a clear intraocular lens (IOL) that focuses light sharply on the retina"
+              format="webp"
+              widths={[380, 560, 800]}
+              sizes="(min-width: 1024px) 390px, (min-width: 640px) 60vw, 100vw"
+              quality={82}
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full rounded-xl"
+            />
+            <div class="mt-4 grid grid-cols-2 gap-4">
+              <div>
+                <p class="flex items-start gap-2 text-[0.85rem] leading-snug font-bold text-brand-black">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-yellow" aria-hidden="true"></span>
+                  Clouded Natural Lens (Cataract)
+                </p>
+                <p class="mt-1.5 text-[0.9rem] leading-relaxed text-brand-black/70">
+                  Scatters incoming light, causing blurry or hazy vision.
+                </p>
+              </div>
+              <div>
+                <p class="flex items-start gap-2 text-[0.85rem] leading-snug font-bold text-brand-black">
+                  <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-brand-blue" aria-hidden="true"></span>
+                  Clear Intraocular Lens (IOL)
+                </p>
+                <p class="mt-1.5 text-[0.9rem] leading-relaxed text-brand-black/70">
+                  Focuses light sharply onto the retina for clear sight.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
         <ul class="border-t border-brand-black/10 lg:col-span-8">
           {
             services.pillars.map((pillar, i) => {
-              const Icon = pillarIcons[pillar.id as PillarId] ?? Eye;
+              const art = pillarArt[pillar.id];
               return (
                 <li data-reveal style={`--reveal-delay:${i * 60}ms`}>
                   <a
                     href="/services"
-                    class="group grid gap-2 border-b border-brand-black/10 px-2 py-6 transition-colors duration-300 hover:bg-brand-peach sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-5 sm:py-7"
+                    class="group grid gap-2 border-b border-brand-black/10 px-2 py-6 transition-colors duration-300 hover:bg-brand-peach sm:grid-cols-12 sm:items-center sm:gap-6 sm:px-5 sm:py-7"
                   >
                     <span class="flex items-center gap-4 sm:col-span-5">
-                      <Icon
-                        className="h-6 w-6 shrink-0 text-brand-blue-deep transition-transform duration-300 group-hover:-translate-y-1"
-                        strokeWidth={1.5}
-                        aria-hidden="true"
-                      />
+                      {art && (
+                        <img
+                          src={art}
+                          width="48"
+                          height="48"
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-12 w-12 shrink-0 transition-transform duration-200 hover:-translate-y-0.5"
+                        />
+                      )}
                       <h3 class="font-display text-[1.45rem] leading-tight font-medium tracking-tight text-brand-black">
                         {pillar.title}
                       </h3>
                     </span>
-                    <span class="pl-10 text-[1.05rem] leading-relaxed text-brand-black/70 sm:col-span-6 sm:pl-0">
+                    <span class="text-[1.05rem] leading-relaxed text-brand-black/70 sm:col-span-6">
                       {pillar.description}
                       {pillar.id === 'cataract' && (
-                        <span class="mt-2 block text-[0.92rem] text-brand-black/55">
+                        <span class="mt-2 block text-[0.92rem] text-brand-black/70">
                           Lenses available — {iolChips.join(' · ')}
                         </span>
                       )}
@@ -324,6 +369,43 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
             })
           }
         </ul>
+      </div>
+
+      <!-- Cataract education: interactive tools -->
+      <div class="mt-16 border-t border-brand-black/10 pt-14 sm:mt-20 sm:pt-16">
+        <div class="flex items-start justify-between gap-3 sm:gap-8" data-reveal>
+          <div class="max-w-2xl">
+            <p class="eyebrow flex items-center gap-3 text-brand-black/70">
+              <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
+              Cataract Education
+            </p>
+            <h3 class="mt-5 font-display text-3xl leading-[1.08] font-medium tracking-tight text-brand-black sm:text-4xl">
+              See how a cataract changes <em class="font-light">sight</em>
+            </h3>
+            <p class="mt-4 leading-[1.7] text-brand-black/70">
+              Slide to compare hazy cataract vision with clear IOL vision. Then switch the lens and watch how light
+              focuses inside the eye.
+            </p>
+          </div>
+          <Image
+            src={opticalPrismSphere}
+            alt=""
+            aria-hidden="true"
+            format="webp"
+            widths={[96, 144, 224]}
+            sizes="(min-width: 1024px) 112px, (min-width: 640px) 96px, 72px"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+            class="mhrc-float mt-1 h-[72px] w-[72px] shrink-0 object-contain sm:h-24 sm:w-24 lg:h-28 lg:w-28"
+          />
+        </div>
+        <div class="mt-9" data-reveal>
+          <VisionClaritySlider client:visible imageSrc={hospitalBuilding.src} />
+        </div>
+        <div class="mt-9" data-reveal>
+          <EyeFocusSimulator client:visible />
+        </div>
       </div>
     </div>
   </section>
@@ -383,12 +465,70 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
     </div>
   </section>
 
+  <!-- Cashless schemes banner -->
+  <section aria-label="Cashless eye care schemes" class="bg-brand-white">
+    <div class="mx-auto max-w-[84rem] px-4 py-16 sm:px-6 sm:py-20">
+      <BackdropBand>
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="max-w-xl lg:col-span-8" data-reveal>
+            <p class="eyebrow text-brand-black/70">Ayushman Bharat PM-JAY &amp; Odisha GJAY</p>
+            <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+              100% <em class="font-light">Cashless</em> Eye Care
+            </h2>
+            <p class="mt-5 leading-[1.7] text-brand-black/80">
+              ₹5 lakh cover per family, per year, with an additional ₹5 lakh for women members and ₹5 lakh for senior
+              citizens aged 70 years and above, as per government scheme norms.
+            </p>
+            <p class="mt-3 text-[0.95rem] leading-relaxed text-brand-black/70">
+              Covered: Cataract (Phaco or SICS with standard IOL) · DCR · Retina (vitrectomy and diabetic retinopathy
+              laser).
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <a
+                href="/schemes"
+                class="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-black px-5 py-3 text-base font-semibold whitespace-nowrap text-brand-white transition-colors hover:bg-brand-yellow hover:text-brand-black sm:px-6"
+              >
+                Check eligibility
+                <ArrowRight className={arrowMove} aria-hidden="true" />
+              </a>
+              <a
+                href={`tel:${emergency.tel}`}
+                class="group inline-flex items-center gap-2 text-base font-semibold text-brand-black underline decoration-brand-black/25 decoration-1 underline-offset-[7px] transition-colors hover:decoration-brand-yellow hover:decoration-2"
+              >
+                <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
+                Call {emergency.display}
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-4 lg:justify-self-end" data-reveal style="--reveal-delay:100ms">
+            <div
+              class="inline-flex rounded-[1.75rem] bg-brand-white p-3 shadow-[0_24px_48px_-32px_rgba(24,26,31,0.5)]"
+            >
+              <Image
+                src={cashlessCard}
+                alt=""
+                aria-hidden="true"
+                format="webp"
+                widths={[112, 168, 256]}
+                sizes="(min-width: 640px) 112px, 88px"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="mhrc-float h-[88px] w-[88px] object-contain sm:h-28 sm:w-28"
+              />
+            </div>
+          </div>
+        </div>
+      </BackdropBand>
+    </div>
+  </section>
+
   <!-- Doctors and today's OPD -->
-  <section class="bg-brand-peach">
+  <section id="doctors" class="bg-brand-peach">
     <div class="mx-auto max-w-[84rem] px-4 py-20 sm:px-6 sm:py-28">
       <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
         <div class="max-w-xl">
-          <p class="eyebrow flex items-center gap-3 text-brand-black/60">
+          <p class="eyebrow flex items-center gap-3 text-brand-black/70">
             <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
             Doctors &amp; OPD
           </p>
@@ -409,7 +549,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
       >
         <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-base">
           <span
-            class="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-3 py-1 text-[0.7rem] font-bold tracking-[0.14em] text-brand-black uppercase"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-yellow px-3 py-1 text-[0.75rem] font-bold tracking-[0.14em] text-brand-black uppercase"
           >
             <StarMark class="h-2.5 w-2.5" />
             Schedule notice
@@ -448,7 +588,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
                 <div class="min-w-0">
                   <h3 class="font-display text-xl leading-tight font-semibold tracking-tight text-brand-black">{doc.name}</h3>
                   {doc.scheduleAlias !== doc.name && (
-                    <p class="mt-1 text-[0.82rem] text-brand-black/55">Also listed as {doc.scheduleAlias}</p>
+                    <p class="mt-1 text-[0.82rem] text-brand-black/70">Also listed as {doc.scheduleAlias}</p>
                   )}
                 </div>
               </div>
@@ -461,8 +601,8 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
               </div>
 
               <div class="mt-4">
-                <p class="text-[0.92rem] text-brand-black/55">
-                  OPD days <span class="text-brand-black/40">(may change)</span>
+                <p class="text-[0.92rem] text-brand-black/70">
+                  OPD days <span class="text-brand-black/70">(may change)</span>
                 </p>
                 <p class="mt-0.5 font-display text-lg leading-snug font-semibold text-brand-black">
                   {doc.opdDays.join(' & ')}
@@ -495,7 +635,7 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
   <section class="bg-brand-white">
     <div class="mx-auto grid max-w-[84rem] gap-14 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7" data-reveal>
-        <p class="eyebrow flex items-center gap-3 text-brand-black/60">
+        <p class="eyebrow flex items-center gap-3 text-brand-black/70">
           <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
           Community Outreach &amp; CSR
         </p>
@@ -534,8 +674,103 @@ const arrowMove = 'h-4 w-4 transition-transform duration-300 group-hover:transla
             <ArrowRight className={arrowMove} aria-hidden="true" />
           </a>
         </div>
+
+        <div class="mt-5 rounded-[2rem] border border-brand-black/10 bg-brand-white p-7 sm:p-9">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <Image
+              src={opticalDewdrop}
+              alt=""
+              aria-hidden="true"
+              format="webp"
+              widths={[96, 144, 224]}
+              sizes="(min-width: 640px) 96px, 72px"
+              quality={80}
+              loading="lazy"
+              decoding="async"
+              class="mhrc-float h-[72px] w-[72px] shrink-0 object-contain sm:h-24 sm:w-24"
+            />
+            <div>
+              <p class="eyebrow text-brand-black/70">Patient Rights &amp; Post-Op Care</p>
+              <h3 class="mt-2 font-display text-[1.5rem] leading-tight font-medium tracking-tight text-brand-black">
+                Care that respects you, <em class="font-light">at every step</em>
+              </h3>
+              <p class="mt-2 text-[0.95rem] leading-relaxed text-brand-black/70">
+                You have the right to safe care, clear information, informed consent, dignity and privacy.
+                {postOpCare && ` Cashless care includes ${postOpCare.details.toLowerCase()}`}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- Appointment CTA band -->
+  <section aria-label="Book an OPD appointment" class="bg-brand-white">
+    <div class="mx-auto max-w-[84rem] px-4 pb-20 sm:px-6 sm:pb-28">
+      <BackdropBand>
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="max-w-xl lg:col-span-8" data-reveal>
+            <p class="eyebrow flex items-center gap-3 text-brand-black/70">
+              <span class="h-px w-8 bg-brand-black/25" aria-hidden="true"></span>
+              Appointments
+            </p>
+            <h2 class="mt-5 font-display text-4xl leading-[1.05] font-medium tracking-tight text-brand-black sm:text-[2.9rem]">
+              Your Vision is Our <em class="font-light">Mission</em>.
+            </h2>
+            <p class="mt-5 leading-[1.7] text-brand-black/80">
+              Book an OPD appointment or call us. Doctor OPD days can change, so please confirm your doctor's
+              availability before you visit.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <a
+                href="/contact"
+                class="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-brand-black px-5 py-3 text-center text-base leading-snug font-semibold text-brand-white transition-colors hover:bg-brand-yellow hover:text-brand-black sm:px-6"
+              >
+                <CalendarDays className="h-[1.15rem] w-[1.15rem]" aria-hidden="true" />
+                Book OPD Appointment
+                <ArrowRight className={arrowMove} aria-hidden="true" />
+              </a>
+              <a
+                href={`tel:${emergency.tel}`}
+                class="group inline-flex items-center gap-2 text-base font-semibold text-brand-black underline decoration-brand-black/25 decoration-1 underline-offset-[7px] transition-colors hover:decoration-brand-yellow hover:decoration-2"
+              >
+                <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
+                Call {emergency.display}
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-4 lg:justify-self-end" data-reveal style="--reveal-delay:100ms">
+            <div
+              class="flex flex-col items-start gap-3 rounded-[1.75rem] bg-brand-white p-4 shadow-[0_24px_48px_-32px_rgba(24,26,31,0.5)] sm:flex-row sm:items-center sm:gap-4 sm:p-5"
+            >
+              <Image
+                src={appointmentTile}
+                alt=""
+                aria-hidden="true"
+                format="webp"
+                widths={[112, 168, 256]}
+                sizes="(min-width: 640px) 104px, 88px"
+                quality={80}
+                loading="lazy"
+                decoding="async"
+                class="mhrc-float h-[88px] w-[88px] shrink-0 object-contain sm:h-[104px] sm:w-[104px]"
+              />
+              <div class="min-w-0">
+                <p class="eyebrow text-brand-black/70">OPD Appointments</p>
+                <a
+                  href={`tel:${reception.tel}`}
+                  class="mt-1.5 inline-flex items-center gap-2 text-base font-semibold text-brand-black underline decoration-brand-black/25 decoration-1 underline-offset-[6px] transition-colors hover:decoration-brand-yellow hover:decoration-2"
+                >
+                  <Phone className="h-4 w-4 text-brand-blue-deep" aria-hidden="true" />
+                  {reception.display}
+                </a>
+                <p class="mt-1 text-[0.85rem] text-brand-black/70">Helpdesk / Reception</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </BackdropBand>
+    </div>
+  </section>
 </BaseLayout>

@@ -92,13 +92,14 @@ export default function MobileNav({ items, currentPath, phones, address }: Props
       <button
         ref={buttonRef}
         type="button"
+        aria-label="Menu"
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-10 items-center gap-2 rounded-full border border-brand-black/15 px-3.5 text-[0.9rem] font-semibold text-brand-black transition-colors hover:border-brand-black/35 hover:bg-brand-peach"
+        className="inline-flex h-10 items-center gap-1.5 rounded-full border border-brand-black/15 px-2.5 text-[0.9rem] font-semibold text-brand-black transition-colors hover:border-brand-black/35 hover:bg-brand-peach min-[360px]:gap-2 min-[360px]:px-3.5"
       >
         <Menu className="h-4 w-4" aria-hidden="true" />
-        Menu
+        <span className="hidden min-[360px]:inline">Menu</span>
       </button>
 
       {open && (
@@ -116,7 +117,7 @@ export default function MobileNav({ items, currentPath, phones, address }: Props
                 <span className="block font-display text-[1.2rem] font-semibold tracking-tight text-brand-black">
                   Moon Eye Hospital
                 </span>
-                <span className="eyebrow mt-1.5 block text-[0.58rem] text-brand-black/55">&amp; Research Centre</span>
+                <span className="eyebrow mt-1.5 block text-[0.75rem] tracking-[0.1em] text-brand-black/70">&amp; Research Centre</span>
               </span>
               <button
                 type="button"
@@ -156,7 +157,7 @@ export default function MobileNav({ items, currentPath, phones, address }: Props
                           <span className={active ? 'italic' : undefined}>{item.label}</span>
                         </span>
                         <ArrowRight
-                          className="h-5 w-5 text-brand-black/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-black"
+                          className="h-5 w-5 text-brand-black/70 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-brand-black"
                           aria-hidden="true"
                         />
                       </a>

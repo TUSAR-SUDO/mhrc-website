@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-cat" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <radialGradient id="sclera-cat" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#F4FAFE"/>
+      <stop offset="100%" stop-color="#D9ECF7"/>
+    </radialGradient>
+    <radialGradient id="iris-cat" cx="44%" cy="40%" r="56%">
+      <stop offset="0%" stop-color="#7EE0FF"/>
+      <stop offset="45%" stop-color="#1BA4E3"/>
+      <stop offset="85%" stop-color="#0D6E9E"/>
+      <stop offset="100%" stop-color="#08486B"/>
+    </radialGradient>
+    <linearGradient id="gold-cat" x1="28" y1="24" x2="100" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE066"/>
+      <stop offset="50%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C98F00"/>
+    </linearGradient>
+    <linearGradient id="glass-cat" x1="36" y1="36" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#1BA4E3" stop-opacity="0.08"/>
+    </linearGradient>
+    <filter id="sh-cat" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-cat)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-cat)">
+    <!-- Eye contour -->
+    <path d="M18 64C28 43 44 33 64 33C84 33 100 43 110 64C100 85 84 95 64 95C44 95 28 85 18 64Z" fill="url(#sclera-cat)" stroke="#181A1F" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Subtle upper lid shadow -->
+    <path d="M21 63C31 45 46 37 64 37C82 37 97 45 107 63C97 50 82 43 64 43C46 43 31 50 21 63Z" fill="#0E6E9E" fill-opacity="0.12"/>
+    <!-- Golden IOL haptic loops -->
+    <path d="M44 46C38 40 35 34 39 29C42 25 48 26 52 29" stroke="url(#gold-cat)" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M84 82C90 88 93 94 89 99C86 103 80 102 76 99" stroke="url(#gold-cat)" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- Dimensional Iris / Crystal IOL -->
+    <circle cx="64" cy="64" r="23" fill="url(#iris-cat)"/>
+    <circle cx="64" cy="64" r="23" fill="none" stroke="url(#gold-cat)" stroke-width="2.4" stroke-opacity="0.85"/>
+    <!-- Fine radial iris fibers -->
+    <g stroke="#B8EEFF" stroke-opacity="0.38" stroke-width="1.2">
+      <line x1="64" y1="43" x2="64" y2="51"/><line x1="64" y1="77" x2="64" y2="85"/>
+      <line x1="43" y1="64" x2="51" y2="64"/><line x1="77" y1="64" x2="85" y2="64"/>
+      <line x1="49" y1="49" x2="55" y2="55"/><line x1="73" y1="73" x2="79" y2="79"/>
+      <line x1="79" y1="49" x2="73" y2="55"/><line x1="55" y1="73" x2="49" y2="79"/>
+    </g>
+    <!-- Glossy Pupil -->
+    <circle cx="64" cy="64" r="9.5" fill="#101820"/>
+    <!-- Curved glass specular lens dome -->
+    <path d="M45 58C47 47 56 42 66 43C57 46 51 52 48 61Z" fill="url(#glass-cat)"/>
+    <ellipse cx="57" cy="56" rx="4.5" ry="3.2" transform="rotate(-25 57 56)" fill="#FFFFFF" fill-opacity="0.92"/>
+    <circle cx="71" cy="70" r="2" fill="#FFF3C4" fill-opacity="0.85"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-ot" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <linearGradient id="dome-ot" x1="30" y1="26" x2="98" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6DD5FA"/>
+      <stop offset="50%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0B5E8A"/>
+    </linearGradient>
+    <linearGradient id="beam-ot" x1="64" y1="58" x2="64" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6BC01" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1BA4E3" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1BA4E3" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="gold-ot" x1="36" y1="20" x2="92" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE47A"/>
+      <stop offset="50%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C88D00"/>
+    </linearGradient>
+    <filter id="sh-ot" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-ot)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-ot)">
+    <path d="M36 62L22 104H106L92 62H36Z" fill="url(#beam-ot)"/>
+    <rect x="59" y="18" width="10" height="16" rx="4" fill="#FFFFFF" stroke="#181A1F" stroke-width="2.2"/>
+    <circle cx="64" cy="24" r="3" fill="url(#gold-ot)"/>
+    <path d="M26 56C26 40 43 30 64 30C85 30 102 40 102 56C102 60 98 63 93 63H35C30 63 26 60 26 56Z" fill="url(#dome-ot)" stroke="#181A1F" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M36 47C42 38 52 34 65 34C54 37 45 42 40 50Z" fill="#FFFFFF" fill-opacity="0.48"/>
+    <rect x="33" y="57" width="62" height="7" rx="3.5" fill="url(#gold-ot)" stroke="#181A1F" stroke-width="1.8"/>
+    <circle cx="46" cy="60.5" r="2.2" fill="#FFFFFF"/>
+    <circle cx="64" cy="60.5" r="2.5" fill="#FFFFFF"/>
+    <circle cx="82" cy="60.5" r="2.2" fill="#FFFFFF"/>
+    <circle cx="64" cy="86" r="15" fill="#FFFFFF" stroke="#1BA4E3" stroke-width="2"/>
+    <path d="M64 78.5V93.5M56.5 86H71.5" stroke="#0E6E9E" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M98 30L99.8 34.8L104.6 36.6L99.8 38.4L98 43.2L96.2 38.4L91.4 36.6L96.2 34.8L98 30Z" fill="url(#gold-ot)"/>
+  </g>
+</svg>

@@ -22,6 +22,11 @@
       "description": "Early detection and intraocular pressure management."
     },
     {
+      "id": "oculoplasty",
+      "title": "Oculoplasty & Anterior Surgeries",
+      "description": "Dacryocystorhinostomy (DCR), dacryocystectomy (DCY), pterygium extraction, cyst removal and lid corrections."
+    },
+    {
       "id": "emergency",
       "title": "Emergency Eye Care",
       "description": "24/7 dedicated support for eye trauma."

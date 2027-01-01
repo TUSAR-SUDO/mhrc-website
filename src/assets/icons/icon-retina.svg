@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-ret" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <radialGradient id="orb-ret" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#E4F5FD"/>
+      <stop offset="82%" stop-color="#8FD4F4"/>
+      <stop offset="100%" stop-color="#1BA4E3"/>
+    </radialGradient>
+    <radialGradient id="macula-ret" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFF5B8"/>
+      <stop offset="55%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#D48C00"/>
+    </radialGradient>
+    <linearGradient id="rim-ret" x1="26" y1="24" x2="102" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0B547A"/>
+    </linearGradient>
+    <filter id="sh-ret" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-ret)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-ret)">
+    <!-- Outer Retinal Globe -->
+    <circle cx="64" cy="64" r="38" fill="url(#orb-ret)" stroke="url(#rim-ret)" stroke-width="2.5"/>
+    <!-- Inner subtle retina chamber ring -->
+    <circle cx="64" cy="64" r="32" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5"/>
+    <!-- Retinal vascular branches -->
+    <g stroke-linecap="round" fill="none">
+      <path d="M64 64C55 58 46 53 33 54" stroke="#0E6E9E" stroke-width="2.6"/>
+      <path d="M64 64C74 58 84 52 95 54" stroke="#0E6E9E" stroke-width="2.6"/>
+      <path d="M64 64C54 71 44 76 34 75" stroke="#1BA4E3" stroke-width="2.4"/>
+      <path d="M64 64C74 71 84 76 94 74" stroke="#1BA4E3" stroke-width="2.4"/>
+      <path d="M47 56C43 49 41 44 43 37" stroke="#1BA4E3" stroke-width="1.8"/>
+      <path d="M81 55C85 48 86 43 84 37" stroke="#1BA4E3" stroke-width="1.8"/>
+      <path d="M49 72C45 80 44 85 46 91" stroke="#0E6E9E" stroke-width="1.8"/>
+      <path d="M79 72C83 80 84 85 82 91" stroke="#0E6E9E" stroke-width="1.8"/>
+      <!-- Warm fine foveal capillaries -->
+      <path d="M64 64C60 52 57 44 59 34" stroke="#E08E2B" stroke-width="1.6" stroke-opacity="0.75"/>
+      <path d="M64 64C68 76 70 84 68 94" stroke="#E08E2B" stroke-width="1.6" stroke-opacity="0.75"/>
+    </g>
+    <!-- Glowing Golden Optic Disc / Macula -->
+    <circle cx="64" cy="64" r="14" fill="#F6BC01" fill-opacity="0.22"/>
+    <circle cx="64" cy="64" r="9.5" fill="url(#macula-ret)" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="61.5" cy="61.5" r="2.8" fill="#FFFFFF" fill-opacity="0.9"/>
+    <!-- Glass dome upper-left sheen -->
+    <path d="M36 47C43 34 57 29 72 31C58 34 46 41 39 53Z" fill="#FFFFFF" fill-opacity="0.65"/>
+  </g>
+</svg>

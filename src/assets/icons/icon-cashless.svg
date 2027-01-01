@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg-csh" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FBEFD9"/>
+    </linearGradient>
+    <linearGradient id="card-csh" x1="18" y1="30" x2="100" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#45C2F5"/>
+      <stop offset="55%" stop-color="#1BA4E3"/>
+      <stop offset="100%" stop-color="#0B5F8C"/>
+    </linearGradient>
+    <linearGradient id="chip-csh" x1="28" y1="54" x2="44" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0A6"/>
+      <stop offset="55%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C88D00"/>
+    </linearGradient>
+    <radialGradient id="seal-csh" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFF29E"/>
+      <stop offset="55%" stop-color="#F6BC01"/>
+      <stop offset="100%" stop-color="#C68B00"/>
+    </radialGradient>
+    <filter id="sh-csh" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0E6E9E" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg-csh)" stroke="#F0DEC2" stroke-width="1.5"/>
+  <g filter="url(#sh-csh)">
+    <!-- Back shadow card for depth -->
+    <rect x="24" y="27" width="76" height="50" rx="10" fill="#D5EEFA" stroke="#8ACCEB" stroke-width="1.4"/>
+    <!-- Front Glossy Cerulean Health Card -->
+    <rect x="18" y="34" width="78" height="52" rx="10" fill="url(#card-csh)" stroke="#181A1F" stroke-width="2"/>
+    <!-- Glossy diagonal light sweep -->
+    <path d="M26 34H62L36 86H18V44C18 38.5 21.5 34 26 34Z" fill="#FFFFFF" fill-opacity="0.16"/>
+    <!-- Metallic Gold Smart Chip -->
+    <rect x="28" y="48" width="16" height="13" rx="3" fill="url(#chip-csh)" stroke="#9C6B00" stroke-width="1"/>
+    <line x1="36" y1="48" x2="36" y2="61" stroke="#9C6B00" stroke-width="0.9" stroke-opacity="0.7"/>
+    <line x1="28" y1="54.5" x2="44" y2="54.5" stroke="#9C6B00" stroke-width="0.9" stroke-opacity="0.7"/>
+    <!-- Card info lines -->
+    <rect x="52" y="48" width="32" height="4.5" rx="2.25" fill="#FFFFFF" fill-opacity="0.9"/>
+    <rect x="52" y="57" width="22" height="3.5" rx="1.75" fill="#D9F2FD" fill-opacity="0.8"/>
+    <rect x="28" y="70" width="38" height="4" rx="2" fill="#FFFFFF" fill-opacity="0.75"/>
+    <!-- Gleaming 3D Verified Gold Seal -->
+    <circle cx="92" cy="84" r="19" fill="url(#seal-csh)" stroke="#181A1F" stroke-width="2.2"/>
+    <circle cx="92" cy="84" r="15" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.4"/>
+    <path d="M84 84.5L89.5 90L100.5 78.5" stroke="#181A1F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

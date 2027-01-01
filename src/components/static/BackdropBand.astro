@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import ctaBackdrop from '@assets/images/cta-backdrop.jpg';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class:list={['relative overflow-hidden rounded-3xl border border-[#F2DEC0] bg-brand-peach', className]}>
+  <Image
+    src={ctaBackdrop}
+    alt=""
+    aria-hidden="true"
+    format="webp"
+    widths={[640, 1024]}
+    sizes="(min-width: 84rem) 1344px, 100vw"
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover object-right"
+  />
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-brand-peach via-brand-peach/95 to-brand-peach/75 sm:via-brand-peach/85 sm:to-brand-peach/10"
+    aria-hidden="true"
+  ></div>
+  <div class="relative p-7 sm:p-10 lg:p-12">
+    <slot />
+  </div>
+</div>
