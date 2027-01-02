@@ -12,19 +12,19 @@ const stats = gallery.csr.stats.map((stat) => {
 });
 ---
 
-<ul class="grid grid-cols-3 gap-3 sm:gap-6">
+<ul class="grid grid-cols-1 gap-3 min-[380px]:grid-cols-3 sm:gap-6">
   {
     stats.map((stat) => (
       <li class="border-t border-brand-black/15 pt-4 sm:pt-5">
         <StarMark class="h-3 w-3 text-brand-yellow sm:h-3.5 sm:w-3.5" />
         <p
-          class="mt-2 font-display text-[1.6rem] leading-none font-medium tracking-tight text-brand-black tabular-nums sm:mt-3 sm:text-[3.15rem]"
+          class="mt-2 font-display text-[1.6rem] leading-none font-medium tracking-tight text-brand-black tabular-nums min-[380px]:text-[6.4vw] sm:mt-3 sm:text-[2.4rem] md:text-[2.8rem] lg:text-[min(4.1vw,3.15rem)]"
           data-count={stat.target}
           data-suffix={stat.suffix}
         >
           {stat.value}
         </p>
-        <p class="eyebrow mt-2 text-[0.62rem] leading-snug text-brand-black/70 sm:mt-3 sm:text-[0.75rem]">{stat.label}</p>
+        <p class="eyebrow mt-2 text-[0.75rem] leading-snug tracking-[0.04em] text-brand-black/70 min-[380px]:tracking-[0.03em] sm:mt-3 sm:text-[0.75rem] sm:tracking-[0.14em]">{stat.label}</p>
       </li>
     ))
   }

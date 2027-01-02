@@ -177,7 +177,7 @@ export function GalleryImage({
 
         {/* Subtle placeholder indicator (auto-hides once replaced with isPlaceholder: false) */}
         {item.isPlaceholder && (
-          <span className="pointer-events-none absolute top-2 left-2 rounded-full border border-[#F2DEC0] bg-[#FDF5E8]/95 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.06em] text-[#0E6E9E] uppercase shadow-sm backdrop-blur-sm sm:top-3 sm:left-3 sm:px-2.5 sm:text-[10.5px] sm:tracking-[0.08em]">
+          <span className="pointer-events-none absolute top-2 left-2 rounded-full border border-[#F2DEC0] bg-[#FDF5E8]/95 px-2 py-0.5 text-[12px] font-bold tracking-[0.06em] text-[#0E6E9E] uppercase shadow-sm backdrop-blur-sm sm:top-3 sm:left-3 sm:px-2.5 sm:text-[12px] sm:tracking-[0.08em]">
             Preview
           </span>
         )}
@@ -192,7 +192,7 @@ export function GalleryImage({
           transition={{ duration: 0.2 }}
           className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-[#181A1F]/80 via-[#181A1F]/40 to-transparent p-2.5 pt-8 sm:p-4 sm:pt-12"
         >
-          <span className="inline-flex w-fit items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9.5px] font-bold tracking-[0.06em] text-[#0E6E9E] uppercase sm:gap-1.5 sm:px-2.5 sm:text-[10.5px] sm:tracking-[0.08em]">
+          <span className="inline-flex w-fit items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[12px] font-bold tracking-[0.06em] text-[#0E6E9E] uppercase sm:gap-1.5 sm:px-2.5 sm:text-[12px] sm:tracking-[0.08em]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F6BC01]" aria-hidden="true" />
             {label}
           </span>
@@ -328,12 +328,12 @@ function GalleryModal() {
             >
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E6E9E] px-2.5 py-0.5 text-[10.5px] font-bold tracking-[0.08em] text-white uppercase">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0E6E9E] px-2.5 py-0.5 text-[12px] font-bold tracking-[0.08em] text-white uppercase">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#F6BC01]" aria-hidden="true" />
                     {selectedImage.categoryLabel ?? categoryMap[selectedImage.category] ?? selectedImage.category}
                   </span>
                   {selectedImage.isPlaceholder && (
-                    <span className="rounded-full border border-[#F6BC01]/50 bg-[#F6BC01]/15 px-2 py-0.5 text-[10px] font-bold tracking-[0.08em] text-[#F6BC01] uppercase">
+                    <span className="rounded-full border border-[#F6BC01]/50 bg-[#F6BC01]/15 px-2 py-0.5 text-[12px] font-bold tracking-[0.08em] text-[#F6BC01] uppercase">
                       Temporary Preview
                     </span>
                   )}
@@ -445,7 +445,7 @@ export default function FilterableGallery({
               <span className="relative z-10">{cat.label}</span>
               <span
                 className={cx(
-                  'relative z-10 rounded-full px-1.5 py-0.5 text-[11px] leading-none font-bold tabular-nums',
+                  'relative z-10 rounded-full px-1.5 py-0.5 text-[12px] leading-none font-bold tabular-nums',
                   isActive ? 'bg-white/20 text-white' : 'bg-[#EDF7FC] text-[#0E6E9E]',
                 )}
               >

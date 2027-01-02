@@ -19,8 +19,8 @@ export interface PerspectiveFlipCardProps {
 
 /**
  * Click/tap/keyboard-accessible 3D Perspective Flip Card
- * Adapted from card-14 (`perspective: 2000px`, `preserve-3d`, `translateZ` depth)
- * for touch devices, keyboard users, and `prefers-reduced-motion`.
+ * Keeps crisp flat rasterization on each face (no nested translateZ text blur)
+ * while preserving the smooth 3D Y-axis flip, touch access, and `prefers-reduced-motion`.
  */
 export function PerspectiveFlipCard({
   className,
@@ -88,12 +88,12 @@ export function PerspectiveFlipCard({
         <div
           aria-hidden={flipped}
           className={cx(
-            'absolute inset-0 size-full rounded-[1.75rem] border border-[#D8E6F0] bg-white text-[#181A1F] [backface-visibility:hidden] [transform-style:preserve-3d] motion-reduce:transition-opacity',
-            flipped ? 'pointer-events-none motion-reduce:opacity-0' : 'motion-reduce:opacity-100',
+            'absolute inset-0 size-full overflow-hidden rounded-[1.75rem] border border-[#C6E1F2] bg-white text-[#181A1F] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] transition-opacity duration-300',
+            flipped ? 'pointer-events-none opacity-0 delay-150' : 'opacity-100',
             frontClassName,
           )}
         >
-          <div className="size-full [transform-style:preserve-3d]">
+          <div className="size-full">
             {front({ flip: toggle, flipped })}
           </div>
         </div>
@@ -102,12 +102,12 @@ export function PerspectiveFlipCard({
         <div
           aria-hidden={!flipped}
           className={cx(
-            'absolute inset-0 size-full rounded-[1.75rem] border border-[#0E6E9E] bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#0B5E8A] text-white [backface-visibility:hidden] [transform:rotateY(180deg)] [transform-style:preserve-3d] shadow-[0_24px_48px_-24px_rgba(14,110,158,0.5)] motion-reduce:transition-opacity',
-            flipped ? 'motion-reduce:opacity-100' : 'pointer-events-none motion-reduce:opacity-0',
+            'absolute inset-0 size-full overflow-hidden rounded-[1.75rem] border border-[#0E6E9E] bg-gradient-to-br from-[#0E6E9E] via-[#0E6E9E] to-[#0B5E8A] text-white [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] shadow-[0_20px_40px_-24px_rgba(14,110,158,0.45)] transition-opacity duration-300',
+            flipped ? 'opacity-100' : 'pointer-events-none opacity-0',
             backClassName,
           )}
         >
-          <div className="size-full [transform-style:preserve-3d]">
+          <div className="size-full">
             {back({ flip: toggle, flipped })}
           </div>
         </div>

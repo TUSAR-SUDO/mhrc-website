@@ -63,7 +63,7 @@ const focusRing =
 const navBase = `group relative inline-flex items-center gap-1 py-2 text-[14.5px] font-medium whitespace-nowrap transition-colors duration-200 hover:text-[#0E6E9E] ${focusRing}`;
 const navUnderline =
   'pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left rounded-full bg-[#1BA4E3] transition-transform duration-300';
-const ctaCls = `group relative inline-flex min-h-10 items-center gap-1.5 overflow-hidden rounded-full bg-[#0E6E9E] px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_6px_18px_rgba(14,110,158,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0B5E8A] hover:shadow-[0_10px_24px_rgba(27,164,227,0.34)] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[14px] ${focusRing}`;
+const ctaCls = `group relative inline-flex min-h-11 items-center gap-1.5 overflow-hidden rounded-full bg-[#0E6E9E] px-4 py-2 text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_6px_18px_rgba(14,110,158,0.24)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0B5E8A] hover:shadow-[0_10px_24px_rgba(27,164,227,0.34)] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-[13px] xl:px-5 xl:text-[14px] ${focusRing}`;
 const ctaSheen =
   'pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden';
 const dropdownCard =
@@ -105,7 +105,7 @@ function TextSizePills({
           aria-label={opt.aria}
           aria-pressed={value === opt.value}
           className={`rounded-full leading-none font-semibold transition-colors duration-200 ${focusRing} ${
-            compact ? 'min-h-6 min-w-7 px-2 text-[11.5px]' : 'min-h-9 min-w-11 px-3 text-[13px]'
+            compact ? 'min-h-6 min-w-7 px-2 text-[12px]' : 'min-h-9 min-w-11 px-3 text-[13px]'
           } ${
             value === opt.value
               ? 'bg-[#0E6E9E] text-white shadow-[0_2px_8px_rgba(14,110,158,0.25)]'
@@ -551,7 +551,7 @@ export default function SiteHeader({
                 <Phone className="h-4 w-4 transition-transform duration-200 group-hover:rotate-6" aria-hidden="true" />
               </span>
               <span className="hidden text-left leading-tight xl:block">
-                <span className="block text-[10px] font-semibold tracking-[0.12em] text-[#0E6E9E] uppercase">
+                <span className="block text-[12px] font-semibold tracking-[0.1em] text-[#0E6E9E] uppercase">
                   Reception
                 </span>
                 <span className="block text-[13px] font-medium text-[#181A1F] transition-colors duration-200 group-hover:text-[#0E6E9E]">
@@ -576,7 +576,7 @@ export default function SiteHeader({
               aria-expanded={drawerOpen}
               aria-controls="mobile-drawer"
               onClick={() => setDrawerOpen(true)}
-              className={`inline-flex items-center gap-1.5 rounded-full border border-[#D8E6F0] px-3.5 py-1.5 text-sm font-medium text-[#181A1F] transition-colors hover:border-[#1BA4E3] hover:text-[#0E6E9E] lg:hidden ${focusRing}`}
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#D8E6F0] px-3.5 py-1.5 text-sm font-medium text-[#181A1F] transition-colors hover:border-[#1BA4E3] hover:text-[#0E6E9E] lg:hidden ${focusRing}`}
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
               Menu
@@ -618,7 +618,7 @@ export default function SiteHeader({
                   <span className="block font-display text-[16px] font-semibold tracking-tight text-[#181A1F]">
                     Moon Eye Hospital
                   </span>
-                  <span className="mt-1 block text-[9px] font-semibold tracking-[0.2em] text-[#0E6E9E] uppercase">
+                  <span className="mt-1 block text-[10px] font-semibold tracking-[0.2em] text-[#0E6E9E] uppercase">
                     &amp; Research Centre
                   </span>
                 </span>
@@ -627,7 +627,7 @@ export default function SiteHeader({
                 type="button"
                 data-drawer-close
                 onClick={closeDrawer}
-                className={`inline-flex items-center gap-1.5 rounded-full border border-[#D8E6F0] px-3 py-1.5 text-[13px] font-medium text-[#181A1F] transition-colors hover:border-[#1BA4E3] hover:text-[#0E6E9E] ${focusRing}`}
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#D8E6F0] px-3.5 py-1.5 text-[13px] font-medium text-[#181A1F] transition-colors hover:border-[#1BA4E3] hover:text-[#0E6E9E] ${focusRing}`}
               >
                 <X className="h-4 w-4" aria-hidden="true" />
                 Close
@@ -667,7 +667,7 @@ export default function SiteHeader({
                       <Phone className="h-4 w-4" />
                     </span>
                     <span>
-                      <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#FDF5E8] uppercase transition-colors duration-200 group-hover:text-[#181A1F]">
+                      <span className="flex items-center gap-1.5 text-[12px] font-semibold tracking-[0.1em] text-[#FDF5E8] uppercase transition-colors duration-200 group-hover:text-[#181A1F]">
                         <GoldPulseDot />
                         24/7 Eye Trauma
                       </span>

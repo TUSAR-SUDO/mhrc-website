@@ -1,31 +1,282 @@
 ---
-import { Image } from 'astro:assets';
-import ctaBackdrop from '@assets/images/cta-backdrop.jpg';
+import { nextSvgId } from '@utils/uniqueId';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
+
+// Module-level counter: multiple bands on one page never share gradient/filter ids.
+const uid = nextSvgId('aurora');
+const id = (name: string) => `${uid}-${name}`;
+const url = (name: string) => `url(#${uid}-${name})`;
 ---
 
 <div class:list={['relative overflow-hidden rounded-3xl border border-[#F2DEC0] bg-brand-peach', className]}>
-  <Image
-    src={ctaBackdrop}
-    alt=""
+  <!-- Crisp vector aurora ribbons: scale cleanly at any size and stay sharp at high zoom -->
+  <svg
+    class="aurora-art pointer-events-none absolute inset-0 h-full w-full"
+    viewBox="0 0 1440 800"
+    preserveAspectRatio="xMaxYMid slice"
+    fill="none"
     aria-hidden="true"
-    format="webp"
-    widths={[640, 1024]}
-    sizes="(min-width: 84rem) 1344px, 100vw"
-    loading="lazy"
-    decoding="async"
-    class="absolute inset-0 h-full w-full object-cover object-right"
-  />
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id={id('base')} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+        <stop offset="0" stop-color="#FDF5E8" />
+        <stop offset="0.46" stop-color="#FBF4E8" />
+        <stop offset="0.7" stop-color="#EEF7FC" />
+        <stop offset="1" stop-color="#D2EBF9" />
+      </linearGradient>
+      <radialGradient id={id('glow-white')} gradientUnits="userSpaceOnUse" cx="1100" cy="240" r="360">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9" />
+        <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.35" />
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id={id('glow-blue')} gradientUnits="userSpaceOnUse" cx="1310" cy="600" r="360">
+        <stop offset="0" stop-color="#1BA4E3" stop-opacity="0.42" />
+        <stop offset="0.6" stop-color="#6EC6F0" stop-opacity="0.2" />
+        <stop offset="1" stop-color="#9BD8F5" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id={id('deep')} gradientUnits="userSpaceOnUse" x1="1270" y1="-40" x2="1170" y2="820">
+        <stop offset="0" stop-color="#CDEFFC" />
+        <stop offset="0.22" stop-color="#79CCF3" />
+        <stop offset="0.5" stop-color="#27A6E5" />
+        <stop offset="0.8" stop-color="#0E6E9E" />
+        <stop offset="1" stop-color="#0B5A84" />
+      </linearGradient>
+      <linearGradient id={id('mid')} gradientUnits="userSpaceOnUse" x1="1040" y1="-40" x2="1060" y2="800">
+        <stop offset="0" stop-color="#E9F7FE" />
+        <stop offset="0.3" stop-color="#96D8F6" />
+        <stop offset="0.68" stop-color="#2CA8E6" />
+        <stop offset="1" stop-color="#0E6E9E" />
+      </linearGradient>
+      <linearGradient id={id('soft')} gradientUnits="userSpaceOnUse" x1="840" y1="-40" x2="1040" y2="800">
+        <stop offset="0" stop-color="#FFFFFF" />
+        <stop offset="0.45" stop-color="#D9F0FC" />
+        <stop offset="1" stop-color="#7FCDF3" />
+      </linearGradient>
+      <linearGradient id={id('bottom')} gradientUnits="userSpaceOnUse" x1="800" y1="800" x2="1440" y2="640">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.2" />
+        <stop offset="0.5" stop-color="#8AD2F4" stop-opacity="0.8" />
+        <stop offset="1" stop-color="#1BA4E3" stop-opacity="0.9" />
+      </linearGradient>
+      <linearGradient id={id('gold')} gradientUnits="userSpaceOnUse" x1="1288" y1="52" x2="930" y2="602">
+        <stop offset="0" stop-color="#FFE27A" />
+        <stop offset="0.45" stop-color="#F6BC01" />
+        <stop offset="1" stop-color="#D99A00" />
+      </linearGradient>
+      <filter id={id('gold-glow')} x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="6" />
+      </filter>
+      <filter id={id('spark')} x="-300%" y="-300%" width="700%" height="700%">
+        <feGaussianBlur stdDeviation="2.5" />
+      </filter>
+    </defs>
+
+    <!-- Soft base wash -->
+    <rect width="1440" height="800" fill={url('base')} />
+    <rect x="620" y="0" width="820" height="800" fill={url('glow-white')} />
+    <rect x="760" y="140" width="680" height="660" fill={url('glow-blue')} />
+
+    <!-- Drifting glass ribbons -->
+    <g class="aurora-drift">
+      <!-- Pale back sheet (wide sweep on the left of the cluster) -->
+      <path
+        d="M 872 -40 C 742 150 738 340 848 500 C 926 612 1046 686 1200 764 L 1310 806 C 1130 722 1000 640 918 522 C 800 356 812 152 956 -40 Z"
+        fill={url('soft')}
+        fill-opacity="0.62"
+      />
+      <path
+        d="M 872 -40 C 742 150 738 340 848 500 C 926 612 1046 686 1200 764"
+        stroke="#FFFFFF"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-opacity="0.85"
+      />
+
+      <!-- Deep blue outer ribbon -->
+      <path
+        d="M 1224 -40 C 1090 120 1024 292 1078 458 C 1130 620 1282 720 1480 800 L 1480 524 C 1362 462 1272 388 1234 292 C 1196 194 1226 90 1336 -40 Z"
+        fill={url('deep')}
+        fill-opacity="0.82"
+      />
+      <!-- Crisp glass edges on the deep ribbon -->
+      <path
+        d="M 1224 -40 C 1090 120 1024 292 1078 458 C 1130 620 1282 720 1480 800"
+        stroke="#FFFFFF"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-opacity="0.9"
+      />
+      <path
+        d="M 1336 -40 C 1226 90 1196 194 1234 292 C 1272 388 1362 462 1480 524"
+        stroke="#E9F7FE"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-opacity="0.7"
+      />
+
+      <!-- Mid-blue front ribbon -->
+      <path
+        d="M 1024 -40 C 896 150 862 330 952 480 C 1030 606 1184 692 1440 774 L 1440 688 C 1226 630 1094 562 1014 446 C 946 344 962 194 1120 -40 Z"
+        fill={url('mid')}
+        fill-opacity="0.74"
+      />
+      <path
+        d="M 1024 -40 C 896 150 862 330 952 480 C 1030 606 1184 692 1440 774"
+        stroke="#FFFFFF"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-opacity="0.8"
+      />
+
+      <!-- Top-right soft fold -->
+      <path
+        d="M 1330 -40 C 1250 80 1242 220 1320 326 C 1356 374 1400 408 1470 436 L 1470 286 C 1416 258 1376 208 1360 140 C 1348 88 1370 30 1420 -40 Z"
+        fill={url('soft')}
+        fill-opacity="0.56"
+      />
+      <path
+        d="M 1330 -40 C 1250 80 1242 220 1320 326 C 1356 374 1400 408 1470 436"
+        stroke="#FFFFFF"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-opacity="0.8"
+      />
+
+      <!-- Lower sweep -->
+      <path
+        d="M 786 812 C 918 704 1118 674 1376 706 C 1426 712 1468 720 1510 732 L 1510 812 Z"
+        fill={url('bottom')}
+        fill-opacity="0.5"
+      />
+      <path
+        d="M 800 792 C 926 694 1118 668 1372 696 C 1424 702 1464 710 1506 720"
+        stroke="#FFFFFF"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-opacity="0.75"
+      />
+
+      <!-- Fine inner highlights -->
+      <path
+        d="M 1128 40 C 1042 190 1016 332 1076 474 C 1128 592 1240 668 1398 724"
+        stroke="#FFFFFF"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-opacity="0.55"
+      />
+      <path
+        d="M 1288 130 C 1250 250 1262 360 1344 448"
+        stroke="#FFFFFF"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-opacity="0.5"
+      />
+    </g>
+
+    <!-- Gold filament with crisp core and soft bloom -->
+    <g class="aurora-drift-slow">
+      <path
+        d="M 1296 46 C 1352 220 1322 386 1120 524 C 1060 564 990 592 930 604"
+        stroke="#F6BC01"
+        stroke-width="13"
+        stroke-linecap="round"
+        stroke-opacity="0.45"
+        filter={url('gold-glow')}
+      />
+      <path
+        d="M 1296 46 C 1352 220 1322 386 1120 524 C 1060 564 990 592 930 604"
+        stroke={url('gold')}
+        stroke-width="3"
+        stroke-linecap="round"
+      />
+      <path
+        d="M 1313 82 C 1357 232 1330 374 1156 498"
+        stroke="#FFF3C4"
+        stroke-width="1.2"
+        stroke-linecap="round"
+        stroke-opacity="0.9"
+      />
+      <path
+        d="M 1222 322 C 1186 394 1126 460 1038 512"
+        stroke="#F6BC01"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-opacity="0.42"
+      />
+    </g>
+
+    <!-- Light motes -->
+    <g class="aurora-motes">
+      <circle cx="1308" cy="64" r="8" fill="#FFE27A" opacity="0.6" filter={url('spark')} />
+      <circle cx="1308" cy="64" r="2.4" fill="#FFF6CF" />
+      <circle cx="1182" cy="216" r="5.5" fill="#FFFFFF" opacity="0.65" filter={url('spark')} />
+      <circle cx="1182" cy="216" r="1.8" fill="#FFFFFF" />
+      <circle cx="1026" cy="556" r="6" fill="#FFFFFF" opacity="0.6" filter={url('spark')} />
+      <circle cx="1026" cy="556" r="2" fill="#FFFFFF" />
+      <circle cx="1374" cy="420" r="5" fill="#F6BC01" opacity="0.55" filter={url('spark')} />
+      <circle cx="1374" cy="420" r="1.6" fill="#FFF3C4" />
+    </g>
+  </svg>
+
   <div
-    class="absolute inset-0 bg-gradient-to-r from-brand-peach via-brand-peach/95 to-brand-peach/75 sm:via-brand-peach/85 sm:to-brand-peach/10"
+    class="absolute inset-0 bg-gradient-to-r from-brand-peach via-brand-peach/95 to-brand-peach/75 sm:via-brand-peach/80 sm:to-transparent"
     aria-hidden="true"
-  ></div>
+  >
+  </div>
   <div class="relative p-7 sm:p-10 lg:p-12">
     <slot />
   </div>
 </div>
+
+<style>
+  .aurora-art {
+    shape-rendering: geometricPrecision;
+  }
+
+  .aurora-drift,
+  .aurora-drift-slow {
+    animation: aurora-drift 16s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .aurora-drift-slow {
+    animation-duration: 21s;
+    animation-direction: alternate-reverse;
+  }
+
+  .aurora-motes {
+    animation: aurora-twinkle 5.5s ease-in-out infinite;
+  }
+
+  @keyframes aurora-drift {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-18px, 10px, 0);
+    }
+  }
+
+  @keyframes aurora-twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora-drift,
+    .aurora-drift-slow,
+    .aurora-motes {
+      animation: none;
+    }
+  }
+</style>

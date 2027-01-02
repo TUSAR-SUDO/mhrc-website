@@ -1,0 +1,187 @@
+.mhrc3d-root {
+  color: #181a1f;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.mhrc3d-root *,
+.mhrc3d-root *::before,
+.mhrc3d-root *::after {
+  box-sizing: border-box;
+}
+
+.mhrc3d-font-display {
+  font-family: var(--font-display);
+}
+
+.mhrc3d-font-body {
+  font-family: var(--font-body);
+}
+
+/* Crisp enclosed card sitting flush inside the light blue section container */
+.mhrc3d-studio-frame {
+  background: linear-gradient(180deg, #ffffff 0%, #f4fafe 100%);
+  border: 1px solid #c2dff0;
+  box-shadow: 0 8px 24px -18px rgba(14, 110, 158, 0.25);
+}
+
+.mhrc3d-studio-header {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fafe 100%);
+  border-bottom: 1px solid #d5e8f4;
+}
+
+/* Luminous MHRC cerulean optical stage — zero black, zero navy */
+.mhrc3d-webgl-viewport {
+  position: relative;
+  background: radial-gradient(ellipse at 54% 48%, #1897d2 0%, #0e6e9e 54%, #0a547a 100%);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Subtle architectural micro-grid */
+.mhrc3d-webgl-viewport::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft cerulean depth vignette (never muddy black) */
+.mhrc3d-webgl-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 84px rgba(8, 60, 89, 0.52);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mhrc3d-stage-pill {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78);
+  transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mhrc3d-stage-pill.mhrc3d-active-iol {
+  border-color: rgba(154, 230, 255, 0.85);
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: 0 0 22px -8px rgba(154, 230, 255, 0.75);
+}
+
+.mhrc3d-stage-pill.mhrc3d-active-cataract {
+  border-color: rgba(246, 188, 1, 0.9);
+  background: rgba(246, 188, 1, 0.24);
+  color: #fff9e6;
+  box-shadow: 0 0 22px -8px rgba(246, 188, 1, 0.7);
+}
+
+/* Crisp pill-backed CAD callout labels — readable over sclera & cerulean backdrop */
+.mhrc3d-cad-label {
+  position: absolute;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+  background: rgba(9, 66, 98, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  padding: 2.5px 7px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: opacity 0.35s ease;
+}
+
+.mhrc3d-cad-title {
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.mhrc3d-cad-sub {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.mhrc3d-studio-footer {
+  background: linear-gradient(180deg, #f5fafd 0%, #eaf5fc 100%);
+  border-top: 1px solid #d5e8f4;
+}
+
+/* Stacked CSS Grid locks box height to the taller state — zero layout jump! */
+.mhrc3d-crossfade-grid {
+  display: grid;
+}
+
+.mhrc3d-crossfade-panel {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mhrc3d-crossfade-panel[data-active='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mhrc3d-crossfade-panel[data-active='false'] {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+@keyframes mhrc3dPulseHalo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}
+
+.mhrc3d-live-beacon {
+  animation: mhrc3dPulseHalo 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mhrc3d-live-beacon {
+    animation: none;
+  }
+  .mhrc3d-crossfade-panel {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .mhrc3d-cad-label {
+    padding: 2px 5px;
+    border-radius: 5px;
+  }
+  .mhrc3d-cad-title {
+    font-size: 7.5px;
+    letter-spacing: 0.05em;
+  }
+  .mhrc3d-cad-sub {
+    font-size: 8.5px;
+  }
+}

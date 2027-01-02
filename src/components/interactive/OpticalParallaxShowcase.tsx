@@ -134,7 +134,7 @@ export default function OpticalParallaxShowcase({
               decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
-            <p className="px-3 py-2 text-[0.74rem] font-semibold text-[#0E6E9E]">Sterile Operation Theatre</p>
+            <p className="px-3 py-2 text-[0.75rem] font-semibold text-[#0E6E9E]">Sterile Operation Theatre</p>
           </div>
 
           <div
@@ -149,7 +149,7 @@ export default function OpticalParallaxShowcase({
               decoding="async"
               className="aspect-[4/3] w-full object-cover"
             />
-            <p className="px-3 py-2 text-[0.74rem] font-semibold text-[#0E6E9E]">Old Town, Bhubaneswar</p>
+            <p className="px-3 py-2 text-[0.75rem] font-semibold text-[#0E6E9E]">Old Town, Bhubaneswar</p>
           </div>
 
           {/* Layer 3: Center focal card + hover-revealed features */}
@@ -167,7 +167,7 @@ export default function OpticalParallaxShowcase({
                   decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <p className="px-2 py-1.5 text-[0.7rem] font-semibold text-[#0E6E9E]">Sterile OT</p>
+                <p className="px-2 py-1.5 text-[0.75rem] font-semibold text-[#0E6E9E]">Sterile OT</p>
               </div>
               <div className="overflow-hidden rounded-xl border border-[#D8E6F0] bg-white shadow-sm">
                 <img
@@ -177,7 +177,7 @@ export default function OpticalParallaxShowcase({
                   decoding="async"
                   className="aspect-[4/3] w-full object-cover"
                 />
-                <p className="px-2 py-1.5 text-[0.7rem] font-semibold text-[#0E6E9E]">Old Town Campus</p>
+                <p className="px-2 py-1.5 text-[0.75rem] font-semibold text-[#0E6E9E]">Old Town Campus</p>
               </div>
             </div>
 

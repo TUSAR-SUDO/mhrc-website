@@ -18,6 +18,21 @@
   --brand-white: #ffffff;
   --brand-black: #181a1f;
 
+  /* Shared motion, line, radius and shadow tokens */
+  --mhrc-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mhrc-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --mhrc-dur-fast: 150ms;
+  --mhrc-dur-base: 300ms;
+  --mhrc-dur-slow: 650ms;
+  --mhrc-line-cool: #e5edf4;
+  --mhrc-line-warm: #f2dec0;
+  --mhrc-line-active: #1ba4e3;
+  --mhrc-radius-sm: 1rem;
+  --mhrc-radius-md: 1.75rem;
+  --mhrc-radius-lg: 2rem;
+  --mhrc-shadow-soft: 0 16px 36px -26px rgba(14, 110, 158, 0.28);
+  --mhrc-shadow-lift: 0 24px 50px -28px rgba(14, 110, 158, 0.38);
+
   font-size: 100%;
 }
 
@@ -73,6 +88,109 @@ h4 {
   line-height: 1.5;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* Quiet chapter number for section eyebrows (01–05) */
+.chapter-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.8rem;
+  height: 1.55rem;
+  padding-inline: 0.4rem;
+  border: 1px solid var(--mhrc-line-cool);
+  border-radius: 999px;
+  background: var(--brand-white);
+  color: var(--brand-blue-deep);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared surface recipes: flat outline, soft cream panel, featured glass */
+.mhrc-card {
+  border: 1px solid var(--mhrc-line-cool);
+  border-radius: var(--mhrc-radius-lg);
+  background: var(--brand-white);
+  box-shadow: var(--mhrc-shadow-soft);
+}
+.mhrc-card-soft {
+  border: 1px solid var(--mhrc-line-warm);
+  border-radius: var(--mhrc-radius-md);
+  background: var(--brand-peach);
+}
+.mhrc-card-featured {
+  border-radius: var(--mhrc-radius-md);
+  background: linear-gradient(135deg, var(--brand-blue-deep), var(--brand-blue));
+  color: var(--brand-white);
+}
+
+/* Hero motion: slow optical zoom, gold underline draw, quiet scroll cue */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-underline {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+.hero-zoom {
+  animation: hero-zoom 1.6s var(--mhrc-ease-out) both;
+}
+.hero-underline path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hero-underline 1s var(--mhrc-ease-out) 0.35s forwards;
+}
+.scroll-cue {
+  animation: scroll-cue 2.6s ease-in-out infinite;
+}
+
+/* Soft glow on the vision slider thumb */
+@keyframes thumb-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 6px 22px rgba(14, 110, 158, 0.38),
+      0 0 0 4px rgba(27, 164, 227, 0.2);
+  }
+  50% {
+    box-shadow:
+      0 6px 22px rgba(14, 110, 158, 0.38),
+      0 0 0 10px rgba(27, 164, 227, 0.08);
+  }
+}
+.slider-thumb-glow {
+  animation: thumb-glow 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-zoom,
+  .scroll-cue,
+  .hero-underline path,
+  .slider-thumb-glow {
+    animation: none;
+  }
+  .hero-underline path {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Gentle float for 3D micro-assets */
@@ -141,7 +259,7 @@ h4 {
   }
 }
 .hero-rise {
-  animation: hero-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-rise var(--mhrc-dur-slow) var(--mhrc-ease-out) both;
   animation-delay: var(--hero-delay, 0ms);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -183,13 +301,31 @@ h4 {
   }
 }
 
+/* Richer optical dot-grid + linen micro-texture strictly for mobile viewports */
+@media (max-width: 767px) {
+  .mhrc-mobile-texture {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(14, 110, 158, 0.085) 1.1px, transparent 0),
+      repeating-linear-gradient(
+        -45deg,
+        rgba(242, 222, 192, 0.16) 0px,
+        rgba(242, 222, 192, 0.16) 1px,
+        transparent 1px,
+        transparent 18px
+      ),
+      radial-gradient(92% 52% at 100% 0%, rgba(246, 188, 1, 0.1), transparent 62%),
+      radial-gradient(88% 48% at 0% 100%, rgba(27, 164, 227, 0.085), transparent 64%);
+    background-size: 20px 20px, 100% 100%, 100% 100%, 100% 100%;
+  }
+}
+
 /* Scroll reveal. The page script adds .reveal, so content stays visible without JS. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity var(--mhrc-dur-slow) var(--mhrc-ease-out),
+    transform var(--mhrc-dur-slow) var(--mhrc-ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal.is-revealed {

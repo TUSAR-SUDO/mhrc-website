@@ -85,7 +85,7 @@ export default function FloorDirectorySwitcher({ floors }: Props) {
                   {floor.floor}
                 </span>
                 <span
-                  className={`relative z-10 mt-1 text-[0.68rem] leading-none font-semibold ${
+                  className={`relative z-10 mt-1 text-[0.75rem] leading-none font-semibold ${
                     active ? 'text-[#FDF5E8]' : 'text-[#181A1F]/60'
                   }`}
                 >

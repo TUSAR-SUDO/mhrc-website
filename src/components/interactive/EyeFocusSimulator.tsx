@@ -134,7 +134,7 @@ export default function EyeFocusSimulator() {
       {/* Header & Controls */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#FDF5E8] via-[#FFFBF3] to-[#F3FAFE] border-b border-[#F2DEC0]">
         <div>
-          <p className="text-[0.72rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
+          <p className="text-[0.75rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
             Interactive Optical Simulator
           </p>
           <h3 className="text-[1.08rem] sm:text-xl font-bold text-[#181A1F] mt-0.5 leading-snug">
@@ -404,7 +404,7 @@ export default function EyeFocusSimulator() {
             {
               num: '4',
               label: isClear ? 'Sharp Focus' : 'Hazy Glare',
-              tone: 'bg-[#1BA4E3] text-white border-[#1BA4E3]',
+              tone: 'bg-[#1BA4E3] text-[#181A1F] border-[#1BA4E3]',
             },
             { num: '5', label: 'Retina Layer', tone: 'bg-[#FDF5E8] text-[#181A1F] border-[#E59866]' },
             { num: '6', label: 'Optic Nerve', tone: 'bg-white text-[#0E6E9E] border-[#0E6E9E]' },
@@ -415,7 +415,7 @@ export default function EyeFocusSimulator() {
             >
               <span
                 aria-hidden="true"
-                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[0.72rem] font-extrabold ${item.tone}`}
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[0.75rem] font-extrabold ${item.tone}`}
               >
                 {item.num}
               </span>

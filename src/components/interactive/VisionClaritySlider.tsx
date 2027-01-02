@@ -26,7 +26,7 @@ export default function VisionClaritySlider({
       {/* Header & Quick Presets */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-5 bg-gradient-to-r from-[#FDF5E8] via-[#FFFBF3] to-[#F3FAFE] border-b border-[#F2DEC0]">
         <div>
-          <p className="text-[0.72rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
+          <p className="text-[0.75rem] sm:text-[0.75rem] font-bold uppercase tracking-[0.12em] text-[#0E6E9E]">
             Interactive Patient Vision Preview
           </p>
           <h3 className="text-[1.08rem] sm:text-xl font-bold text-[#181A1F] mt-0.5 leading-snug">
@@ -43,7 +43,8 @@ export default function VisionClaritySlider({
               key={btn.label}
               type="button"
               onClick={() => setSplit(btn.val)}
-              className={`px-2 py-1.5 text-[0.76rem] sm:px-3.5 sm:text-sm font-semibold whitespace-nowrap rounded-full transition-all min-h-[40px] ${
+              aria-pressed={btn.active}
+              className={`px-2 py-1.5 text-[0.76rem] sm:px-3.5 sm:text-sm font-semibold whitespace-nowrap rounded-full transition-all min-h-11 ${
                 btn.active
                   ? 'bg-[#0E6E9E] text-white shadow-sm'
                   : 'text-[#181A1F]/75 hover:text-[#181A1F]'
@@ -111,7 +112,7 @@ export default function VisionClaritySlider({
           className="absolute top-0 bottom-0 w-[2px] bg-white/95 shadow-[0_0_16px_rgba(24,26,31,0.55)] pointer-events-none"
           style={{ left: `${split}%` }}
         >
-          <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white/95 border-[3px] border-[#1BA4E3] shadow-[0_6px_22px_rgba(14,110,158,0.38)] flex items-center justify-center ring-4 ring-[#1BA4E3]/20">
+          <div className="slider-thumb-glow absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white/95 border-[3px] border-[#1BA4E3] shadow-[0_6px_22px_rgba(14,110,158,0.38)] flex items-center justify-center">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M8.5 7L4 12L8.5 17" stroke="#0E6E9E" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M15.5 7L20 12L15.5 17" stroke="#0E6E9E" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -122,10 +123,10 @@ export default function VisionClaritySlider({
 
       {/* Mobile side labels (kept outside the image so they never cover the handle) */}
       <div className="grid grid-cols-2 gap-2 px-4 py-3 bg-white border-t border-[#D8E6F0] sm:hidden">
-        <span className="inline-flex items-center justify-center rounded-full bg-[#181A1F] px-2.5 py-1.5 text-[0.72rem] font-bold text-[#FDF5E8]">
+        <span className="inline-flex items-center justify-center rounded-full bg-[#181A1F] px-2.5 py-1.5 text-[0.75rem] font-bold text-[#FDF5E8]">
           Left: Cataract Haze
         </span>
-        <span className="inline-flex items-center justify-center rounded-full bg-[#0E6E9E] px-2.5 py-1.5 text-[0.72rem] font-bold text-white">
+        <span className="inline-flex items-center justify-center rounded-full bg-[#0E6E9E] px-2.5 py-1.5 text-[0.75rem] font-bold text-white">
           Right: Clear IOL
         </span>
       </div>
@@ -141,7 +142,7 @@ export default function VisionClaritySlider({
             value={split}
             onChange={(e) => setSplit(Number(e.target.value))}
             aria-label="Compare cataract haze with clear IOL vision"
-            className="min-w-[9rem] flex-1 accent-[#1BA4E3] h-2 cursor-pointer"
+            className="min-w-[9rem] flex-1 accent-[#1BA4E3] h-11 cursor-pointer"
           />
         </label>
         <p className="text-xs text-[#181A1F]/75">

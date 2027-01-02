@@ -1,0 +1,351 @@
+.mhrc-eye {
+  color: #181a1f;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.mhrc-eye *,
+.mhrc-eye *::before,
+.mhrc-eye *::after {
+  box-sizing: border-box;
+}
+
+.mhrc-eye-font-display {
+  font-family: var(--font-display);
+}
+
+.mhrc-eye-font-body {
+  font-family: var(--font-body);
+}
+
+/* Crisp enclosed card sitting flush inside the light blue section container */
+.mhrc-eye-frame {
+  background: linear-gradient(180deg, #ffffff 0%, #f4fafe 100%);
+  border: 1px solid #c2dff0;
+  box-shadow: 0 8px 24px -18px rgba(14, 110, 158, 0.25);
+}
+
+.mhrc-eye-header {
+  background: linear-gradient(180deg, #ffffff 0%, #f3fafe 100%);
+  border-bottom: 1px solid #d5e8f4;
+}
+
+/* Deep-cerulean optical studio stage (shades of the brand cerulean) */
+.mhrc-eye-stage {
+  position: relative;
+  background: radial-gradient(ellipse at 55% 46%, #14648f 0%, #0b4162 42%, #062435 78%, #04121c 100%);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mhrc-eye-canvas-wrap {
+  width: 100%;
+}
+
+.mhrc-eye-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.mhrc-eye-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Architectural micro-grid + soft vignette drawn above the canvas, below labels */
+.mhrc-eye-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  box-shadow: inset 0 0 90px rgba(2, 16, 26, 0.55);
+}
+
+.mhrc-eye-overlay {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (min-width: 1280px) {
+  .mhrc-eye-overlay {
+    display: block;
+  }
+}
+
+.mhrc-eye-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mhrc-eye-label {
+  position: absolute;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  background: rgba(4, 24, 38, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 9px;
+  padding: 5px 9px;
+  line-height: 1.2;
+  box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.mhrc-eye-label-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mhrc-eye-label-idx {
+  font-variant-numeric: tabular-nums;
+}
+
+.mhrc-eye-label-sub {
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: #cfeaf9;
+}
+
+/* Phase pills (44px touch targets, keyboard focusable buttons) */
+.mhrc-eye-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mhrc-eye-pill:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.mhrc-eye-pill.is-iol {
+  border-color: rgba(140, 229, 255, 0.9);
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  box-shadow: 0 0 22px -8px rgba(140, 229, 255, 0.8);
+}
+
+.mhrc-eye-pill.is-cataract {
+  border-color: rgba(246, 188, 1, 0.92);
+  background: rgba(246, 188, 1, 0.24);
+  color: #fff9e6;
+  box-shadow: 0 0 22px -8px rgba(246, 188, 1, 0.72);
+}
+
+.mhrc-eye-ctrl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mhrc-eye-ctrl:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.mhrc-eye-stage button:focus-visible {
+  outline: 2px solid #8ce5ff;
+  outline-offset: 2px;
+}
+
+/* Anatomy key (shown below the callout breakpoint) */
+.mhrc-eye-legend {
+  border-top: 1px solid #d5e8f4;
+  background: #f5fafd;
+}
+
+.mhrc-eye-legend-head {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0e6e9e;
+}
+
+.mhrc-eye-legend-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 20px;
+}
+
+@media (min-width: 560px) {
+  .mhrc-eye-legend-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mhrc-eye-legend-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mhrc-eye-legend-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mhrc-eye-legend-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  flex: none;
+  border-radius: 999px;
+}
+
+.mhrc-eye-legend-title {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #181a1f;
+  line-height: 1.25;
+}
+
+.mhrc-eye-legend-idx {
+  margin-right: 5px;
+  color: #0e6e9e;
+  font-variant-numeric: tabular-nums;
+}
+
+.mhrc-eye-legend-sub {
+  display: block;
+  font-size: 12.5px;
+  color: rgba(24, 26, 31, 0.72);
+  line-height: 1.3;
+}
+
+.mhrc-eye-footer {
+  background: linear-gradient(180deg, #f5fafd 0%, #eaf5fc 100%);
+  border-top: 1px solid #d5e8f4;
+}
+
+/* Stacked CSS Grid locks box height to the taller state, so there is no layout jump */
+.mhrc-eye-crossfade-grid {
+  display: grid;
+}
+
+.mhrc-eye-crossfade-panel {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mhrc-eye-crossfade-panel[data-active='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mhrc-eye-crossfade-panel[data-active='false'] {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+@keyframes mhrcEyePulseHalo {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.5;
+  }
+}
+
+.mhrc-eye-live-beacon {
+  animation: mhrcEyePulseHalo 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mhrc-eye-live-beacon {
+    animation: none;
+  }
+  .mhrc-eye-crossfade-panel {
+    transition: none;
+  }
+  .mhrc-eye-pill,
+  .mhrc-eye-ctrl {
+    transition: none;
+  }
+}
